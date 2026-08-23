@@ -1,0 +1,24 @@
+name: AI 影视创作套件 / OpenClaw Filmmaking Suite
+slug: skill-movie
+version: 1.0.0
+author: snowfrost
+repository: https://github.com/snowfrost/skill-movie
+category: 影视制作
+tags:
+  - AI视频
+  - 导演
+  - 分镜
+  - 配乐
+  - 提示词
+  - Seedance
+  - 即梦
+description: |
+  AI 影视创作套件：覆盖影视与 AI 视频创作全链路——策划、结构、分镜、运镜、动作、
+  特效、材质、声音、角色/跨镜头一致性、Seedance/即梦提示词编译、生成前质检与失败复盘。
+  入口技能为 director-workflow-70，配套 49 个专项子技能，可整体或按需安装。
+entrypoint: director-workflow-70
+icon: icon.png
+install:
+  - "npx skills add snowfrost/skill-movie@<skill-name>"
+  - "powershell -ExecutionPolicy Bypass -File install.ps1"
+  - "bash install.sh"
