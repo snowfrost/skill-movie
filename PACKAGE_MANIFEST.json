@@ -71,7 +71,7 @@
     {
       "name": "bounded-explore-select",
       "category": "探索/选型",
-      "description": "|",
+      "description": "需要在固定预算内批量探索方案、建立评分与淘汰理由，并把入选特征回灌到下一轮时调用；适用于九九归一、variant generation、shortlisting、shot coverage，以及 Midjourney Personalization/Moodboard 的偏好校准、练 P/炼风格。它只治理候选发散和收敛，不决定哪些变量可变，不审计已进入成片序列的跨镜头漂移，也不拥有当前 MJ 参数兼容性。",
       "sha256": "5748ea22da0c4a08b931c9b8a2f4ebe83a9460e7c61d73f6129e52bf76cfdd88"
     },
     {
@@ -107,7 +107,7 @@
     {
       "name": "constraint-input-router",
       "category": "约束输入",
-      "description": "|",
+      "description": "当文字提示无法稳定控制构图、空间、景深、动作、比例、光照层级或实拍合成，或多张参考图职责冲突、需要保真放大、图片反推生成规范、区域颜色/材质迁移时调用；在参考图、遮罩/区域图、草图/分镜、深度、layout/简单 3D、表演/动捕、光照参考、确定性图像处理与实测数据之间选择最低充分输入。它不写 Text Bible、不做纯风格定调，也不把提示中的摄影参数、HEX、抽象光影术语、模式标签或“无损”宣传当物理证据。",
       "sha256": "1a97dd98db5a659940c2b749f1cf443cf47e8e8907a90d638b8c36be7896d84a"
     },
     {
@@ -125,13 +125,13 @@
     {
       "name": "cross-shot-consistency-audit",
       "category": "跨镜头一致性",
-      "description": "|",
+      "description": "已有一组入选镜头、海报或混合实拍/AI 素材，需要定位身份、色彩、光向、材质、空间、运动或合成漂移时调用；输出锚点化差异矩阵、严重度与修复路由。它不负责前期定调、资产建库或从大量候选中选片。",
       "sha256": "1cf7d5a6abfd3c05713038bb33d44df0979770a24d422984e29c4cb18d22863b"
     },
     {
       "name": "entity-continuity-system",
       "category": "实体一致性",
-      "description": "|",
+      "description": "为跨镜头、跨集或跨媒介反复出现的角色、商品、道具和场景建立实体 ID、身份不变量、状态、批准视图、版本与镜头引用时调用。它维护实体事实源，不定义全局视觉风格，也不替代对已生成镜头的色光、空间和合成一致性审计。",
       "sha256": "3a1ff3165ed08af94db745805ba69bb3bac070428086076bdd5951f0f7bbb6ee"
     },
     {
@@ -149,7 +149,7 @@
     {
       "name": "invariant-exploration-director",
       "category": "探索/不变性",
-      "description": "|",
+      "description": "当项目既要角色、品牌或叙事事实稳定，又要保留 AI 惊喜时调用；按风险把变量分成不变量、条件变量与探索变量，并设置人类批准门。它只分配变量控制权，不执行批量候选评分、不做跨镜头成片审计，也不承担物理标定。",
       "sha256": "c26119204e6f842442df103f43ddb551699f5d7d648fe736dc496daa7fdac8ef"
     },
     {
@@ -179,7 +179,7 @@
     {
       "name": "minimum-visual-bible",
       "category": "视觉圣经",
-      "description": "|",
+      "description": "用户准备批量生成、多镜头或多人协作，需要把已确定的创作方向落实为最小视觉契约时调用；输出按风险裁剪的视觉字段、批准锚点、资产规则、技术规格与变更机制。它不决定创作北极星，不展开时间轴色彩脚本，也不负责成片后的跨镜头故障审计。",
       "sha256": "181f71b00899ca067217ff90c41675b50ce5da3cf5deaaf4df136cff608efab5"
     },
     {
@@ -233,7 +233,7 @@
     {
       "name": "vfx-effect-construction-engine",
       "category": "特效构建",
-      "description": ">-",
+      "description": "Construct and audit generative VFX systems from an effect intent or reference by choosing a dominant family, a visible source, material/shape, motion path, spatial depth, contact or operation, receiver/environment response, peak, decay, and endpoint. Use for 特效、VFX、粒子、能量、法阵、阴阳术、修仙、魔法、爆炸、冲击波、空间裂缝、武器轨迹、拖影、变身特效、环境破坏、光效，或特效廉价、乱飘、无起点终点、遮挡动作、与场景脱节的诊断与重写。This is the effect-construction and vocabulary specialist; cinematic-vfx-director remains the general VFX owner, action skills own body/contact, and seedance-vfx owns final Seedance compression.",
       "sha256": "1981aa82814a02b566643bf896f06ad73af08c0ed6420b5dc565cc5bd4ae6c96"
     },
     {
@@ -245,7 +245,7 @@
     {
       "name": "visual-calibration-loop",
       "category": "视觉校准",
-      "description": "|",
+      "description": "已有剧本、镜头表或品牌内容序列，需要把视觉规则映射为情绪曲线、色彩脚本、获批关键帧与漂移复位规则时调用。它专门治理视觉随时间的推进，不替代全项目 Visual Bible、实体资产台账或成片后的综合一致性审计。",
       "sha256": "5d640cf96b4ff91e840272540d83328010ae423f3c29e71f058c1704a2593dfa"
     },
     {

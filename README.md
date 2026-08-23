@@ -1,8 +1,8 @@
-# AI 影视创作套件 / OpenClaw Filmmaking Suite
+# AI 影视创作套件 / skill-movie
 
 > 多 skill GitHub 仓库（`skill-movie`）· 版本 `1.0.0` · 作者 `snowfrost`
 
-整合自 8 个已安装 skill 包：导演工作流 70% 便携包（含 43 个专项子技能）+ 7 个独立包（minimax-h3 提示词、global-skill-evolution、score-and-mix-picture 配乐混音、performance-scene-director 情绪导演、im2-clean-image 生图提质、prompt-contamination-guard 提示词防污染、longform-skill-distiller 知识蒸馏）。
+整合自 8 个已安装 skill 包：导演工作流 70% 便携包（含 43 个专项子技能）+ 7 个独立包（minimax-h3 提示词、global-skill-evolution、score-and-mix-picture 配乐混音、performance-scene-director 情绪导演、im2-clean-image 生图提质、prompt-contamination-guard 提示词防污染、longform-skill-distiller 知识蒸馏）。共 **50 个**可安装子技能，按职能分为 13 组，下表逐一写明功能。
 
 ## 安装方式
 
@@ -28,66 +28,131 @@ bash install.sh
 
 **③ 手动复制**：把本仓库任意 skill 目录复制到 `~/.workbuddy/skills/` 即可。
 
-## 子技能清单（共 50 个）
+---
 
-| # | 技能 | 分类 | 说明 |
-|---|------|------|------|
-| 1 | `director-workflow-70` | 导演工作流(入口) | Portable 70-percent director-workflow orchestrator for fil… |
-| 2 | `action-choreography-reference` | 动作/打斗 | Mandatory action-physics baseline for substantial film/AI-… |
-| 3 | `action-rhythm-editing` | 动作/节奏 | Mandatory rhythm/editing baseline for substantial film/AI-… |
-| 4 | `action-showcase-direction` | 动作/展示 | Direct pure-action AI videos built around weapons, armor f… |
-| 5 | `aesthetic-style-intelligence` | 美学/风格 | Track, evaluate, and distill current and historical aesthe… |
-| 6 | `ai-material-realism` | 材质/写实 | Mandatory baseline for every AI image/video visual prompt:… |
-| 7 | `ai-video-iteration-doctor` | 质检/复盘 | Diagnose AI video/image generation failures and prescribe … |
-| 8 | `ai-video-output-review` | 质检/复盘 | Inspect and diagnose generated AI video outputs after rend… |
-| 9 | `ai-video-prompt-director` | 提示词/导演 | Orchestrate Liu's AI video workflow, also called 导演模式, 片场模… |
-| 10 | `ai-video-prompt-preflight` | 提示词/预检 | Mandatory final preflight layer before any generation-read… |
-| 11 | `bounded-explore-select` | 探索/选型 | | |
-| 12 | `character-continuity-bible` | 角色一致性 | Mandatory continuity layer for film/AI-video tasks with re… |
-| 13 | `cinema-language-atlas` | 电影语言 | Research, organize, and apply reusable film-language knowl… |
-| 14 | `cinematic-audiovisual-language` | 视听语言 | Mandatory baseline for substantial film, AI-video, storybo… |
-| 15 | `cinematic-music-sound-design` | 配乐/声音 | Mandatory sound layer for substantial film, AI-video, trai… |
-| 16 | `cinematic-vfx-director` | 特效 | Design, route, compile, and audit cinematic visual effects… |
-| 17 | `constraint-input-router` | 约束输入 | | |
-| 18 | `creative-anchor-director` | 创意锚点 | Proactively discover, research, select, and combine high-d… |
-| 19 | `creative-research-first` | 调研 | Front-load web research before substantial creative prompt… |
-| 20 | `cross-shot-consistency-audit` | 跨镜头一致性 | | |
-| 21 | `entity-continuity-system` | 实体一致性 | | |
-| 22 | `film-breakdown-distiller` | 影片拆解 | Discover, analyze, and distill films, scenes, clips, refer… |
-| 23 | `high-tension-shot-design` | 张力镜头 | Add strong visual tension to AI image and video prompts th… |
-| 24 | `invariant-exploration-director` | 探索/不变性 | | |
-| 25 | `jimeng-sd2-prompting` | 即梦提示词 | Create, rewrite, diagnose, and structure prompts for Jimen… |
-| 26 | `kinetic-action-visual-master` | 动态视觉 | Establish a reusable whole-film visual master for high-ene… |
-| 27 | `master-shot-camera-planning` | 运镜规划 | Build or repair a scene's camera plan by selecting indispe… |
-| 28 | `mechanical-transformation-design` | 机械变形 | Design believable mechanical and biomechanical transformat… |
-| 29 | `minimum-visual-bible` | 视觉圣经 | | |
-| 30 | `mokeaigc-v9` | 世界观开发 | 电影感世界观视觉开发工具。把一句灵感、氛围、文化、地点、类型、名字或参考图扩展成一个可信且可持续生成的想象世界，并通… |
-| 31 | `production-design-worldbuilding` | 美术/世界观 | Create coherent production design and worldbuilding for AI… |
-| 32 | `professional-storyboard-director` | 分镜 | Mandatory storyboard owner for substantial film/video task… |
-| 33 | `reference-hunting-board` | 参考搜集 | Build reference-search boards for AI video/image creation.… |
-| 34 | `screenwriting-story-craft` | 编剧 | Write and refine local or atomic screenplay units: logline… |
-| 35 | `seedance-20` | 视频生成(Seedance) | This skill should be used when creating, improving, or tro… |
-| 36 | `seedance-fight-director` | 打斗导演 | 为 Seedance 2.0/Higgsfield 生成、诊断、迭代高强度打斗、动作、武术、剑斗、追逐、超能力战斗、… |
-| 37 | `shot-information-progression` | 镜头信息推进 | Design and audit shot-to-shot information progression befo… |
-| 38 | `vfx-effect-construction-engine` | 特效构建 | >- |
-| 39 | `video-structure-design` | 视频结构 | Design the macro structure of videos before scripting or s… |
-| 40 | `visual-calibration-loop` | 视觉校准 | | |
-| 41 | `visual-reference-vocabulary` | 视觉参考词汇 | Proactively discover, suggest, preserve, and minimally cla… |
-| 42 | `visual-style-aesthetic-direction` | 视觉风格 | Direct universal advanced visual style and aesthetic syste… |
-| 43 | `world-visual-development-director` | 世界观开发 | Fused world-first image-development director for IM2/GPT I… |
-| 44 | `minimax-h3-prompting` | 视频生成(H3) | Guide a vague idea into a generation-ready MiniMax H3 / Ha… |
-| 45 | `global-skill-evolution` | 技能自进化 | Govern and continuously improve a Codex skill stack throug… |
-| 46 | `score-and-mix-picture` | 配乐混音 | Analyze a finished or locked picture edit, derive timecode… |
-| 47 | `performance-scene-director` | 情绪表演导演 | 统一设计影视情绪表演场景，包括怒戏、哭戏、哀戏、喜戏、乐戏，以及混合情绪表演。用于 AI 视频/图像提示词、Seed… |
-| 48 | `im2-clean-image` | 生图(i2i 提质) | Default material, clean-rendering, and negative-prompt hyg… |
-| 49 | `prompt-contamination-guard` | 提示词防污染 | Audit and clean model-facing image/video generation prompt… |
-| 50 | `longform-skill-distiller` | 知识蒸馏 | Distill a book, long-video transcript, podcast, course, or… |
+## 子技能分类总览（50 个）
+
+### 一、总入口 · 导演工作流
+
+| 技能 | 功能描述 |
+|------|----------|
+| `director-workflow-70` | 影视 / AI 视频创作的便携式「70% 导演工作流」编排器；规划或撰写片花、短序列、角色 PV、变身、追逐、打斗、怪兽遭遇、VFX 节拍、分镜、运镜方案、Seedance/即梦提示词、成片复盘，或需要多个导演子技能协同时使用。不加载私有记忆、自动化、浏览器、Blender、动捕等机器专属系统。 |
+
+### 二、剧本 · 结构 · 分镜 · 视听语言
+
+| 技能 | 功能描述 |
+|------|----------|
+| `screenwriting-story-craft` | 撰写与打磨局部 / 原子化剧本单元：logline、短片与 AI 视频微故事、beat sheet、单场戏、动作行、对白、潜台词、冲突、筹码、反转、结局，以及「刚刚 / 正在 / 即将」时间铰链；用于一句话故事、单场改稿、场景目的。 |
+| `video-structure-design` | 在写剧本或设计镜头前规划视频宏观结构：钩子、首帧、留存曲线、节拍顺序、信息释放、升级、转折点、回报、循环、CTA、时长图，以及「刚刚 / 正在 / 即将」时间铰链；用于短视频 / 广告 / 预告 / MV / 角色出场结构。 |
+| `professional-storyboard-director` | 实质性影视 / 视频任务与分镜 / 镜头表需求的**必备分镜负责人**；制作专业分镜、镜头表、animatic 节拍图、剧本转 AI 视频分镜、Seedance 就绪提示词拆分、产品 / 广告 / 悬疑分镜，支持电影逻辑与视听连续。 |
+| `shot-information-progression` | 在运镜 / 光影 / 风格 / 特效打磨前，设计审计镜头间的信息推进；当分镜看起来电影感却没信息量、主体不突出、氛围大于叙事、镜头重复时，要求每个切镜都有信息增量，搭建交给分镜与视听语言的叙事骨架。 |
+| `cinema-language-atlas` | 研究、组织并应用可复用的电影语言知识——景别、摄影、光影色彩、构图、剪辑、叙事、VFX、类型风格词汇、声画节奏、胶片意图；用于解释或选择电影术语、把导演 / 器材 / 胶片锚点翻译成可观察机制、设计电影感镜头、改良提示词。 |
+| `cinematic-audiovisual-language` | 电影 / AI 视频 / 分镜 / 图生视频的**必备基线**；设计形式化视听语言：镜头功能、景别、机位角度、屏幕方向、动作轴、场面调度、连续性剪辑、蒙太奇、节奏、声画关系，以及「刚刚 / 正在 / 即将」等时间铰链的可视化翻译。 |
+| `master-shot-camera-planning` | 先选不可或缺的主镜 / key image，再反推调度、关系轴、机位区、景别、视高、注意路径、景深、运动方向与连接镜头；用于脚本 / 分镜平淡、缺记忆点主镜、从强画面反推机位、正反打 / 多人轴线、景别视高设定。 |
+| `high-tension-shot-design` | 通过景别、机位角度、构图、分镜节拍、运镜、速度感、剪辑节奏、镜头 / 取景选择为 AI 图 / 视频提示词注入强视觉张力；用于张力、压迫感、高级镜头、速度感、动态镜头、动漫冲击、动作节奏。 |
+
+### 三、动作 · 打斗 · 动态视觉
+
+| 技能 | 功能描述 |
+|------|----------|
+| `action-choreography-reference` | 动作戏**必备的物理基线**；甄选并保留武术、舞蹈、运动、特技、双人配合、武器系统等锚点，用身体力学、武器重量、重心、杠杆、动量、惯性、抓地、后坐、制动与恢复来设计编舞；也管打戏伏笔、战术道具、主动权与翻盘等观众向戏剧。 |
+| `action-rhythm-editing` | 动作戏的节奏与剪辑基线；设计时序、pacing、剪辑点、慢动作、定格 / 打击帧、音乐卡点、质量感动作节奏；用于动作、打斗、卡点、打击感、武器重量时序、惯性制动后坐，以及 3s/5s/8s/15s 动作结构。 |
+| `action-showcase-direction` | 执导以武器、护甲功能、机械能力、运动系统或角色战斗语言为核心的纯动作展示 AI 视频（10–60 秒、无对手）；用于武器 / 技能 / 角色能力展示、变身展示，以及结果出现动作重复、景别单一、特效脱节、收尾无力时的重构。 |
+| `kinetic-action-visual-master` | 为高能 AI 动作视频建立可复用的整片视觉母版；融合电影真实、风格化动画动力学、特殊多镜头分镜、大景别角度变化、动作-镜头耦合、因果剪辑转场与保物理夸张；用于高速战斗、巨型对战、机甲、武器展示、追逐、载具动作。 |
+| `seedance-fight-director` | 为 Seedance 2.0 / Higgsfield 生成 / 诊断 / 迭代高强度打斗、动作、武术、剑斗、追逐、超能力战斗、动漫战斗与动作分镜提示词；融合动作编舞、动作物理、A/B/C/D 起止态锚点、HEAVY/RUSH/CHASE 打点节奏、局部运镜、参考格式、失败复盘与 Git 版本迭代。 |
+
+### 四、角色 · 实体 · 跨镜头一致性
+
+| 技能 | 功能描述 |
+|------|----------|
+| `character-continuity-bible` | 反复出现的角色 / 服装 / 武器 / 道具 / 场景的**必备连续性层**；建立并维护连续性锁，做角色参考板 / 大脸特写、站位朝向、前后景关系、参考图角色定位，用于身份锁定与多镜头 / 多集漂移诊断。 |
+| `entity-continuity-system` | 为跨镜头 / 跨集 / 跨媒介反复出现的角色、商品、道具、场景建立实体 ID、身份不变量、状态、批准视图、版本与镜头引用；维护实体事实源，不定义全局视觉风格，也不替代成片后的色光 / 空间 / 合成一致性审计。 |
+| `cross-shot-consistency-audit` | 已有一组入选镜头 / 海报 / 混合实拍 AI 素材，需定位身份、色彩、光向、材质、空间、运动或合成漂移时调用；输出锚点化差异矩阵、严重度与修复路由。 |
+
+### 五、视觉风格 · 美术 · 世界观
+
+| 技能 | 功能描述 |
+|------|----------|
+| `visual-style-aesthetic-direction` | 为 AI 图 / 视频 / 设计提示词执导通用高级视觉风格与审美系统（摄影、电影、插画、动画、3D、平面、产品、时尚、建筑、UI、实验媒体）；用于风格化、审美、画风、高级感、非套路观感、premium stylization。 |
+| `aesthetic-style-intelligence` | 追踪、评估并提炼当下与历史的审美风格信号，沉淀为可复用的艺术指导情报；用于视觉风格调研、跨媒介审美趋势侦察、风格锚点选取、高级 / 非套路视觉方向。 |
+| `visual-reference-vocabulary` | 主动发现 / 建议 / 保留并最小澄清高密度视觉参考锚点（导演、影片、摄影、动画、构图、运镜、光影、剪辑术语）；用于用户只知部分视觉词汇，想要更好运镜、张力、动漫冲击、电影感、商业质感或视觉名词锚点。 |
+| `production-design-worldbuilding` | 为 AI 图 / 视频创建连贯的美术设定与世界观；视觉世界规则、艺术指导、地点、建筑、道具、服装逻辑、载具 / 武器设计语言、色彩归属、材质系统、环境叙事、文化技术规则与视觉圣经交接。 |
+| `mokeaigc-v9` | 电影感世界观视觉开发工具；把一句灵感 / 氛围 / 文化 / 地点 / 类型 / 名字 / 参考图扩展为可信且可持续生成的想象世界，并用 6/9 张共享连续性锚点、不同叙事功能的电影静帧揭示居民、动物、建筑、地景、日常、迁徙、声音文化与权力压力。 |
+| `world-visual-development-director` | 面向 IM2 / GPT Image 2、Midjourney、概念艺术、电影世界板、大场景、反复出现的地点、生物栖息地与富含文化场景的「世界优先」图像开发导演；用于世界观图 / 世界板 / 大场景 / 环境设定 / 怪物生态 / 文化沉淀 / 空间透视 / 诗性巨构。 |
+| `minimum-visual-bible` | 用户准备批量生成 / 多镜头 / 多人协作，需把既定创作方向落实为最小视觉契约时调用；输出按风险裁剪的视觉字段、批准锚点、资产规则、技术规格与变更机制。 |
+
+### 六、材质 · 写实 · 生图提质
+
+| 技能 | 功能描述 |
+|------|----------|
+| `ai-material-realism` | 每个 AI 生图 / 视频提示词的**必备基线**；把提示词转译为物理可信的材质、光影、光学、运动真实与渲染引擎词汇；解决塑料感、贴图感、游戏渲染感、扁平打光，以及皮肤 / 金属 / 布料 / 雨地 / 玻璃等微观细节失真。 |
+| `im2-clean-image` | IM2 / GPT Image 2 生图与编辑的默认材质、干净渲染与负向提示词卫生层；用于 IM2 出图、重绘、干净图、瑕疵清理、负向词、材质质量、纹理光影或表面真实；防止噪点、鬼影纹理、潜在伪影、重复微图案、水印状痕迹、脏散景、塑料光泽、贴图感与负向污染。 |
+
+### 七、特效 · 机械变形
+
+| 技能 | 功能描述 |
+|------|----------|
+| `cinematic-vfx-director` | 为 AI 视频 / 电影提示词设计、路由、编排与审校电影级视觉特效；涉及冲击闪光、冲击波、武器轨迹、速度涂抹、魔法能量、烟雾火焰水流、变身生长、破坏碎屑火花、环境响应、自发光合成；特效廉价 / 脱节 / 过曝 / 遮挡动作时由它兜底。 |
+| `vfx-effect-construction-engine` | 从特效意图或参考出发，选主导家族、可见来源、材质形状、运动路径、空间景深、接触 / 操作、受者环境响应、峰值衰减与终点，构建并审计生成式 VFX 系统；用于特效、粒子、能量、法阵、修仙、魔法、爆炸、冲击波、空间裂缝、武器轨迹、变身特效。 |
+| `mechanical-transformation-design` | 设计可信的机械 / 生物机械变形、机甲变形分镜、载具变机器人、展开、护甲组装、表面替换、折叠伸缩锁定与武器变形；要求可见变形前沿、机构 / 材质来源、质量迁移、重心变化、重新抓握、支撑、惯性沉降与新操控行为。 |
+
+### 八、提示词 · 质检 · 防污染
+
+| 技能 | 功能描述 |
+|------|----------|
+| `ai-video-prompt-director` | 编排「导演模式 / 片场模式」AI 视频工作流；从创意意图读取出发，路由结构、故事、世界观、风格、视听语法、声音、连续性、动作节奏、电影级 VFX、材质真实、稳定锁、即梦 / Seedance 封装、预检、证据台账与迭代。 |
+| `ai-video-prompt-preflight` | 生成前 / 认真重试前的**必备预检层**；检查可行性、内部冲突、参考角色清晰度、资产就绪、调研完整、时序过载、镜头数、连续性锁、时间铰链 / 情绪逻辑、风格漂移、音乐意图、材质光影完整、运镜矛盾、模型限制、稳定锁、拆段策略与生成风险。 |
+| `ai-video-iteration-doctor` | 诊断 AI 视频 / 图像生成失败并给出下一步精确重试方案；当用户说「崩了、太假、动作软、运镜乱、站位变了、人脸变了、武器变了、穿模、抖动、闪烁、背景漂移、情绪生硬、质感差」等时使用。 |
+| `ai-video-output-review` | 渲染后逐帧检片；探查元数据、抽取带时间戳帧、做 contact sheet、对照提示词与参考，审提示词遵从度、身份 / 数量一致性、调度、运镜、运动、物理、审美、材质光影、叙事、音频、成片完整性。 |
+| `prompt-contamination-guard` | 审计并清理面向模型的图 / 视频生成提示词中的上下文残留、负向 / 修正联想泄漏、默认模板遗留、已加载标签、内部工作流语言、冲突锚点与正向语义过权重；防止干净提示词意外继承旧角色 / 道具 / 场景 / 色彩 / 运镜 / 失效模式。 |
+
+### 九、参考 · 调研 · 创意锚点 · 探索
+
+| 技能 | 功能描述 |
+|------|----------|
+| `creative-research-first` | 在做实质性创意提示词前先做网络调研；用于图像、视频、封面、角色、场景、世界观、动作、时尚、产品、建筑、音乐、脚本、广告及模型专属生成，尤其当质量依赖真实参考、当前平台能力、领域词汇、历史文化准确性或物理机制时。 |
+| `reference-hunting-board` | 为 AI 视频 / 图像创作搭建参考搜图板；用于用户需要视觉 / 运动 / 电影 / 帧 / 武术 / 武器参考、moodboard、搜索关键词、参考方向、来源狩猎计划，或说缺乏可看示例时。 |
+| `creative-anchor-director` | 主动发现、调研、选取并组合高密度语义参考锚点（导演、影片、工作室、动画师、摄影、艺术家、建筑、时尚、类型、剪辑流派、武术、舞蹈、武器系统、作曲家等）；用于用户只知部分名字、需补足锚点、探索新风格或动作语言。 |
+| `bounded-explore-select` | 在固定预算内批量探索方案、建立评分与淘汰理由，并把入选特征回灌下一轮；用于九九归一、variant generation、shortlisting、shot coverage，以及 Midjourney Personalization / Moodboard 偏好校准、练 P / 炼风格；只治理候选发散与收敛。 |
+| `invariant-exploration-director` | 项目既要角色 / 品牌 / 叙事事实稳定又要保留 AI 惊喜时调用；按风险把变量分为不变量、条件变量与探索变量，并设置人工批准门；只分配变量控制权。 |
+| `visual-calibration-loop` | 已有剧本 / 镜头表 / 品牌内容序列，需把视觉规则映射为情绪曲线、色彩脚本、获批关键帧与漂移复位规则时调用；专门治理视觉随时间的推进。 |
+| `constraint-input-router` | 当文字提示无法稳定控制构图、空间、景深、动作、比例、光照层级或实拍合成，或多张参考图职责冲突、需保真放大、图反推规范、区域颜色 / 材质迁移时调用；在参考图、遮罩、草图、深度、layout / 简易 3D、表演 / 动捕、光照参考、确定性图像处理间选择最低充分输入。 |
+| `film-breakdown-distiller` | 发现、分析并把影片 / 场景 / 片段 / 参考视频 / 拉片笔记蒸馏为可复用的电影语言机制、导演规则与 AI 视频提示词控件；用于拉片、参考复刻 / 裂变、原创建构、机制库更新。 |
+
+### 十、配乐 · 声音 · 混音
+
+| 技能 | 功能描述 |
+|------|----------|
+| `cinematic-music-sound-design` | 电影 / AI 视频 / 预告 / 动作 / 情绪戏 / 角色 PV / 广告 / MV 的**必备声音层**；设计配乐、音乐叙事、母题、速度节拍、和声、配器、声音设计、环境音、拟音、冲击、静默、空间音频、cue 时序与声画关系，以及 Suno / Udio AI 音乐提示词。 |
+| `score-and-mix-picture` | 分析已定剪的画面，推导出带时间码的音乐与音效 spotting，写出可生产的 AI 音乐生成提示词，选授权本地 SFX，再把生成 / 返回的音乐音效对画剪辑，交付对齐分轨与对白安全的完整混音；用于配乐建议、BGM 方向、音乐提示词、音效、卡点、对画剪音乐、混音、完整音轨。 |
+
+### 十一、视频生成模型（Seedance / 即梦 / H3）
+
+| 技能 | 功能描述 |
+|------|----------|
+| `seedance-20` | 在任何平台上创建 / 改良 / 排查 Seedance 2.0 视频（Dreamina、即梦、剪映、豆包、火山 / Ark、BytePlus、Runway 的 Seedance 路由、fal 及多家第三方路由）；覆盖文 / 图 / 视频 / 参考生视频、首末帧、对白、口型与音频、IP 安全改写、API 与定价、中英日韩西俄提示词。非 Seedance 模型不适用。 |
+| `jimeng-sd2-prompting` | 为即梦 SD2、Seedance 2.0 等创建 / 重写 / 诊断 / 结构化提示词，使用「刚刚 / 正在 / 即将」等时间铰链做自然情绪推进，并强制叠加美学、材质光影与渲染引擎真实层；覆盖文生 / 图生 / 首末帧 / 多帧 / 参考图 / 音频参考 / 口播 / 广告 / 短剧。 |
+| `minimax-h3-prompting` | 把模糊创意导向可生成的 MiniMax H3 / Hailuo H3 提示词，或诊断已检视的 H3 输出；用于 T2VA / I2VA / FL2VA / L2VA / Ref2VA、文字标题运动、包装、转场、产品片、UI 原型、角色 / 游戏展示、MV / 预告 / OP 包、风格化 VFX 与多模态参考规划。 |
+
+### 十二、情绪表演导演
+
+| 技能 | 功能描述 |
+|------|----------|
+| `performance-scene-director` | 统一设计影视情绪表演场景——怒戏、哭戏、哀戏、喜戏、乐戏及混合情绪表演；用于 AI 视频 / 图像提示词、Seedance / 即梦 / Pika / Runway 情绪片段、表演微动作、情绪递进、镜头灯光声音节奏、参考图角色表演迁移，是五类情绪导演 skill 的共享底座。 |
+
+### 十三、技能自进化 · 知识蒸馏
+
+| 技能 | 功能描述 |
+|------|----------|
+| `global-skill-evolution` | 通过证据驱动发现、根因诊断、Nuwa 式综合、Darwin 式评估、可逆棘轮、capsule 晋升、结构审计与周期自动化来治理并持续改善技能栈；用于优化 / 重构技能、审计全局技能架构、判断经验归属、诊断触发 / 路由漂移、验证技能改动取舍。 |
+| `longform-skill-distiller` | 把书、长视频转录、播客、课程或访谈蒸馏为一组可执行的技能，并整合进现有技能生态，明确归属、交接、重叠控制与跨技能路由测试；用于「拆书 / 把 XX 做成 skill / 把视频播客课程蒸馏成 skill」。 |
+
+---
 
 ## 更新与回滚
 
-- 更新：重新跑安装脚本或 `npx skills add` 会覆盖到最新。
-
-- 回滚：安装脚本在覆盖前会把旧版备份到 `~/.workbuddy/skill-backups/`，把对应备份目录拷回 `~/.workbuddy/skills/` 即可。
+- **更新**：重新跑安装脚本或 `npx skills add` 会覆盖到最新。
+- **回滚**：安装脚本在覆盖前会把旧版备份到 `~/.workbuddy/skill-backups/`，把对应备份目录拷回 `~/.workbuddy/skills/` 即可。
 
 ## 仓库地址
 
