@@ -163,6 +163,8 @@ A mechanism name may recur briefly as a handle. Its geometry, path, lifecycle, r
 
 ### Apply the deletion test
 
+Protect verbatim dialogue, signs and subtitles requested for this version. If an obsolete prop name survives only in required on-screen text, preserve the exact copy and remove the obsolete object from scene-control language. In audit mode report the distinction without rewriting.
+
 For every repeated-looking clause, ask:
 
 ```text

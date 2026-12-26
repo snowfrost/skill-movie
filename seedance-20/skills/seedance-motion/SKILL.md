@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+If the accepted frame shows the door halfway open, start with the hand already on the handle and continue the swing from that angle.
+
 # seedance-motion
 
 Use physical verbs and consequences. Motion should be observable on screen, timed within the clip, and assigned to a subject or object. Prefer one strong action with a visible endpoint over several vague actions competing for attention.

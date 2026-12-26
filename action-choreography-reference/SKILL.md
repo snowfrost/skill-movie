@@ -398,13 +398,13 @@ If any field is missing, the action may look stylish but will probably read as w
 
 ## Hit-Acknowledgment Triad
 
-For every **principal hit** whose job is to prove that someone was truly struck, do not stop at body squash, pose displacement, camera shake, or particles. The receiver must acknowledge the hit through three coordinated channels:
+For a principal hit, prove the strike through the channels the delivery medium can show. Body squash, shake or particles alone are insufficient.
 
 1. **Structural response**: local compression or deflection at the contact point propagates through the head/shoulder/spine/hip/guard and into a corrective step, slide, fold, turn, or loss of line.
 2. **Performance and physiological response**: when the face is readable, the expression changes in the direction and intensity of the impact—blink or eyelid squeeze, brow compression, jaw or cheek displacement, gaze break, breath interruption, short exhale, delayed guard return, or brief loss of focus—then recovers into the next intention. Do not keep an unchanged cool face through a confirmed heavy hit.
-3. **Synchronized audio response**: contact transient, clothing/body sound, breath or restrained grunt, foot scrape, surface response, and room/space resonance align with the visible hit and its aftermath. Sound confirms material, distance, and consequence rather than decorating the cut.
+3. **Synchronized sound where audible**. With audio, align contact, breath, clothing and room response to the strike. For a silent storyboard or still, assess support, center of mass, force transfer and displacement. Sound cues are optional post notes.
 
-Body deformation without performance and audio acknowledgment often reads as rubbery animation rather than impact. Conversely, facial acting or loud sound without structural force transfer reads as a fake hit. The three channels may be distributed across a contact view and a very short reaction view, but they must belong to the same causal event.
+Only require facial evidence when the face is readable. With sound enabled, distribute applicable channels across the impact and brief recovery if needed. A loud cue cannot substitute for structural force transfer.
 
 Do not apply the full triad at maximum intensity to every touch. In a dense short fight, normally designate only one to three hero hits for full acknowledgment. Minor contacts use compressed proof such as guard vibration, cloth snap, micro-blink, breath tick, foot correction, or short recoil so the fight stays fast. Reaction duration scales with impact grade and must not turn the receiver into a frozen performer.
 
@@ -455,5 +455,5 @@ Setup -> commitment -> contact/near miss -> receiver response
 - Describe weapon edge/point direction, grip-relative balance, support, inertia, braking, and recovery rather than tactical harm details.
 - Superhuman strength must move force into the weapon, floor, air, target, or environment; it must not erase recoil and inertia.
 - Use camera shake, sparks, particles, and blur only as secondary evidence.
-- For principal hits, require structural force transfer, receiver performance/physiology, and synchronized impact sound. Treat unchanged facial expression, silent contact, or body squash alone as incomplete hit acknowledgment.
+- Verify force transfer in every principal hit. Require facial response only when visible and impact sound only when the requested output includes audible contact.
 - Mark uncertain niche techniques with `?` and provide a descriptive alternative.

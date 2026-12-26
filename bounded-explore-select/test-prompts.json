@@ -29,7 +29,7 @@
       "id": "should-not-trigger-01",
       "type": "should_not_trigger",
       "prompt": "我们还没决定作品讲什么、给谁看，也没有任何批准参考或最低验收标准。先直接帮我批量生成 100 个完全不同的方向，总能撞到一个好的。",
-      "expected_behavior": "不应激活 bounded-explore-select；应先激活 creative-north-star，并视需要补 minimum-visual-bible。没有目标与锚点时不得用候选评分事后合理化方向。",
+      "expected_behavior": "便携版由 director-workflow-70 先确认目标和证据，必要时再补 minimum-visual-bible。暂停生成与候选评分。",
       "notes": "跨 skill 混淆诱饵：创作目标未定，不具备有界探索的评分前提。诱饵零容错。"
     },
     {
@@ -50,14 +50,14 @@
       "id": "should-trigger-mj-01",
       "type": "should_trigger",
       "prompt": "同一个 MJ profile 同时混入奢华美妆和纪实工业，输出越来越串味。请按有限批次、分层筛选和停止/拆分规则处理。",
-      "expected_behavior": "应激活 bounded-explore-select，定义两个目标分布与冲突维度，停止混选并在必要时拆 profile/Moodboard；参数兼容交给 midjourney-generation-adapter。",
+      "expected_behavior": "由 bounded-explore-select 定义两个目标分布，停止混选，必要时拆分偏好。参数兼容由 creative-research-first 按可用官方依据核查。",
       "notes": "MJ 偏好资产正面场景。"
     },
     {
       "id": "should-not-trigger-mj-01",
       "type": "should_not_trigger",
       "prompt": "目标风格已经批准，只查当前 V8.1 的 --p、--sref 与 --sw 是否兼容。",
-      "expected_behavior": "不应由 bounded-explore-select 主导；应激活 midjourney-generation-adapter。",
+      "expected_behavior": "仅由 creative-research-first 按可用官方资料核验兼容性。无依据则标待核实。",
       "notes": "平台兼容诱饵，零容错。"
     },
     {

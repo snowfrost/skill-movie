@@ -6,13 +6,19 @@
 
 ## 安装方式
 
-**① 一行命令（推荐，按子技能安装）**
+**① 单项安装**
 
 ```bash
 npx skills add snowfrost/skill-movie@<skill-name>
 ```
 
-例如：`npx skills add snowfrost/skill-movie@director-workflow-70`
+例如 `npx skills add snowfrost/skill-movie@ai-video-output-review`。脚本依赖见该目录的 `scripts/requirements.txt`。
+
+**导演工作流建议整包安装。** 单装 `director-workflow-70` 只能做规划和有限草稿。要交付完整视频提示词，至少将以下目录并排放在同一个 skills 根目录。
+
+- 通用层包括 `director-workflow-70`、`cinematic-audiovisual-language`、`professional-storyboard-director`、`ai-material-realism`、`cinematic-music-sound-design` 和 `ai-video-prompt-preflight`。
+- 根据目标平台选一个编译器。即梦 SD2 用 `jimeng-sd2-prompting`，其他 Seedance 2.0 界面用完整的 `seedance-20`，MiniMax H3 用 `minimax-h3-prompting`。
+- 按具体场景添加动作、特效等专项。跨集时先由 `entity-continuity-system` 登记实体，再由 `character-continuity-bible` 编译当集约束。缺必需组件时只提供有限检查，并列出缺项。只要分镜时无需平台编译与提示词预检。
 
 **② 一键安装全部（跨平台脚本）**
 
@@ -24,11 +30,23 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 bash install.sh
 ```
 
-脚本会把 `./<每个 skill 目录>` 复制到 `~/.workbuddy/skills/`，已存在的先自动备份到 `~/.workbuddy/skill-backups/`。
+两个脚本默认复制到 `~/.workbuddy/skills/`，已有同名目录会跳过。PowerShell 可用 `-Destination` 指定其他宿主的 skills 根目录。请勿把目标设为源码目录。
 
 **③ 手动复制**：把本仓库任意 skill 目录复制到 `~/.workbuddy/skills/` 即可。
 
 ---
+
+## 离线回归
+
+在仓库根目录执行 `python -m unittest discover -s tests -v`，建议 Python 3.11 及以上。测试使用临时目录、模拟网页响应、合成图案和测试噪声。测试安装脚本仅操作临时样例。需要完整覆盖时，准备 FFmpeg、ffprobe、验片依赖、requests 与 beautifulsoup4。Windows 下可将 `MOVIE_TEST_BASH` 指向 Git Bash。设置 `MOVIE_VALIDATOR` 可指定本地 `quick_validate.py`。请单独查看跳过项。
+
+路由检查验证本包的接口、文件与样例预期。它不能代替独立模型盲测和生成质量评估。原版测试记录只描述当时环境，便携版优先使用本包内的实际入口。
+
+## 发布清单
+
+安装 PyYAML 后，在仓库根目录执行 `python -B package_manifest.py` 校验全部顶层技能。发布者确认改动后执行 `python -B package_manifest.py --write`，再运行一次只读校验。名称、分类和入口需人工审核。工具同步更新 `PACKAGE_MANIFEST.json` 中的摘要和描述，以及 `FILE_HASHES.sha256` 的目录摘要。后者每行对应一个技能目录，不能直接交给按文件校验的 `sha256sum -c`。
+
+旧清单未记录目录摘要的计算规则。新版 `sha256-sorted-posix-files-lf-v1` 遍历每个技能目录及其子目录，忽略 `__pycache__`、`.pyc`、`.pyo`、`Thumbs.db`、`.DS_Store` 和 `desktop.ini`，拒绝符号链接。按相对路径的 Unicode 码点升序排列，分隔符统一为 `/`。可按 UTF-8 解码且不含 NUL 的文本将 CRLF 统一为 LF，其他内容按原始字节计算。每个文件生成一行，依次写入小写 SHA-256、两个空格、相对路径和 LF。将所有行以 UTF-8 编码拼接后再取 SHA-256，得到目录摘要。根目录的安装器、测试和清单自身不计入目录摘要。
 
 ## 子技能分类总览（50 个）
 
@@ -151,8 +169,8 @@ bash install.sh
 
 ## 更新与回滚
 
-- **更新**：重新跑安装脚本或 `npx skills add` 会覆盖到最新。
-- **回滚**：安装脚本在覆盖前会把旧版备份到 `~/.workbuddy/skill-backups/`，把对应备份目录拷回 `~/.workbuddy/skills/` 即可。
+- **更新** 先取得新版仓库并确认已保留本地修改。PowerShell 执行 `powershell -ExecutionPolicy Bypass -File install.ps1 -Force`，Bash 执行 `FORCE=1 bash install.sh`。仅显式更新才会备份并替换已有目录。使用 npx 时以该工具实际提示为准。
+- **回滚** 确认目标路径后，先移开待回滚的副本，再将 `~/.workbuddy/skill-backups/skill-movie-<时间戳>/` 下对应的旧目录完整复制回安装位置。
 
 ## 仓库地址
 

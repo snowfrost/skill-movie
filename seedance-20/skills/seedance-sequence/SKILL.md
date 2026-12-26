@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Review the bundled evals/evals.json cases for rejected takes, accepted deviations, completed events and reserved future beats. Test the prompt against observed state before handoff.
+
 # seedance-sequence
 
 Use this when the user's idea is larger than one reliable generation, when connected clips are requested, or when the user says continue, extend, next part, part two, next scene, or make it longer. Plan globally, generate locally: the skill plans the whole story, but compiles only the next unresolved clip.

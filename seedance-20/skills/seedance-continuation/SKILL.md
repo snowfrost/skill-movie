@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+For a draft without an observed last frame, label every inherited state provisional. Never promise a seamless match. If an approved frame contradicts the plan, inherit the frame.
+
 # seedance-continuation
 
 Use this for seamless continuation, intentional next shots, bridge clips, tail repair, and re-anchoring after drift. A continuation prompt must be grounded in accepted footage, not only in the old plan.

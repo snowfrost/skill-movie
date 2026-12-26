@@ -163,9 +163,9 @@ def consume_spore(args: argparse.Namespace) -> None:
 def distinct_success_contexts(con: sqlite3.Connection, capsule_id: str) -> int:
     return con.execute(
         """
-        SELECT count(DISTINCT context_key)
+        SELECT count(DISTINCT trim(context_key))
         FROM capsule_events
-        WHERE capsule_id=? AND event_type='application_success' AND context_key<>''
+        WHERE capsule_id=? AND event_type='application_success' AND trim(context_key)<>''
         """,
         (capsule_id,),
     ).fetchone()[0]
@@ -186,9 +186,30 @@ def latest_success_id(con: sqlite3.Connection, capsule_id: str) -> int:
         """
         SELECT coalesce(max(id), 0) FROM capsule_events
         WHERE capsule_id=? AND event_type='application_success'
+              AND trim(context_key)<>''
         """,
         (capsule_id,),
     ).fetchone()[0]
+
+
+def eligible(con: sqlite3.Connection, row: sqlite3.Row, policy: bool = False) -> bool:
+    """One evidence gate for promotion, explicit activation, and validation."""
+    if row["status"] in ("archived", "deprecated") or row["evidence_confidence"] < 0.70:
+        return False
+    last_counter = latest_counterexample_id(con, row["id"])
+    if last_counter and latest_success_id(con, row["id"]) <= last_counter:
+        return False
+    if (row["capsule_class"] == "architecture" and row["knowledge_kind"] in ("rule", "process")
+            and row["evidence_confidence"] >= 0.85):
+        if policy:
+            return True
+        if row["status"] == "active" and con.execute(
+            """SELECT 1 FROM capsule_events WHERE capsule_id=? AND event_type='activation'
+               AND result LIKE 'user-confirmed policy decision%' AND id>?""",
+            (row["id"], last_counter),
+        ).fetchone():
+            return True
+    return row["success_count"] >= 2 and distinct_success_contexts(con, row["id"]) >= 2
 
 
 def record_event(args: argparse.Namespace) -> None:
@@ -200,6 +221,7 @@ def record_event(args: argparse.Namespace) -> None:
     }
     with connect(args.db) as con:
         ensure_schema(con)
+        con.execute("BEGIN IMMEDIATE")
         row = get_capsule(con, args.id)
         event_type = event_map[args.outcome]
         con.execute(
@@ -232,9 +254,7 @@ def record_event(args: argparse.Namespace) -> None:
             evidence = clamp(evidence - 0.15)
             stability = clamp(stability - 0.15)
             failure_count += 1
-            if status == "active":
-                status = "validated"
-            elif status == "validated":
+            if status in ("active", "validated"):
                 status = "provisional"
 
         con.execute(
@@ -259,24 +279,20 @@ def record_event(args: argparse.Namespace) -> None:
 
         row = get_capsule(con, args.id)
         contexts = distinct_success_contexts(con, args.id)
-        last_counterexample = latest_counterexample_id(con, args.id)
-        last_success = latest_success_id(con, args.id)
         next_status = row["status"]
         if next_status == "candidate" and success_count >= 1 and contexts >= 1:
             next_status = "provisional"
-        if (
-            next_status in ("candidate", "provisional")
-            and success_count >= 2
-            and contexts >= 2
-            and evidence >= 0.70
-            and last_success > last_counterexample
-        ):
+        can_validate = eligible(con, row)
+        if next_status in ("candidate", "provisional") and can_validate:
             next_status = "validated"
+        if next_status in ("active", "validated") and not can_validate:
+            next_status = "provisional"
         if next_status != row["status"]:
             con.execute(
                 "UPDATE capsules SET status=?, updated_at=datetime('now') WHERE id=?",
                 (next_status, args.id),
             )
+        if next_status != row["status"] and (can_validate or row["status"] == "candidate"):
             con.execute(
                 """
                 INSERT INTO capsule_events(capsule_id, event_type, context, result, source)
@@ -292,6 +308,7 @@ def record_event(args: argparse.Namespace) -> None:
 def activate(args: argparse.Namespace) -> None:
     with connect(args.db) as con:
         ensure_schema(con)
+        con.execute("BEGIN IMMEDIATE")
         row = get_capsule(con, args.id)
         policy_ok = (
             args.policy_decision
@@ -299,9 +316,11 @@ def activate(args: argparse.Namespace) -> None:
             and row["knowledge_kind"] in ("rule", "process")
             and row["evidence_confidence"] >= 0.85
         )
-        if row["status"] != "validated" and not policy_ok:
-            raise SystemExit("Activation requires validated status or a qualified --policy-decision.")
-        targets = list(dict.fromkeys(loads(row["target_skills"]) + args.target_skill))
+        if (row["status"] != "validated" and not policy_ok) or not eligible(con, row, policy_ok):
+            raise SystemExit("Activation requires current validated evidence or a qualified policy decision, with no unresolved counterexample.")
+        targets = list(dict.fromkeys(t.strip() for t in loads(row["target_skills"]) + args.target_skill if t.strip()))
+        if not targets:
+            raise SystemExit("Activation requires at least one target skill.")
         con.execute(
             """
             UPDATE capsules SET status='active', target_skills=?, updated_at=datetime('now')
@@ -309,7 +328,9 @@ def activate(args: argparse.Namespace) -> None:
             """,
             (dumps(targets), args.id),
         )
-        reason = args.reason or ("user-confirmed policy decision" if policy_ok else "validated capsule activation")
+        reason = args.reason or "validated capsule activation"
+        if policy_ok:
+            reason = "user-confirmed policy decision" + (f": {args.reason}" if args.reason else "")
         con.execute(
             """
             INSERT INTO capsule_events(capsule_id, event_type, context, result, source)
@@ -458,10 +479,14 @@ def validate(args: argparse.Namespace) -> None:
                     errors.append(f"{row['id']}.{key}: {exc}")
             if not row["failure_conditions"].strip():
                 errors.append(f"{row['id']}.failure_conditions is empty")
-            if row["status"] == "active" and not loads(row["target_skills"]):
-                errors.append(f"{row['id']} is active without target_skills")
-            if row["status"] in ("validated", "active") and row["evidence_confidence"] < 0.70:
-                errors.append(f"{row['id']} has low evidence confidence for {row['status']}")
+            if row["status"] == "active":
+                try:
+                    if not any(t.strip() for t in loads(row["target_skills"])):
+                        errors.append(f"{row['id']} is active without target_skills")
+                except ValueError:
+                    pass  # Malformed JSON already reported above.
+            if row["status"] in ("validated", "active") and not eligible(con, row):
+                errors.append(f"{row['id']} lacks current evidence for {row['status']}")
         integrity = con.execute("PRAGMA integrity_check").fetchone()[0]
         if integrity != "ok":
             errors.append(f"sqlite integrity: {integrity}")

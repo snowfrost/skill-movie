@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Handoff check. A holds the card in the right hand on screen left. Both touch its opposite edges during transfer. B holds it in the left hand on screen right after release. Persist the final owner.
+
 # seedance-characters
 
 Use this for identity, consistency, multi-character blocking, wardrobe continuity, hand safety, expression control, and likeness-sensitive character guidance. Character prompting must remove ambiguity before adding style.

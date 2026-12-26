@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Al cambiar de idioma, conserva [Image1] para la identidad y [Video2] para el movimiento. Comprueba los dos identificadores al terminar.
+
 # seedance-vocab-es
 
 Use Spanish cinematic vocabulary when the user asks for Spanish prompts, bilingual delivery, or compact translation of camera, lighting, action, VFX, audio, and production constraints. Preserve reference tags exactly: `[Image1]`, `[Video1]`, `[Audio1]` must never be translated.

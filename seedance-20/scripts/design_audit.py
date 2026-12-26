@@ -62,12 +62,34 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("repo", nargs="?", default=".")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--development", action="store_true", help="Audit upstream site and gallery assets")
     args = parser.parse_args()
 
     root = Path(args.repo).resolve()
     errors = []
 
     readme = root / "README.md"
+    if not args.development:
+        # The installer intentionally excludes upstream gallery images.
+        if not readme.is_file():
+            print("Installed package guide missing")
+            return 1
+        text = readme.read_text(encoding="utf-8")
+        required = ["SKILL.md", "docs/README.zh.md", "docs/README.ja.md", "docs/README.ko.md",
+                    "scripts/validate_skills.py", "scripts/source_registry_check.py",
+                    "references/source-registry.md", "evals/evals.json"]
+        for rel in required:
+            if rel not in text or not (root / rel).is_file():
+                errors.append(f"missing package guide entry or target: {rel}")
+        for link in re.findall(r"\]\(([^)]+)\)", text):
+            if not (root / link).is_file():
+                errors.append(f"broken guide link: {link}")
+        for err in errors:
+            print(err)
+        if errors:
+            return 1
+        print("Installed package guide and local links passed. Site gallery requires --development.")
+        return 0
     if not readme.exists():
         errors.append("README.md missing")
     else:

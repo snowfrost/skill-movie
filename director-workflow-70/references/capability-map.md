@@ -9,12 +9,12 @@
 - visual style, named anchors, materials, lighting, texture, and clean rendering;
 - character/entity continuity and cross-shot audit;
 - world/production design and visual-world exploration;
-- performance direction, sound design, Seedance audio, 即梦 SD2 and Seedance prompting;
+- performance direction, sound design, Seedance audio, MiniMax H3, 即梦 SD2 and Seedance prompting;
 - output review, mechanism-level failure diagnosis, and targeted iteration.
 
 ## Intentionally omitted from the portable 70-percent profile
 
-- private Sophia memory, casebook, ledger, capsule, semantic recall, and automations;
+- private Sophia memory, casebook, ledger, automatic capsule recall, semantic recall, and automations;
 - browser/desktop control, accounts, credentials, and local machine configuration;
 - generation/download archive watchers and project-specific file routing;
 - Blender, mocap, whitebox previs, and editing-software control;

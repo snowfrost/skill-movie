@@ -38,15 +38,15 @@ Read only what the task needs:
    - grip/support requirements;
    - movement and braking signature.
 3. Choose the transformation domain:
-   - engineered mechanism: choose 2-4 mechanism families from `references/mechanism-vocabulary.md`;
+   - engineered mechanism. Use only supported mechanisms in the drawing or brief. A single hinge is sufficient. Consult `references/mechanism-vocabulary.md` only for actual parts,
    - biomechanical armor or material replacement: use `references/transformation-frontier.md`.
-4. Stage the transformation:
+4. Select only supported stages. For a simple folding table, compare the open position, hinge rotation and folded stop against the reference. Skip absent parts and stages.
    - physical or behavioral trigger;
    - release/unlock;
    - pre-crack, seam activation, or old-surface withdrawal;
    - primary deployment or active transformation frontier;
    - internal structure reveal when relevant;
-   - secondary extension;
+   - secondary extension only if the design contains it,
    - mass migration and alignment;
    - regrip/rebrace;
    - final tension/lock;
@@ -78,7 +78,7 @@ Negative constraints:
 - State how the center of mass and rotational inertia change.
 - Require a regrip, stance change, brace, carrier adjustment, or mechanical support when the new load demands it.
 - Do not let compact and expanded forms accelerate, stop, and recover identically.
-- Use staged deployment; keep one mechanism readable per close-up.
+- Keep a single hinge readable in close-up. Use multiple stages only if actual mechanisms require them.
 - Do not transform the whole body or object simultaneously. Move one readable frontier through named regions.
 - Bind each material to a distinct behavior: old surface exits, inner structure appears, new surface grows/slides/locks, and energy remains confined to its source or seams.
 - Use a short flash, smoke, spark, body turn, or foreground wipe only to bridge the hardest boundary; restore continuous structure immediately afterward.

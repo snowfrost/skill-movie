@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Treat bundled limits as historical. Record provider, URL and verification date for each live claim. If the surface cannot be checked, provide generic prompt guidance without asserting current availability, limits or prices.
+
 # seedance-pipeline
 
 Use this for operational workflows, APIs, web surfaces, post-production, and integration planning.

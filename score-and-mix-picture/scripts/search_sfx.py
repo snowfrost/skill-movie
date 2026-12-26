@@ -117,7 +117,7 @@ def main() -> int:
     catalog = json.loads(catalog_path.read_text(encoding="utf-8-sig"))
     terms = query_terms(args.query)
     if args.query.strip() and not terms:
-        print(f"query={args.query!r} terms=<unrecognized> results=0")
+        print("[]" if args.json or args.plan_snippet else f"query={args.query!r} terms=<unrecognized> results=0")
         return 0
     ranked = []
     for entry in catalog["entries"]:

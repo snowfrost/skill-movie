@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+두 사람의 대화에서는 A가 “기다려”라고 말할 때 B는 듣기만 한다. 다음 대사에서만 화자를 바꾼다.
+
 # seedance-vocab-ko
 
 Use Korean cinematic vocabulary when the user asks for Korean prompt wording, bilingual delivery, compact translation, or production vocabulary for camera, lighting, action, VFX, audio, and constraints. Preserve reference tags exactly: `[Image1]`, `[Video1]`, and `[Audio1]` must not be translated.

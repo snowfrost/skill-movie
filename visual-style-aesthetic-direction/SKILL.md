@@ -5,6 +5,9 @@ description: "Direct universal advanced visual style and aesthetic systems for A
 
 # Visual Style Aesthetic Direction
 
+
+For a text-only visual specification in this bundle, separate fixed subject, style, material, lighting and camera intent from per-shot variables. Deliver text only. Do not escalate to an asset or generation workflow.
+
 ## Bottom-Layer Reasoning
 
 Apply the `think-one-step-further` mechanism as a lightweight check:
@@ -279,12 +282,12 @@ Treat the image as dirty if any of these are visible:
 - dirty edges around hair, transparent fabric, limbs, props, or foreground details;
 - brush strokes that do not belong to a defined layer such as paper, background ink, fabric impasto, metal highlights, weathering, or effect trail.
 
-If the image is not dirty, do not run a cleanup pass; preserve the accepted result. If the image is dirty but the concept is good, do a single targeted cleanup/edit pass before redesigning. The cleanup prompt must preserve identity, pose, costume, composition, palette, and style while removing only unowned noise, muddy haze, clutter, and dirty edges.
+In review-only mode, identify locations and suggest repairs, then stop. For authorized editing, list only visible elements to protect. Limit a local repair to the affected region and compare before another pass. Rebuild the whole image only with permission for widespread contamination. Preserve the source when no defect is visible.
 
-Use this cleanup language:
+Adapt the repair description to the actual subject. An empty landscape stays empty.
 
 ```text
-Clean the image without redesigning it. Preserve the exact character, face, pose, costume, props, composition, palette, and painterly style. Remove random speckles, muddy haze, uncontrolled splatter, dirty edges, and texture pollution over the face/hands/weapon/accessories. Keep deliberate brushwork, paper grain, controlled ink strokes, and impasto highlights. Increase clean negative space and subject-background separation. Do not over-clean into plastic or flat anime.
+Keep the approved framing, palette, brushwork and visible features unchanged. Within [affected area], correct [observed artifact] while preserving [intentional surface marks]. Keep all other regions unchanged.
 ```
 
 ## Avoid

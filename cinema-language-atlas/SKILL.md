@@ -22,6 +22,7 @@ Prefer specific mechanisms over taste labels. Do not treat one film, director, o
 1. Start with 2-5 research questions that could change the analysis or prompt design.
 2. Check the relevant reference file before browsing or writing.
 3. Browse current sources when the request needs external evidence, source freshness, or new examples.
+   A historic film-stock entry can establish past appearance. For “is it still sold?” verify current manufacturer or distributor evidence when allowed, otherwise leave availability unconfirmed.
 4. Separate technical description from shot function:
    - technical description: shot scale, angle, movement, duration, lens/focus, transition, match, sound, blocking;
    - shot function: what the shot makes the viewer know, feel, compare, anticipate, or reconstruct.

@@ -5,6 +5,8 @@ description: Front-load web research before substantial creative prompt work for
 
 # Creative Research First
 
+
+Source restrictions and privacy override every later research minimum. Apply them before using any tool.
 ## Bottom-Layer Reasoning
 
 Apply `sophia-mode` retrieval routing and `think-one-step-further`:
@@ -36,11 +38,11 @@ When the user asks for "大批量通用参考", "不要只适用于这个", "动
 
 ## Aesthetic Research Gate
 
-For any non-trivial **base aesthetic / visual master / premium style / 画面质感 / 审美方向** decision, do not rely on memory, generic taste words, or a few familiar names. Run a focused but broad enough reference sweep before writing the visual master.
+First enforce source limits. If browsing is forbidden, only supplied materials are permitted, or a search could expose private content, use local evidence exclusively. Make no external requests. Record unresolved facts and stop before any search quota below. For complete supplied inputs, research only remaining decision-critical gaps.
 
 Minimum sweep:
 
-- search 3-5 distinct reference lanes, such as film cinematography, animation surface treatment, production design, photography/editorial finish, VFX/compositing, game/CG lookdev, graphic design, or relevant niche artists/studios;
+- when permitted and useful, compare up to 3–5 distinct lanes selected for those gaps,
 - inspect more than the first obvious result when taste is open or the user complains the result is cheap;
 - compare at least 4-8 candidate anchors when the aesthetic is still unresolved;
 - keep only the smallest compatible stack after research.
@@ -85,7 +87,7 @@ Avoid shallow cultural sticker work:
 
 ## When Research Is Required
 
-Browse before final prompt creation when:
+Only after the source and privacy check above, consider web research when
 
 - the user asks for a new creative concept, scene, character, cover, world, fight, vehicle, script, score, or sound plan;
 - the task references a profession, historical period, culture, real object, physical mechanism, musical tradition, production process, or unfamiliar aesthetic;
@@ -95,13 +97,13 @@ Browse before final prompt creation when:
 - the user asks for or critiques base aesthetics, 画面质感, 审美, 高级感, style bible, visual master, non-generic style, or says the result feels cheap;
 - previous attempts failed and external references can clarify the mechanism.
 
-Skip or minimize browsing when:
+Local evidence alone is sufficient when
 
 - the user asks for a tiny wording change;
 - the task is a direct transformation of complete supplied material;
 - current local files are the authoritative source;
-- the user explicitly says not to browse;
-- research would expose private material or add no decision value.
+- the user restricts sources or forbids browsing. This is a hard stop,
+- research would expose private material. Never send private references or identifiers to a search service.
 
 ## Research Lanes
 

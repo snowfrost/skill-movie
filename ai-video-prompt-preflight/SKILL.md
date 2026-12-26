@@ -4,7 +4,7 @@ description: "Mandatory final preflight layer before any generation-ready film/A
 ---
 # Portable Profile Note
 
-When installed from `director-workflow-portable-70`, route through `$director-workflow-70` and use only bundled skills. Missing private-memory, automation, tool-control, or archive handoffs are optional and must not block prompt work.
+Use the current route if present. For standalone preflight, build it locally as described below. Missing private memory, automation, tool-control, or archive handoffs do not block prompt work.
 
 
 # AI Video Prompt Preflight
@@ -35,16 +35,16 @@ Read only the file needed for the task:
 
 ## Workflow
 
-0. Verify the backstage Route Receipt from `$director-workflow-70`.
+0. Verify or reconstruct the internal Route Receipt. For an existing prompt with no prior context, read the shared stack and director baseline if available. Classify the task and read each applicable owner once. Record `task`, `stage`, `host/model/mode`, `layers`, `triggers`, `owners`, `files_read`, `skips` and `status` using actual evidence. Never request this internal record from the user or re-enter the director to obtain it.
    - It must state the task class, applicable mandatory layers, conditional triggers, one owner per active control surface, exact current Skill/reference files actually read, skipped conditional layers with reasons, and route status.
-   - Independently compare it with `../film-skill-orchestrator/references/mandatory-film-stack.md`; do not accept the receipt merely because it says `complete`.
+   - Independently compare it with `../director-workflow-70/references/mandatory-stack.md`; do not accept the receipt merely because it says `complete`.
    - A skill name, description, or route-plan mention is not proof that its current instructions were read.
-   - If the receipt is absent, an applicable mandatory layer is missing, an active surface has no owner or multiple owners, a selected owner was not actually read, or a conditional trigger disappeared without a reason, stop and repair the route before inspecting prompt wording.
-1. Identify the target model and generation mode if known.
+   - Repair missing or conflicting assignments once. If required files remain missing (including a standalone install), mark the route `incomplete`. Continue with the local checklist, report concrete findings and missing coverage, and withhold approval. Otherwise mark the route `complete` and assess prompt quality separately.
+1. Identify the target model and mode. Throughout this document the selected compiler overrides any incompatible local defaults for labels, order, budget and syntax. Apply Liu's local conventions only to compatible 即梦 SD2 / Seedance workflows. For MiniMax H3 use `../minimax-h3-prompting/references/official-prompt-protocol.md` exclusively for formatting, including exact visible copy. Skip local six-part and double-brace checks for H3. For an unspecified platform, provide a content review and leave host-specific checks pending.
    - For SD2 / Seedance-style workflows, classify the mode before approving the prompt: pure text, image-to-video, first/last frame, all-material/all-reference, multi-segment stitching, or prompt diagnosis.
    - If the user asks for directly copyable output, verify that the final answer has one standalone `完整可复制提示词` code block. Put only the model-ready prompt inside it, with positive stability locks included; keep generation mode, asset table, and preflight notes outside that block.
 
-   - In Liu's workflow, verify asset handles use `{{Image 1}}`, `{{Video 1}}`, and `{{Audio 1}}`. Reject `@Image1`, `@Video1`, `@material[...]`, or pseudo-layer tags in the final paste-ready prompt unless quoting external documentation outside the prompt.
+   - Only in the compatible optional local profile, verify asset handles use `{{Image 1}}`, `{{Video 1}}`, and `{{Audio 1}}`. Reject `@Image1`, `@Video1`, `@material[...]`, or pseudo-layer tags in the final paste-ready prompt unless quoting external documentation outside the prompt.
    - If `{{Video 1}}` is a whitebox / Blender previs / mocap reference, verify its role is motion/camera only: action rhythm, body weight, shot scale, camera distance, cut logic, and transition triggers. It must not control final character design, material, scene, grid floor, capsule body, labels, or preview render style.
    - For Liu's 15-second素材段 workflow, verify that the prompt has one main segment objective and 3-4 required state changes. If it tries to include a complete storyboard, multiple action chapters, transformation, fight, climax, and ending in one clip, mark it overloaded and reduce or split it.
    - Run a prompt-budget check before approving: Liu allows substantial copyable prompts up to roughly 3000 Chinese characters by default, so do not force arbitrary shortness. Preserve one primary fidelity spend, one secondary spend, one compact visual/material master, one compact camera master, minimum world identity, coverage-critical cuts, and event beats that add temporal change. If later beats repeat the masters or specialist layers read like pasted independent paragraphs, compress repetition rather than removing necessary control layers.
@@ -120,23 +120,23 @@ Read only the file needed for the task:
 
 ## Hard-Fail Checks
 
-- The backstage Route Receipt is absent or still marked `incomplete` for a substantial film/AI-video task.
-- The receipt omits an applicable layer required by `../film-skill-orchestrator/references/mandatory-film-stack.md`, or lists a final owner whose current `SKILL.md` / authoritative reference was not actually read.
+- Approval requires a complete Route Receipt for a generation-ready prompt. An incomplete route still permits the limited review above.
+- The receipt omits an applicable layer required by `../director-workflow-70/references/mandatory-stack.md`, or lists a final owner whose current `SKILL.md` / authoritative reference was not actually read.
 - An active control surface—structure, continuity, performance, action, camera, style, material, VFX, sound, platform packaging, or review—has no owner or competing owners.
 - A visible conditional trigger such as action, VFX, transformation, continuity, sound, output review, or platform-specific packaging is neither routed nor explicitly skipped with a concrete reason.
 - Final prompt drafting or packaging began before the route became complete.
 
 Mark the prompt as "needs revision" if any of these appear:
 
-- `镜头语言总控` lacks a compact compatible name-style camera-anchor set in a substantial camera-sensitive copyable prompt. For `视觉材质总控`, mark revision only when concrete material/light/render controls are missing, or when a named visual-material style is clearly needed for material/light/color/render identity. Write every used anchor as `X风格 + concrete visible result`.
-- The final copyable prompt contains exclusion, absence, correction, old-failure, or comparison wording inside the paste-ready block. Rewrite those lines as current positive visible/audible facts before delivery.
-- The final copyable prompt uses any legacy exclusion slot instead of `正向稳定约束`. Rewrite the final section as positive subject/camera/material/action stability locks.
-- The final copyable AI-video / SD2 / Seedance prompt does not follow Liu's fixed six-part order: `角色/资产锁定 -> 视觉材质总控 -> 镜头语言总控 -> 事件节拍 -> 声音 -> 正向稳定约束`, unless Liu explicitly requested another format. Rewrite before delivery; do not merely mention the issue.
+- The selected camera or material behavior is unclear or unsupported. A requested fixed camera and observable framing are sufficient. Named references require permission and an actual source. Lack of names alone is never a defect.
+- Prompt controls repeat negative diagnostics, corrections or obsolete comparisons. Use positive current facts. Preserve any user-mandated literal copy, dialogue and required protocol fields.
+- The local preset uses an obsolete exclusion slot where positive stability controls belong. Only enforce section names supported by the target interface.
+- For compatible 即梦 SD2 / Seedance only, check the order `角色/资产锁定 -> 视觉材质总控 -> 镜头语言总控 -> 事件节拍 -> 声音 -> 正向稳定约束` unless the user or target interface specifies another format.
 - Any concrete prompt element fails source tracing: it comes from an old project, old template, previous failure, default scene grammar, or assistant habit rather than the current instruction, supplied asset/reference, active global bible/continuity lock, or user-approved reusable rule. This includes positive stability locks; old-context nouns in any paste-target clause are still contamination.
 - The prompt imports a familiar/default template from a previous task—scene type, floor, staging, transformation room, opening routine, transition, or display grammar—that was not requested and that competes with the current explicit scene, movement path, active character state, or final handoff state. Treat this as template contamination / priority failure, not as a local wording issue.
 - Reference roles are missing or ambiguous, especially in multi-reference / 全能参考 mode.
-- Liu's paste-ready prompt uses `@Image1`, `@Video1`, `@material[...]`, or pseudo-layer tags instead of `{{Image 1}} / {{Video 1}}` local asset handles.
-- A supplied reference is called `参考图1`, `图1`, `第一张图`, bare `image1`, or similar generic prose instead of the exact local handle. On first mention, require the exact token plus a parenthesized role scope, e.g. `{{Image 1}}（角色身份、外观、服装与武器参考）`.
+- Asset labels violate the requested platform syntax. Enforce the local double-brace convention only when explicitly selected and compatible.
+- In the local double-brace convention, require the exact asset token plus a role scope on first mention, e.g. `{{Image 1}}（角色身份、外观、服装与武器参考）`.
 - A whitebox, Blender previs, or mocap reference video is allowed to control final character appearance, material, scene design, grid floor, capsule-body look, labels, or preview-render lighting instead of being limited to motion/camera/edit evidence.
 - The target generation mode is ambiguous even though the prompt depends on mode-specific behavior such as first/last frame, all-reference, multi-segment stitching, or image-to-video preservation.
 - The user asked for a complete copyable prompt, but the model-ready prompt is not in its own standalone code block, or positive stability locks are outside that block, or planning/preflight notes are mixed into the paste target.
@@ -181,7 +181,7 @@ Mark the prompt as "needs revision" if any of these appear:
 - Long garments, coats, hair, straps, or hanging props intersect the legs/body or float independently because the prompt supplies no delayed drag, collision/clearance, overshoot, and settling relation when that interaction is visible.
 - Render/solver terms such as RTAO, IK, collision mesh, PBR cloth, or velocity matching are used as executable magic words rather than being attached to a visible contact point, motion phase, surface response, or camera result.
 - Contact is represented only by sparks, particles, camera shake, or sound while bodies, weapons, stance, and spacing do not respond.
-- A principal hit produces body squash or silhouette deformation but the receiver keeps an unchanged expression, uninterrupted gaze/guard/breath, and no synchronized human or environmental sound; this reads as rubber deformation rather than a confirmed hit.
+- A principal hit lacks structural force transfer, readable receiver response when visible, or synchronized cues when audio is requested. For silent boards and stills check visible motion evidence only.
 - A transformed weapon changes size or mass distribution but keeps the same grip, stance, acceleration, stopping distance, and recovery.
 - A group-fight prompt asks all participants to attack simultaneously without relay order, foreground/midground/background ownership, or a funnel/triangle formation.
 - A mounted, vehicle, animal, or giant-creature action merges carrier/body motion with the attack and provides no support, traction, gait, suspension, or environmental force response.
@@ -189,8 +189,8 @@ Mark the prompt as "needs revision" if any of these appear:
 - Several segments use different names but repeat the same circular topology through footwork, blade path, body turn, camera orbit, and effects.
 - A heavy weapon is required to preserve uninterrupted momentum while changing from horizontal sweep to vertical wheel or reverse direction without a brake, catch, plant, regrip, or new guard.
 - Detailed shot instructions appear before any coherent global visual master, allowing later camera/action language to define an inconsistent default look.
-- A substantial AI-video prompt has action, event, creature, vehicle, PV, transformation, or material beats but omits the global camera / shot-style master near the beginning. If Liu asks for 镜头、分镜、运镜、张力, or has recently corrected that camera style was forgotten, the prompt must state the camera family, named anchors with functions, special storyboard language, shot-scale range, transition logic, and proof jobs before timed beats. Generic "dynamic camera" is not enough.
-- `镜头语言总控` omits the complete whole-film camera identity: compatible style anchors, perspective system, lens family, distortion, movement energy, framing/edit rhythm, transition language, or reveal logic.
+- A substantial camera-sensitive prompt omits the requested framing, camera behavior or proof jobs. A static shot can prove change through movement within the frame.
+- When a camera section is appropriate it lacks applicable details of perspective, shot size, movement or hold, framing, edit rhythm and reveal logic.
 - Normal `事件节拍` lines repeat the camera-master style names, lens vocabulary, or routine movement contract instead of inheriting it. Local camera wording belongs only to a genuine special-camera beat and must state its action/impact/occlusion trigger plus concrete visible result; vague, unmotivated, or master-conflicting local camera clauses fail.
 - The camera master promises inserts, close-ups, multi-cut coverage, or a wide spatial proof, but no event beat explicitly instantiates the required cut. When coverage is indispensable, require a concise local `cut trigger -> changed scale/height/angle/lens relation -> proof task -> continuity handoff`; master-only wording such as `穿插特写`, `多景别`, or `快速切镜` does not pass.
 - The global visual master is a long name/adjective dump with no stable medium, palette ownership, material-light system, or rendering hierarchy.
@@ -252,12 +252,12 @@ Preflight：
 
 ## Quality Gate
 
-- Is there a complete Route Receipt, independently reconciled against `../film-skill-orchestrator/references/mandatory-film-stack.md`?
+- For final approval, is the Route Receipt complete and independently reconciled against `../director-workflow-70/references/mandatory-stack.md`?
 - Were the current instructions of every applicable mandatory layer and final surface owner actually read rather than inferred from names or descriptions?
 - Does every active control surface have exactly one owner, and does every skipped conditional layer have a concrete reason?
 - Are reference roles explicit?
-- Are asset handles written in Liu's local `{{Image 1}} / {{Video 1}}` format rather than @-style or pseudo-layer tags?
-- Does each supplied asset's first mention use the exact handle plus a parenthesized role scope, such as `{{Image 1}}（角色身份与外观参考）`, rather than `参考图1` or `图1`?
+- Are labels valid for the target interface, including any required platform syntax?
+- Does each supplied asset have a clear role on first mention? Do not force a local label on another platform.
 - If a reference video is a whitebox/previs/mocap render, is it restricted to motion, body weight, camera distance, shot scale, cut logic, and action rhythm only?
 - Is the generation mode explicit and compatible with the available assets?
 - If the output is meant to be pasted directly, is `完整可复制提示词` a standalone code block containing only the model-ready prompt, with positive stability locks included?
@@ -265,7 +265,7 @@ Preflight：
 - For action clips, is the first frame already in motion, pressure, aftermath, near-contact, or a purposeful standoff rather than a boring neutral lineup?
 - If emotion changes, does the prompt include visible time-state cues rather than only emotion labels?
 - Is each time segment visually different?
-- Does `镜头语言总控` carry the complete camera style—named aesthetic anchors, perspective, lens family, distortion, movement energy, framing/edit rhythm, transition language, and reveal logic?
+- Does `镜头语言总控` carry the complete camera style—optional authorized anchors, perspective, lens family, distortion, movement energy, framing/edit rhythm, transition language, and reveal logic?
 - Do ordinary `事件节拍` lines inherit that master without repetition, while only genuine special-camera beats add a motivated trigger + concrete visible result compatible with the master?
 - If any insert, close-up, POV, wide proof shot, or scale jump is indispensable, is that cut instantiated in the relevant event beat rather than merely promised by the camera master?
 - What is the timing confidence and its evidence? Are exact segment ranges justified, and are total duration, peak location, content density, and physical action timing compatible?
@@ -275,7 +275,7 @@ Preflight：
 - Is the global visual/material master compact but authoritative, with one compact camera master and no repeated restatement inside later beats?
 - Is there one primary fidelity spend and one secondary spend, with the remaining specialist detail deliberately economized?
 - Under a character limit, were identity, minimum world identity, event path, coverage-critical cuts, and end state preserved before decorative adjectives, repeated render synonyms, lore, secondary flourishes, and generic stability boilerplate?
-- Does the global camera / shot-style master appear before timed beats when the task is action, monster, chase, PV, transformation, or otherwise camera-sensitive? Does it include director/cinematographer/film/studio anchors with clear jobs, and does the visual/material master include material/light/color/render anchors?
+- Does the global camera / shot-style master appear before timed beats when the task is action, monster, chase, PV, transformation, or otherwise camera-sensitive? Are any named anchors explicitly authorized and traceable (observable camera behavior alone is sufficient), and does the visual/material master include material/light/color/render anchors?
 - For high-energy action, does the master preserve deliberate style names as compact anchors, avoid excessive name stacking, and add only the camera, composition, material, or physics clarification actually needed?
 - If named anchors are used, what is each anchor doing?
 - Does each beat have audiovisual grammar before material/style detail?

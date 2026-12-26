@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+固定カメラでは水滴と光だけが動く。寄りが必要な場合は商品を中央に保ち、中景からラベルの接写まで移動する別案にする。
+
 # seedance-examples-ja
 
 Use Japanese examples as native prompt patterns, not translated English templates. Preserve reference tags exactly: `[Image1]`, `[Image2]`, `[Video1]`, and `[Audio1]` remain unchanged inside Japanese sentences.
@@ -32,13 +34,13 @@ Japanese examples should feel like production notes a Japanese creator could act
 
 ## Safe Example Patterns
 
-**Product I2V:** `[Image1]を商品参照として使い、ロゴ、ラベル、形状、色を正確に維持する。変化は小さな水滴が表面を下へ流れる動きと、左から横切る柔らかい暖色光だけ。Camera: locked product close-up, slow push-in. Sound: quiet room tone, one small glass tick at the end.`
+**Product I2V:** `[Image1]を商品参照として使い、ロゴ、ラベル、形状、色を正確に維持する。変化は小さな水滴が表面を下へ流れる動きと、左から横切る柔らかい暖色光だけ。Camera: locked product close-up. Sound: quiet room tone, one small glass tick at the end.`
 
 **Portrait micro-performance:** `[Image1]の人物の顔、髪型、衣装、背景構図を保持。動きは小さく、一度まばたきし、視線を少し下げ、最後に控えめに微笑む。Camera: locked medium close-up, no reframing. Lighting: soft window light from frame right. Sound: quiet room tone.`
 
 **Sequence clip 01:** `オリジナル人物Aが夜明けの駅ホームに入ってくる。目的は「誰かを待つ」と分かる最初の手がかりだけを見せる。Aは濡れた床を二歩歩き、折りたたまれた切符を見つけて拾わずに止まる。Camera: stable lateral tracking, medium-wide. このクリップでは列車到着や再会は見せない。`
 
-**Continuation:** `前の採用済みクリップの終点から続ける。Aは切符の二歩手前で止まっている状態から開始し、ゆっくりしゃがんで切符を拾い、遠くのアナウンスに反応して顔を上げる。前の入場動作を繰り返さない。Camera: locked medium shot, slight push-in.`
+**Continuation:** `前の採用済みクリップの終点から続ける。Aは切符の二歩手前で止まっている状態から開始し、ゆっくりしゃがんで切符を拾い、遠くのアナウンスに反応して顔を上げる。前の入場動作を繰り返さない。Camera: locked medium shot.`
 
 **Dialogue:** `Character A sits at a cafe table in a locked medium close-up and softly says, "もう一度だけ。" セリフ中は頭を大きく動かさず、小さな口の動きだけ。Lighting: warm interior practical, cool rain reflection on wall. Sound: clear short dialogue, no music under the line.`
 

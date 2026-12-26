@@ -15,6 +15,9 @@ from pathlib import Path
 from typing import Any
 
 
+from media_timeline import picture_span, videos as video_tracks
+
+
 def executable(name: str) -> str:
     path = shutil.which(name)
     if not path:
@@ -70,6 +73,8 @@ def fps_from_stream(stream: dict[str, Any]) -> float | None:
 
 
 def duration_from_probe(data: dict[str, Any]) -> float:
+    if video_tracks(data):
+        return picture_span(data)["duration"]
     candidates = [float_or_none(data.get("format", {}).get("duration"))]
     candidates.extend(float_or_none(s.get("duration")) for s in data.get("streams", []))
     values = [v for v in candidates if v is not None and v >= 0]
@@ -78,8 +83,9 @@ def duration_from_probe(data: dict[str, Any]) -> float:
     return max(values)
 
 
-def summarize_probe(data: dict[str, Any]) -> dict[str, Any]:
-    video_streams = [s for s in data.get("streams", []) if s.get("codec_type") == "video"]
+def summarize_probe(data: dict[str, Any], path: Path | None = None) -> dict[str, Any]:
+    video_streams = video_tracks(data)
+    span = picture_span(data, path) if video_streams else None
     audio_streams = [s for s in data.get("streams", []) if s.get("codec_type") == "audio"]
     videos = []
     for s in video_streams:
@@ -107,7 +113,8 @@ def summarize_probe(data: dict[str, Any]) -> dict[str, Any]:
             }
         )
     return {
-        "duration": duration_from_probe(data),
+        "duration": span["duration"] if span else duration_from_probe(data),
+        "picture_span": span,
         "format_name": data.get("format", {}).get("format_name"),
         "size_bytes": int(data.get("format", {}).get("size", 0) or 0),
         "video_streams": videos,
@@ -116,7 +123,7 @@ def summarize_probe(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def detect_scenes(path: Path, threshold: float) -> list[float]:
-    filter_value = f"select='gt(scene,{threshold})',showinfo"
+    filter_value = f"setpts=PTS-STARTPTS,select='gt(scene,{threshold})',showinfo"
     command = [
         executable("ffmpeg"),
         "-hide_banner",
@@ -124,7 +131,7 @@ def detect_scenes(path: Path, threshold: float) -> list[float]:
         "-i",
         str(path),
         "-map",
-        "0:v:0",
+        "0:V:0",
         "-vf",
         filter_value,
         "-an",
@@ -193,7 +200,7 @@ def main() -> int:
     if not media.is_file():
         raise FileNotFoundError(media)
     raw = ffprobe(media)
-    summary = summarize_probe(raw)
+    summary = summarize_probe(raw, media)
     has_video = bool(summary["video_streams"])
     has_audio = bool(summary["audio_streams"])
 

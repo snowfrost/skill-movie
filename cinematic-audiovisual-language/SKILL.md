@@ -105,12 +105,12 @@ Do not ask the body and camera to accelerate independently. Hand action support 
 
 ## Mandatory Camera Movement Grammar
 
-For AI video prompts, do not confuse composition with cinematography. A good frame is not enough: each major beat must define how the camera moves through the action, what owns the camera at that moment, and why the movement happens.
+For each major beat, define what the camera proves and why it moves or holds. Respect a fixed-camera brief throughout. Named anchors anywhere in this guide are optional and require a permitted, traceable source.
 
 Use this compact internal checklist before finalizing any substantial video prompt:
 
 ```text
-name-style camera anchor: [director / cinematographer / film / studio / work]风格 + [concrete visible camera result]
+camera evidence: [visible result, optional approved reference]
 camera tracking owner: subject / vehicle / weapon / threat / receiver / environment line / sound source
 camera path: push / pull / side-track / chase / arc / descend / rise / whip / drift / recoil / handoff / motivated lock-off
 movement motivation: acceleration, obstruction, scale reveal, contact, recoil, foreground wipe, danger, gaze shift, sound cue, or consequence
@@ -120,11 +120,11 @@ handoff/endpoint: next owner / consequence path / final camera state
 
 Rules:
 
-- Use locked-off shots only as deliberate pressure, ritual stillness, surveillance, tableau, or aftermath; otherwise add motivated movement.
+- A locked-off product demonstration may prove a fold through changes in silhouette, focus, overlap or position inside the frame. Keep the tripod fixed when requested.
 - Avoid sequences that are merely `wide shot -> close-up -> overhead -> low angle`. Add the camera path between those positions.
 - Let subject motion create camera opportunity: the car outruns the camera, a door forces a vertical rise, a body wipe hides a cut, a collision freezes the camera, a scale reveal pulls the camera back.
 - In fast sequences, vary ownership: establish from environment, chase the subject, let the subject pass camera, hand off to consequence, then pull back for new spatial state.
-- When writing final prompts, first invoke one selected anchor as `X风格 + visible camera result`, then include motion verbs such as 贴地追, 平行跟拍, 前方倒退, 垂直下降, 被甩到侧面, 半圈绕出, 猛拉远, 穿过前景遮挡, 跟随反冲. Technical verbs support the noun-style phrase and never stand alone.
+- Describe observable camera behavior. Add a named anchor only if allowed, sourced and useful. A concrete description may stand alone.
 
 ## Coverage-Critical Cut Declaration
 
@@ -244,15 +244,15 @@ For final AI-video prompts, especially action, monster, chase, transformation, c
 The layer should include:
 
 - the intended shot language in one or two dense sentences;
-- a compact compatible set of named director / cinematographer / studio / film / work anchors, each tied to one visible camera result;
-- if Liu asks for 特殊分镜表现手法, replace the vague phrase with named anchors and role assignments first; do not rely on "特殊分镜、多分镜、多景别" alone as the main control;
+- concrete framing and movement choices, optionally supported by approved named references,
+- for 特殊分镜表现手法, specify the unusual visual decision and its effect even without a name,
 - the shot-size range, including extreme close-up, over-shoulder, low angle, wide scale proof, or poster-like terminal frame as needed;
 - the allowed movement family: handheld pressure, FPV chase, orbit, whip pan, push-pull, tilt, speed ramp, freeze / impact frame, etc.;
 - for each movement family, the tracking owner and motivation: who/what the camera follows, why it moves, and what state or spatial information it proves;
 - the transition logic: foreground wipe, body-block cut, smoke reveal, impact cut, reflection cut, hard smash cut, or delayed reveal;
 - what each shot must prove: threat direction, scale, contact, friction, mass transfer, displacement, state change, or final dominance.
 
-Treat the detailed owner/path/trigger/proof/handoff design above as backstage shot planning. For Liu's paste-ready prompt, `镜头语言总控` is the single owner of the default camera system: named aesthetic anchors, perspective, lens family, distortion, movement energy, framing/edit rhythm, transition language, and reveal logic. `事件节拍` inherits it and normally writes action, state change, contact, consequence, and handoff only. Add a local camera clause only for a genuine special device or exception, with its trigger and concrete visible result.
+Treat the detailed owner/path/trigger/proof/handoff design above as backstage shot planning. For Liu's paste-ready prompt, `镜头语言总控` is the single owner of the default camera system: optional approved anchors, perspective, lens family, distortion, movement energy, framing/edit rhythm, transition language, and reveal logic. `事件节拍` inherits it and normally writes action, state change, contact, consequence, and handoff only. Add a local camera clause only for a genuine special device or exception, with its trigger and concrete visible result.
 
 Default wording Liu has validated as useful:
 
@@ -316,7 +316,7 @@ For a storyboard:
 视听目标：
 时间铰链：
 空间路径：
-镜头名词风格母版：[compact compatible X风格 + visible camera result anchor set]
+镜头表现：[可见的构图或运动结果，可选获准的参考]
 分镜：
 1. [时长] 功能 / 动作 / X风格 + 可见动态运镜结果 / 跟随对象 / 路径 / 动作或冲击触发 / 证明任务 / 交接或终点 / 剪辑或声音
 2. ...
@@ -346,7 +346,7 @@ Before finalizing, check:
 - Is the screen direction stable enough that action does not feel like teleportation?
 - Is there one dominant camera move per shot?
 - Does `镜头语言总控` contain the complete camera style, while ordinary event beats avoid repeating it and special-camera beats alone state trigger + visible result?
-- Are locked-off shots deliberate tension choices rather than missing运镜?
+- Does the camera hold or move as requested, with a clear visual function?
 - Are shot sizes varied instead of repeating the same cool angle?
 - If special multi-shot expression is requested, do the shots strongly contrast while still reading as one continuous physical phrase?
 - If the storyboard is based on a reference, was the whole reference grammar considered before extracting a few attractive shots?

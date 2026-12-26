@@ -78,7 +78,7 @@ Use the smallest active stack that changes a real decision:
 - `ai-material-realism`: physically plausible light and surface response.
 - `im2-clean-image`: controlled detail, anti-artifact hygiene, IM2 prompt order.
 - `visual-style-aesthetic-direction`: only when the medium or aesthetic family is not already locked.
-- `blue-gold-mineral-fantasy-style`: use as the approved visual preset when Liu asks for 蓝金岩彩幻想风、蓝色岩彩、上面那张蓝色画风，or continues the approved indigo folded-page world.
+- The 蓝金岩彩幻想风 preset is optional. If unavailable, describe visible colors, layering and mineral texture in supplied references. Without evidence offer a provisional interpretation, never claim inheritance from a prior project.
 - `character-continuity-bible`: only after a recurring character, creature, weapon, or location asset is approved.
 
 Do not activate the full world workflow for a simple isolated portrait, minor edit, or already locked asset unless the user asks for cultural/world expansion.
@@ -102,7 +102,7 @@ Use for “展开这个世界”, a reference image with an implied world, or a 
 Use for one large scene, environment keyframe, establishing image, or main battle arena.
 
 - Build the hidden world bible first.
-- Deliver one decisive image prompt with scale proof, depth planes, material separation, current action, and environmental story evidence.
+- Deliver one image with scale proof, depth planes, material separation and only subject-appropriate activity. For empty landscapes prefer geological and weather evidence.
 - Do not force a 6/9-image board when the user needs one image.
 
 ### C. Asset Emergence
@@ -169,7 +169,7 @@ When using `mokeaigc-v9`, choose only the aspects that expose the current projec
 - creature ecology;
 - before/after evidence.
 
-Every frame requires foreground, midground, background, a current action, and evidence of what happened before or will happen after. It must read as a discovered film still, not a concept-art catalog plate.
+Use depth planes and framing appropriate to the medium. Where no activity belongs, show time through erosion, deposits, shadow or weather. Never introduce people or artifacts to satisfy a checklist.
 
 ### 4. Build The Production-Design Bible
 
@@ -241,20 +241,20 @@ Store project-specific details in the project bible, not in this global skill.
 
 ## Model-Executable Quality Gates
 
-Before delivery, verify:
+Verify only applicable gates. For an uninhabited world, use geology, climate, scale and time traces throughout this guide. Omit cultural, human use, technology and plot requirements.
 
-1. **Cultural causality:** at least three visible elements share a real process, use, ritual, economy, ecology, or repair logic.
+1. **Causality.** For inhabited settings link cultural evidence to purpose. In untouched terrain, connect strata, erosion or sediment to a visible natural process.
 2. **Spatial proof:** the frame contains scale anchors, coherent ground/eye-height geometry, overlap, and distance falloff.
 3. **Optical consistency:** light, shadow, reflection, atmosphere, and exposure agree.
 4. **Material separation:** important same-color surfaces remain distinct by roughness, value, highlight width, edge behavior, translucency, or wear.
-5. **Lived evidence:** someone or something is using, repairing, carrying, avoiding, hearing, maintaining, or surviving the world.
-6. **Narrative pressure:** the location changes behavior instead of serving as wallpaper.
+5. **Time evidence.** Show use where inhabited, or weathering where untouched.
+6. **Narrative pressure.** When the brief calls for it, show how the location changes behavior.
 7. **Clean hierarchy:** large shape groups read first; detail is concentrated at focal architecture, hero props, faces, or action interfaces.
 8. **Mode honesty:** a single-image request does not receive an unwanted nine-board; a video request receives distilled laws rather than static-board prose.
 9. **Atmosphere-first read:** squinting or thumbnail view still produces a distinct emotion, dominant silhouette, negative-space pattern, and light event before small design information is visible.
 10. **Second-read technology:** in mythic or poetic worlds, engineering logic rewards inspection without replacing the first-glance mythic image.
 
-If any gate fails, revise the world mechanism or composition before adding more adjectives or detail.
+If an applicable gate fails, revise composition or underlying causes before adding detail.
 
 ## Output Contracts
 

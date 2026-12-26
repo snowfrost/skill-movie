@@ -1,6 +1,6 @@
 # Current Style Controls
 
-Purpose: compact reusable controls distilled from `style-intelligence-ledger.md`. Use this file for actionable style direction. Use the ledger for evidence and status history.
+Controls reviewed 2026-12-26 against the `style-intelligence-ledger.md` snapshot ending 2026-07-02. This date records an internal comparison only. Original compilation date unknown. Verify current popularity separately before making trend claims.
 
 ## Use Rules
 

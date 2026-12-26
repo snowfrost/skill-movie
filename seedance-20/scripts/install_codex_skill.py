@@ -75,15 +75,40 @@ def main() -> int:
     destination = skills_dir / SKILL_NAME
     assert_safe_destination(destination, skills_dir)
 
-    skills_dir.mkdir(parents=True, exist_ok=True)
-    if destination.exists():
-        if not args.force:
-            print(f"{SKILL_NAME} is already installed at {destination}")
-            print("Run again with --force to replace it.")
-            return 1
-        shutil.rmtree(destination)
+    import tempfile
+    import uuid
 
-    shutil.copytree(repo_root, destination, ignore=ignore_runtime_noise)
+    if destination.is_symlink() or destination.resolve() != skills_dir.resolve() / SKILL_NAME:
+        print("Refusing to replace a linked skill directory.")
+        return 1
+    if destination.resolve().is_relative_to(repo_root) or repo_root.is_relative_to(destination.resolve()):
+        print("Source and installation paths must not overlap.")
+        return 1
+    if destination.exists() and not args.force:
+        print(f"{SKILL_NAME} already installed. Use --force for an update with backup.")
+        return 1
+    if destination.exists() and not (destination / "SKILL.md").is_file():
+        print("Existing directory is not an installed skill.")
+        return 1
+    skills_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=skills_dir) as tmp:
+        staged = Path(tmp) / SKILL_NAME
+        shutil.copytree(repo_root, staged, ignore=ignore_runtime_noise)
+        backup = None
+        if destination.exists():
+            backups = skills_dir / ".seedance_backups"
+            if backups.resolve() != skills_dir.resolve() / backups.name:
+                raise ValueError("Unsafe backup path")
+            backups.mkdir(exist_ok=True)
+            backup = backups / (SKILL_NAME + "-" + uuid.uuid4().hex)
+            destination.rename(backup)
+            print(f"Previous installation saved to {backup}")
+        try:
+            staged.rename(destination)
+        except OSError:
+            if backup and not destination.exists():
+                backup.rename(destination)
+            raise
 
     print(f"Installed {SKILL_NAME} to {destination}")
     print(f"Installed payload size: {payload_size(destination)}")

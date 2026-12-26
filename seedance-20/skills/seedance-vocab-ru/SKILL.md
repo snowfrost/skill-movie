@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Анна говорит «Подожди», Борис слушает. После паузы Борис отвечает «Хорошо». Сохранить реплики и проверить движение губ у каждого говорящего.
+
 # seedance-vocab-ru
 
 Use Russian cinematic vocabulary when the user asks for Russian prompt wording, bilingual delivery, compact translation, role binding, first/last-frame workflow, or production vocabulary for camera, lighting, action, VFX, audio, and constraints. Preserve reference tags exactly: `[Image1]`, `[Video1]`, and `[Audio1]` stay unchanged.

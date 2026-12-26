@@ -20,7 +20,7 @@ import sys
 import textwrap
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 import requests
 from bs4 import BeautifulSoup
@@ -67,14 +67,19 @@ def request_text(url: str) -> tuple[str, str]:
 
 
 def x_status_parts(url: str) -> tuple[str, str] | None:
-    match = re.search(r"(?:x|twitter)\.com/([^/?#]+)/status/(\d+)", url)
+    parsed = urlparse(url)
+    if (parsed.scheme not in ("http", "https") or parsed.username is not None
+            or parsed.hostname not in {"x.com", "www.x.com", "mobile.x.com", "twitter.com",
+                                       "www.twitter.com", "mobile.twitter.com"}):
+        return None
+    match = re.fullmatch(r"/([A-Za-z0-9_]+)/status/(\d+)(?:/(?:photo|video)/\d+)?/?", parsed.path)
     if not match:
         return None
     return match.group(1), match.group(2)
 
 
 def normalize_tweet_from_fx(data: dict[str, Any]) -> dict[str, Any]:
-    tweet = data.get("tweet", data)
+    tweet = data.get("tweet", data) or {}
     author = tweet.get("author") or {}
     article = tweet.get("article") or {}
     quote = tweet.get("quote") or {}
@@ -132,6 +137,21 @@ def normalize_tweet_from_vx(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def checked_status(data: dict[str, Any], normalize) -> dict[str, Any]:
+    if not isinstance(data, dict) or data.get("error") or data.get("success") is False:
+        raise ValueError("API reported a failure")
+    if str(data.get("code", 200)) != "200":
+        raise ValueError("API returned a non-success code")
+    item = normalize(data)
+    evidence = any(isinstance(item.get(key), str) and item[key].strip()
+                   for key in ("text", "article_preview", "article_title"))
+    media = any(isinstance(u, str) and urlparse(u).scheme in ("http", "https")
+                and urlparse(u).hostname for u in item.get("media_urls", []))
+    if not evidence and not media:
+        raise ValueError("No post text, article or media returned")
+    return item
+
+
 def capture_x_status(url: str) -> dict[str, Any]:
     parts = x_status_parts(url)
     if not parts:
@@ -142,7 +162,7 @@ def capture_x_status(url: str) -> dict[str, Any]:
     fx_url = f"https://api.fxtwitter.com/{user}/status/{status_id}"
     try:
         data = request_json(fx_url)
-        item = normalize_tweet_from_fx(data)
+        item = checked_status(data, normalize_tweet_from_fx)
         item["source_url"] = url
         item["api_url"] = fx_url
         return item
@@ -152,7 +172,7 @@ def capture_x_status(url: str) -> dict[str, Any]:
     vx_url = f"https://api.vxtwitter.com/{user}/status/{status_id}"
     try:
         data = request_json(vx_url)
-        item = normalize_tweet_from_vx(data)
+        item = checked_status(data, normalize_tweet_from_vx)
         item["source_url"] = url
         item["api_url"] = vx_url
         item["errors"] = errors
@@ -187,8 +207,11 @@ def capture_regular_web(url: str) -> dict[str, Any]:
     links = []
     for a in soup.find_all("a", href=True):
         label = a.get_text(" ", strip=True)
-        href = a["href"]
-        if href and href.startswith(("http://", "https://")):
+        raw_href = a["href"].strip()
+        if not raw_href or raw_href.startswith("#"):
+            continue
+        href = urljoin(url, raw_href)
+        if urlparse(href).scheme in ("http", "https") and urlparse(href).hostname:
             links.append({"label": label[:120], "url": href})
     return {
         "source_kind": "web_page",
@@ -277,6 +300,8 @@ def markdown_for_capture(item: dict[str, Any]) -> str:
 def save_capture(url: str, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username is not None:
+        raise ValueError("Expected a public HTTP(S) URL without credentials")
     source_slug = slugify(parsed.netloc + "-" + parsed.path.strip("/"), "reference")
     stem = f"{source_slug}-{sha_short(url)}"
     raw_path = out_dir / f"{stem}.raw.json"
@@ -284,7 +309,13 @@ def save_capture(url: str, out_dir: Path) -> Path:
     md_path = out_dir / f"{stem}.md"
 
     if x_status_parts(url):
-        item = capture_x_status(url)
+        try:
+            item = capture_x_status(url)
+        except (RuntimeError, ValueError) as exc:
+            # A failed attempt is not a successful reference. Keep prior captures intact.
+            failure = {"captured_at": now_iso(), "status": "failed", "reason": "No verified X payload"}
+            (out_dir / f"{stem}.failed.json").write_text(json.dumps(failure, indent=2), encoding="utf8")
+            raise RuntimeError("No verified X payload") from exc
         raw_payload = item.pop("raw", None)
         if raw_payload is not None:
             raw_path.write_text(json.dumps(raw_payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -312,7 +343,7 @@ def main() -> int:
             paths.append(path)
             print(path)
         except Exception as exc:
-            print(f"ERROR {url}: {exc}", file=sys.stderr)
+            print(f"ERROR capture {sha_short(url)}: {type(exc).__name__}", file=sys.stderr)
     return 0 if len(paths) == len(args.urls) else 1
 
 

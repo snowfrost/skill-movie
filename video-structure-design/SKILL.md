@@ -69,6 +69,8 @@ When the user asks for a 15-second AI video, design a compact structure before a
 13-15s Payoff: consequence, exit image, cliffhanger, or loop point.
 ```
 
+Additional high-confidence test maps (seconds, adjacent half-open intervals). A 5-second loop uses 0–1 reveal, 1–4 turn, 4–5 return to the opening state. An 8-second demonstration uses 0–2 establish, 2–6 operation and 6–8 result. Check total length and joins, and omit marketing text unless requested.
+
 For emotional 15-second clips, map the temporal hinge across the duration:
 
 ```text

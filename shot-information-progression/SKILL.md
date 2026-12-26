@@ -99,6 +99,8 @@ The next shot must do at least one job the previous shot did not:
 - change spatial, social, temporal, or emotional state;
 - deliberately withhold information while increasing pressure.
 
+Two matching door frames can both stay when the handle drops in the second shot and reveals a visitor. Merge them if the handle, knowledge and pressure remain unchanged.
+
 If none applies, merge, remove, or redesign the shot.
 
 Bad progression:

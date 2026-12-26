@@ -1,6 +1,9 @@
 # Source Registry
 
 last_verified: 2026-06-20
+status: historical
+
+These dated records document prior observations. For any live model, quota, price, duration or endpoint claim, check the requested provider and record the date and URL. If unavailable, supply generic prompt guidance only.
 
 Use this registry before making factual claims about Seedance 2.0 platform behavior. Prefer primary public sources, attach a verification date, and mark volatile claims as recheck-required. This file is a claim-boundary map, not a guarantee of access on every product surface or region.
 

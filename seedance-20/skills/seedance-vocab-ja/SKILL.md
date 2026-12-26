@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+固定構図なら三脚で静止。被写体を中央に保ちながら前進する場合は開始位置と終点を明記する。
+
 # seedance-vocab-ja
 
 Use Japanese cinematic vocabulary when the user asks for Japanese prompt wording, bilingual delivery, compact translation, or production vocabulary for camera, lighting, motion, VFX, and audio. Preserve reference tags exactly: `[Image1]`, `[Video1]`, and `[Audio1]` remain in English brackets.

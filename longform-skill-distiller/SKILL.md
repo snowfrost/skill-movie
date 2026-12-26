@@ -17,7 +17,7 @@ description: Distill a book, long-video transcript, podcast, course, or intervie
 
 ## 核心方法论: RIA-TV++
 
-一个六阶段 + 并行提取 + 三重验证 + darwin 兼容测试 + 生态接入的流水线。详见 `methodology/00-overview.md`。
+流水线包括并行提取、三重验证、darwin 兼容测试及生态接入。详见 `methodology/00-overview.md`。
 
 ```
 阶段 0: Adler 整书理解     → BOOK_OVERVIEW.md
@@ -26,8 +26,8 @@ description: Distill a book, long-video transcript, podcast, course, or intervie
 阶段 2: RIA++ 构造 skill     → 每个 skill 的 SKILL.md
 阶段 3: Zettelkasten 链接    → INDEX.md + GLOSSARY.md
 阶段 4: 压力测试 (darwin 兼容) → test-prompts.json + 回炉淘汰
-阶段 5: 交付                 → DIGEST.md 精华长文 + 安装到 skills 目录
-阶段 6: 生态接入             → 查重/分工/双向交接 + 跨 Skill 路由测试
+阶段 5: 构建交付包           → DIGEST.md 精华长文 + 模板校验
+阶段 6: 生态接入             → 查重/分工/双向交接 + 路由回归 → 获准后安装复验
 ```
 
 ## 何时调用此 skill
@@ -135,16 +135,16 @@ books/<book-slug>/
 
 对每个 skill 按 `methodology/06-stage4-pressure-test.md`:
 1. 设计 5–10 条测试 prompt,按 `templates/test-prompts.json.template` 写入 `test-prompts.json`
-2. 至少包括 3 类: **应调用** / **不应调用 (诱饵)** / **边界模糊**。诱饵中至少 1 条必须是"应触发同书另一个 skill"的场景 (跨 skill 混淆测试)
+2. 包括**应调用**、**不应调用（诱饵）**和**边界模糊**。至少一个诱饵应交给同书另一项。若只提炼出一项，改用目标环境已有的相邻技能。没有相邻技能则用应交还通用助手的反例并注明范围。
 3. 优先用独立 sub-agent 盲测每条 prompt,由主流程对照预期统计结果,**未过的回炉重做阶段 2** — 不做"表面修补"
 4. 每个 skill 的测试结果写入 `<skill-dir>/test-results.md`
 
-### 阶段 5 — 交付
+### 阶段 5 — 构建交付包
 
 按 `methodology/07-stage5-deliver.md`:
 1. 生成 `books/<slug>/DIGEST.md` — 面向读者的精华长文 (按 `templates/DIGEST.md.template`),满足"不读全书、只看精华"的需求
-2. 询问用户安装位置 (用户级 `~/.claude/skills/` 或项目级 `.claude/skills/` / `.cursor/skills/`),把通过测试的 skill 复制或 symlink 过去 — **没有这一步,产出的 skill 无法被真正调用**
-3. 告知用户: "已完成,可一键喂给 darwin-skill 自动进化"
+2. 在构建目录校验模板、YAML、JSON、链接和占位符，运行宿主的 `quick_validate.py` 或等价校验工具。记录实际测试和未验证项。
+3. 仅准备交付清单，暂不写入宿主，不宣告安装成功。
 
 ### 阶段 6 — 生态接入（每次蒸馏后的固定流程）
 
@@ -152,10 +152,11 @@ books/<book-slug>/
 
 1. 盘点目标宿主中真实存在的 Skill 与中央路由，先读 `name` / `description`，再精读最相关的正文；不能凭记忆画关系。
 2. 将每个蒸馏结果分类为：**独立 owner / 收窄后的互补 Skill / 应并入既有 Skill / 只做 reference 或 capsule**。重复 owner 不得直接安装。
-3. 为保留的新 Skill 增加 2–4 个明确的 `receives-from` / `hands-off-to` / `routes-to` / `checked-by` 关系，写清输入、输出和不拥有的控制面。
-4. 只更新一个最小中央路由或 bridge reference；只有既有 Skill 的真实触发或交接发生变化时，才做对应的反向编辑。禁止全互链和把全部新 Skill 设为强制栈。
+3. 只记录实际存在的上下游交接，写清输入、输出和边界。单项独立可用时无需虚构关系。
+4. 在构建目录起草最小路由改动，先审查拟修改的既有技能与交接影响。
 5. 生成 `ECOSYSTEM_INTEGRATION.md`，并用跨生态盲测覆盖三类场景：新 Skill 应拥有、既有 Skill 应拥有、二者应按顺序组合。
-6. 重跑原压力测试、`quick_validate.py`、安装副本哈希/元数据检查；同步安装目录后刷新本地语义索引（若可用）。
+6. 在构建目录重跑原压力测试和模板校验。完成查重及跨技能路由回归后，仅按已有授权部署通过的项目。缺少安装授权则留作交付包，不修改宿主。
+7. 安装后逐项核对副本哈希和元数据、复验加载与路由。根据实际状态区分“构建完成”“未安装”和“已安装并复验”。
 
 阶段 6 未完成时，`PIPELINE_STATE.md` 不得标记全部完成。
 
@@ -164,7 +165,7 @@ books/<book-slug>/
 1. 每个 skill 必须通过**全部**三重验证
 2. 每个 skill 必须有完整的 R / I / A1 / A2 / E / B 六段
 3. 原文引用 ≤150 字/段 (英文 ≤100 词/段)
-4. 每个 skill 必须有 `test-prompts.json`,且包含诱饵测试 (不应调用的场景),其中至少 1 条是同书兄弟 skill 的场景
+4. 每项保留 `test-prompts.json` 和至少一个阶段 4 定义的相邻职责诱饵。
 5. `description` 字段必须明确 trigger 条件,不能只是"一个关于 X 的 skill"
 6. 已安装到现有生态的 Skill 集必须完成阶段 6：无重复 owner、交接可执行、跨生态诱饵通过；只写“相关 Skill”名单不算接入
 

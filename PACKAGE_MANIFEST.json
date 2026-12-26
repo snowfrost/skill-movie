@@ -4,309 +4,310 @@
   "version": "1.0.0",
   "author": "snowfrost",
   "entrypoint": "director-workflow-70",
-  "generatedAt": "2026-08-23T09:18:50",
+  "generatedAt": "2026-12-26T04:38:46+00:00",
   "skillCount": 50,
   "sourceNote": "整合自 8 个已安装 skill 包（导演工作流70%便携包 + 7 个独立包）。",
   "skills": [
     {
       "name": "director-workflow-70",
       "category": "导演工作流(入口)",
-      "description": "Portable 70-percent director-workflow orchestrator for film and AI-video creation. Use when planning or writing a film clip, short sequence, character PV, transformation, chase, fight, monster encounter, VFX beat, storyboard, camera plan, Seedance/即梦 prompt, generated-output review, or when several bundled director skills must work together without loading private memory, automations, browser control, Blender, mocap, or machine-specific archive systems.",
-      "sha256": "9867b511e6c4742f04620fce027a58c2b74cf6709af1c926f491e39223814eb8"
+      "description": "Portable 70-percent director-workflow orchestrator for film and AI-video creation. Use when planning or writing a film clip, short sequence, character PV, transformation, chase, fight, monster encounter, VFX beat, storyboard, camera plan, MiniMax H3, Seedance or 即梦 prompt, generated-output review, or when several bundled director skills must work together without loading private memory, automations, browser control, Blender, mocap, or machine-specific archive systems.",
+      "sha256": "84c46b4ee198310a6c37e65fe68a5ea4027713bb777307fb1f99637fbeeb4b27"
     },
     {
       "name": "action-choreography-reference",
       "category": "动作/打斗",
       "description": "Mandatory action-physics baseline for substantial film/AI-video action, fight, chase, weapon, martial-arts, action storyboard, and kinetic character-PV tasks. Select and preserve martial-art, dance, sport, stunt, partner-movement, and weapon-system anchors, then design choreography using body mechanics, weapon weight, center of mass, balance, leverage, momentum, inertia, traction, recoil, braking, and recovery. Also use for audience-facing fight dramaturgy: 打戏伏笔, 战术道具, 主动权, 翻盘, 可见承诺与兑现. Use for 动作, 打斗, 武戏, 追逐, 武器, 剑斗, 身体运动, fight/chase/choreography, impact plausibility, blocking continuity, or anti-fake-fight diagnosis.",
-      "sha256": "d18baacf94bcdd03c7992f603abf96c204b486c4930f4d6e5dc1298d1e803f12"
+      "sha256": "e8036138a8cca3a2f1aaaa623642c819f3a38507db4ca9bb7c64fa4d9a5326ed"
     },
     {
       "name": "action-rhythm-editing",
       "category": "动作/节奏",
       "description": "Mandatory rhythm/editing baseline for substantial film/AI-video action, fight, chase, weapon, action storyboard, and kinetic character-PV tasks. Design timing, pacing, editing beats, slow motion, hit-stop/impact frames, music sync, and mass-aware action rhythm. Use for 动作, 打斗, action timing, 节奏, 卡点, 打击感, weapon-weight timing, inertia, braking, recoil, HEAVY/RUSH/CHASE-like pacing, 3s/5s/8s/15s action structure, or when action feels soft, weightless, rushed, idle, uniformly paced, or physically disconnected.",
-      "sha256": "22b31f47baafe8020d75ba6c87be4e642d6d96ed468883f8646a901e4b2ec06b"
+      "sha256": "b7531336e3cd4866e5021e9071e43e54ff4142c01fd3eac6eb75d15cacfb857f"
     },
     {
       "name": "action-showcase-direction",
       "category": "动作/展示",
       "description": "Direct pure-action AI videos built around weapons, armor functions, mechanical abilities, movement systems, or character combat language, especially 10-60 second showcases with no opponent. Use for 纯动作展示, 武器动作展示, 技能展示, 角色能力展示, 无敌方动作短片, action reel, weapon showcase, transformation showcase, or when a result has repetitive moves, weak shot-size design, disconnected effects, idle pacing, unclear weapon identity, or an unconvincing finish.",
-      "sha256": "c632fc3f3078449adf3833e0d2c350e2be3a2c5af2016ee2a8abbcdb9df27c94"
+      "sha256": "422315b439ad13b64c5937406ae2c3c82832edc1aeda061982108c2597c3cd40"
     },
     {
       "name": "aesthetic-style-intelligence",
       "category": "美学/风格",
       "description": "Track, evaluate, and distill current and historical aesthetic style signals into reusable art-direction intelligence. Use when Codex needs up-to-date visual style research, cross-medium aesthetic trend scouting, style-anchor selection, premium/non-generic visual direction, or a companion layer for skills such as visual-style-aesthetic-direction, creative-anchor-director, visual-reference-vocabulary, production-design-worldbuilding, ai-material-realism, cinematic-audiovisual-language, and AI image/video prompt workflows.",
-      "sha256": "13e6aa13173adc6e45699c6a62323cb48153a30dc9cc130170391b2b3462f33d"
+      "sha256": "da2829df521eedf4e5671d6327e8c3166eed39c1f182896815f8aff1439bbb47"
     },
     {
       "name": "ai-material-realism",
       "category": "材质/写实",
       "description": "Mandatory baseline for every AI image/video visual prompt: transform prompts into physically believable material, lighting, optical, motion-realism, and render-engine vocabulary. Proactively use for any visual prompt, image critique, storyboard, shot design, cover/poster, character, vehicle, product, scene, or Midjourney/SD/Runway/Kling/Seedance/Sora/Veo workflow, even if the user does not explicitly mention texture. Also use when the user wants 更真实, 质感好一点, 商业质感, 电影感, 光影, 打光, 逆光, 轮廓光, 反射, 运动模糊, 速度模糊, motion blur, shutter feel, AI味少一点, 去塑料感, 去贴图感, 渲染感, 游戏渲染, PBR, AO, 环境光遮蔽, 全局光照, 各向异性高光, 提示词润色, prompt优化, 画面诊断, or credible 皮肤/金属/布料/雨地/玻璃/玉石/树叶/锈迹/划痕/污渍/微观细节. Covers SSS, ambient occlusion, global illumination, roughness, anisotropic highlights, PBR material response, 3D topology, specular reflection, micro-surface imperfections, directional blur readability, and diagnosing why generated images feel fake, flat, glossy, waxy, synthetic, overly clean, globally blurry, or physically unlit.",
-      "sha256": "08a559dfb8d05a046c6df8dd4c11acf384d35cf67d80c51ea47d1a77df3d54b5"
+      "sha256": "a95df5330283e1dabef28c95bfffd0d1938a25a98d1f898316d6f46b874ba825"
     },
     {
       "name": "ai-video-iteration-doctor",
       "category": "质检/复盘",
       "description": "Diagnose AI video/image generation failures and prescribe the next precise retry. Proactively use when the user says the result is wrong, needs retry, 崩了, 不对, 太假, 动作软, 运镜乱, 站位变了, 人脸变了, 武器变了, 穿模, 抖动, 闪烁, 背景漂移, 情绪转变生硬, 质感差, 渲染差, AO/PBR没出来, 风格廉价, 审美差, 风格不高级, 节奏不对, 画面糊, 不够电影感, 不够张力, or asks what to change in the next prompt.",
-      "sha256": "097915d0edd8c063439bf79a380934f5daac278971f6abfcb9d0fc89a188dcf9"
+      "sha256": "3b4c979ad2ba2b215bd91244ead2603630c39135d7c7c41a43461b9035e2194c"
     },
     {
       "name": "ai-video-output-review",
       "category": "质检/复盘",
       "description": "Inspect and diagnose generated AI video outputs after rendering by probing metadata, extracting timestamped frames, building contact sheets, comparing the result with the prompt and references, and reviewing prompt adherence, identity/count continuity, blocking, camera, motion, physics, aesthetics, material/light, story, audio, and delivery integrity. Proactively use when the user uploads or points to a video and says 看看, 检查一下, 验片, 成片质检, 逐帧分析, 抽帧, 穿帮, 两个主角, 人脸变了, 站位漂移, 红线落地, 动作不对, 画风不一致, 音画不同步, or asks what failed and how to retry.",
-      "sha256": "29f2899f8c2cafb1cea55cfb9e03773baddf50ac891f989bf107c16cebaa7231"
+      "sha256": "96beb0260c003320ad5d7383f39c4726193825d7049fbd111abcc74cc8d5cff9"
     },
     {
       "name": "ai-video-prompt-director",
       "category": "提示词/导演",
-      "description": "Orchestrate Liu's AI video workflow, also called 导演模式, 片场模式, or SD2导演模式. A lightweight director-mode posture is globally always on through sophia-mode; use this full skill when a task needs AI-video, prompt, storyboard, image-to-video, creative direction, reference packaging, generation QA, output review, or controlled iteration. Start with phase-0 creative intent reading, then route structure, story, world/design, style, audiovisual grammar, sound, continuity, action/rhythm, cinematic VFX, material realism, positive video stability locks, Jimeng SD2/Seedance packaging, preflight QA, ledger/casebook/capsule evidence, and iteration. Use when the user says 导演模式, 我想要什么, 潜意识, 适合我的方向, 没思路, 写提示词, 下一段, AI视频, 即梦/SD2/Seedance, 分镜/运镜/动作/特效/审美/质感/验片/迭代, or asks for stronger cinematic controllable prompts.",
-      "sha256": "3b9920cd1dae600d32f2b29fc37401e9b4f9adf2275febc4979cb6794bca2b80"
+      "description": "Plan AI video creative work in 导演模式, 片场模式 or SD2导演模式 using the route selected by director-workflow-70. Coordinate evidence, scene intent and specialist handoffs for a bounded prompt, review or revision.",
+      "sha256": "530032f3ca69072fcede486cbdef75441add7a806669c86bee8d369d7bb1cb37"
     },
     {
       "name": "ai-video-prompt-preflight",
       "category": "提示词/预检",
       "description": "Mandatory final preflight layer before any generation-ready film/AI-video prompt or serious retry prompt. Check feasibility, internal conflicts, reference-role clarity, asset readiness, research completeness, timing overload, shot count, continuity locks, temporal-hinge/emotion logic, style/aesthetic drift, music/sound intent, material/light/render completeness, camera contradictions, action readability, model limits, positive stability locks, split-clip strategy, retry plan, and generation risk. Use for 生成前检查, 质检, 提示词检查, prompt QA/review, 拆段, 稳定性, 风险诊断, or final AI video prompt checks.",
-      "sha256": "2db50e43f4cee36d8d8c83d5c1a369d7adb739928d6b9042e7d377000aa066b8"
+      "sha256": "248e14d6b66cd09480094ca2b3da5480a276213d1f6218286cb82eb2ca3f7e10"
     },
     {
       "name": "bounded-explore-select",
       "category": "探索/选型",
       "description": "需要在固定预算内批量探索方案、建立评分与淘汰理由，并把入选特征回灌到下一轮时调用；适用于九九归一、variant generation、shortlisting、shot coverage，以及 Midjourney Personalization/Moodboard 的偏好校准、练 P/炼风格。它只治理候选发散和收敛，不决定哪些变量可变，不审计已进入成片序列的跨镜头漂移，也不拥有当前 MJ 参数兼容性。",
-      "sha256": "5748ea22da0c4a08b931c9b8a2f4ebe83a9460e7c61d73f6129e52bf76cfdd88"
+      "sha256": "9f1ed9df7fef0702f39520faa687e8f6f2e8e9727a1aa516f72af2eb0322c148"
     },
     {
       "name": "character-continuity-bible",
       "category": "角色一致性",
       "description": "Mandatory continuity layer for film/AI-video tasks with recurring characters, costumes, weapons, props, locations, multi-shot sequences, reference-driven generation, first/last-frame continuity, character reference sheets/人物设定图/角色参考板/大脸特写, or layout/blocking control. Create and maintain continuity locks for AI video characters, props, weapons, costumes, worlds, locations, and multi-shot sequences. Use for character consistency, identity lock, face-first reference design, outfit/weapon/prop consistency, world bible, scene/series/multi-clip continuity, layout/blocking references, CAD/color-board position control, standing point, facing direction, long-axis object direction, foreground/background relation, reference roles, or drift diagnosis.",
-      "sha256": "1b00619178df848e0a95b8dd43104d586591cba2eae860eea900fa20363345bd"
+      "sha256": "a02e0867165bc9509da26c271973754806b8194a6958c2fcb0bd8696d76da0a8"
     },
     {
       "name": "cinema-language-atlas",
       "category": "电影语言",
       "description": "Research, organize, and apply reusable film-language knowledge for shot breakdowns, cinematography, lighting/color, composition, editing, storytelling, VFX, genre/style vocabulary, sound-image rhythm, film-stock intention profiles, and AI image/video prompt controls. Use when Codex needs to explain or select a cinematic term, gate a request as single-frame vs temporal vs multi-shot, translate film/director/equipment/film-stock anchors into observable mechanisms, design cinematic shots, improve prompts, or update cinema references. Do not use it to answer current film-product availability or platform-parameter questions without live primary-source research.",
-      "sha256": "2c0fd411c6042956f1096e2c8dcec105bf31b68d7d28d554f87dc2465f9ce09e"
+      "sha256": "d4f7beef66c2e4369b883352c059347e8ee4fd710751b2a4ceb9f5333bd68c2e"
     },
     {
       "name": "cinematic-audiovisual-language",
       "category": "视听语言",
       "description": "Mandatory baseline for substantial film, AI-video, storyboard, shot-list, image-to-video, prompt-to-video, and generated-video diagnosis tasks. Design formal audiovisual language: shot function, shot size, camera angle, screen direction, axis of action, staging, mise-en-scene, continuity editing, montage, rhythm, sound-image relationships, and visual translation of temporal hinges like 刚刚/正在/即将. Use for 镜头, AI视频, 分镜, 运镜, 视听语言, 轴线, 场面调度, 景别, 构图, 剪辑, 声画关系, blocking/layout reference, CAD/color-board shot translation, or making video prompts/storyboards cinematic, readable, coherent, and filmable.",
-      "sha256": "6de0e29083f81f19a1e4a65e812a1b43a66be8b329f830387d0c167cf809d1a1"
+      "sha256": "da140c883f058a8d339bc658d7a67c05e2ceffeb64d41a5e2f472f9a6c3be8a4"
     },
     {
       "name": "cinematic-music-sound-design",
       "category": "配乐/声音",
       "description": "Mandatory sound layer for substantial film, AI-video, trailer, action, emotional scene, character PV, ad, MV, generated-video review, and prompt-to-video tasks where rhythm, silence, ambience, impact, foley, music, dialogue, or sound-image relation affects the scene. Design film score, music narrative, motifs, tempo, meter, harmony, orchestration, sound design, ambience, foley, impacts, silence, spatial audio, cue timing, sound-image relationships, and AI music prompts. Use for 配乐, 音效, BGM, 声画关系, 动作卡点, 情绪音乐, 环境音, leitmotif, BPM, 拟音, 静默, 混音, Suno, Udio, AI音乐提示词, or AI video sound/music direction.",
-      "sha256": "7f562e3aed7d08542aeb6c61e61d804cd79b604e2abeaf06086f4650a38fb5e6"
+      "sha256": "93f51742bbeb98442593c39bd469c631d7eede71bdb0d783c511e628cb614089"
     },
     {
       "name": "cinematic-vfx-director",
       "category": "特效",
       "description": "Design, route, compile, and audit cinematic visual effects for AI video and film prompts. Use when a shot involves impact flashes, shockwaves, weapon trails, speed smears, magic or energy, smoke, fire, water, weather, transformation growth, destruction, debris, sparks, environmental response, emissive light, compositing integration, or when effects look cheap, detached, unreadable, overbright, or hide the action. Own the general VFX mechanism and medium-aware art direction; hand Seedance wording to seedance-vfx and physical body/weapon causality to action-choreography-reference.",
-      "sha256": "811810d7c64283d1e02326ecf66d4bcd09299ac449672b76df74a55d32e46c88"
+      "sha256": "ff0d7b49c65d6ea743ea940527cfbdf2a55990de80ad9e9d88aa79b2185c2313"
     },
     {
       "name": "constraint-input-router",
       "category": "约束输入",
       "description": "当文字提示无法稳定控制构图、空间、景深、动作、比例、光照层级或实拍合成，或多张参考图职责冲突、需要保真放大、图片反推生成规范、区域颜色/材质迁移时调用；在参考图、遮罩/区域图、草图/分镜、深度、layout/简单 3D、表演/动捕、光照参考、确定性图像处理与实测数据之间选择最低充分输入。它不写 Text Bible、不做纯风格定调，也不把提示中的摄影参数、HEX、抽象光影术语、模式标签或“无损”宣传当物理证据。",
-      "sha256": "1a97dd98db5a659940c2b749f1cf443cf47e8e8907a90d638b8c36be7896d84a"
+      "sha256": "9d9ffc31f205baccaf0036f8e3654916a34dc15246c34571bf9d2bbd61d22aa2"
     },
     {
       "name": "creative-anchor-director",
       "category": "创意锚点",
       "description": "Proactively discover, research, select, and combine high-density semantic reference anchors across creative work, including directors, films, studios, animators, cinematographers, photographers, artists, designers, architecture, fashion, genres, editing schools, martial arts, dance, stunt disciplines, weapon systems, composers, music traditions, and sound aesthetics. Use when the user knows only some names, asks Codex to补足名称锚点/举一反三, explores a new style or action language, or needs different projects to receive distinct compatible reference stacks without doing the reference research themselves.",
-      "sha256": "af9a1cc3b4b9c0a2cbaa8daaa93b975ce8b8da5f16aa666c44ed6f7162edbf12"
+      "sha256": "130fd34bf89384484bf352499b5b47aab8885fd28a6f7e3093d70d0dda28a865"
     },
     {
       "name": "creative-research-first",
       "category": "调研",
       "description": "Front-load web research before substantial creative prompt work for AI images, videos, covers, characters, scenes, worlds, action, fashion, products, architecture, music, sound, scripts, ads, and model-specific generation. Proactively use when creating or substantially rewriting creative prompts, especially when quality depends on real references, current platform capabilities, domain vocabulary, historical/cultural accuracy, physical mechanisms, production techniques, or unfamiliar subject matter. Skip only for trivial transformations, fully specified user-provided material, explicit no-browse requests, or unavailable internet.",
-      "sha256": "3a5814554fb18fd21ce17114250deb1cc3f8b332e9fcda32a506fb1b9dcc1835"
+      "sha256": "3e9b278bc954d8c2c16bdeb2817368a92a0549bf67a3454a487ef1a5f3cc339b"
     },
     {
       "name": "cross-shot-consistency-audit",
       "category": "跨镜头一致性",
       "description": "已有一组入选镜头、海报或混合实拍/AI 素材，需要定位身份、色彩、光向、材质、空间、运动或合成漂移时调用；输出锚点化差异矩阵、严重度与修复路由。它不负责前期定调、资产建库或从大量候选中选片。",
-      "sha256": "1cf7d5a6abfd3c05713038bb33d44df0979770a24d422984e29c4cb18d22863b"
+      "sha256": "4e1ff576b112ea3ca2f7730fd08f2b78672b59f877b78acdc4d45a2b02dc8842"
     },
     {
       "name": "entity-continuity-system",
       "category": "实体一致性",
       "description": "为跨镜头、跨集或跨媒介反复出现的角色、商品、道具和场景建立实体 ID、身份不变量、状态、批准视图、版本与镜头引用时调用。它维护实体事实源，不定义全局视觉风格，也不替代对已生成镜头的色光、空间和合成一致性审计。",
-      "sha256": "3a1ff3165ed08af94db745805ba69bb3bac070428086076bdd5951f0f7bbb6ee"
+      "sha256": "72493099fc2d08c9fb3c80c13e8d094ff19d7e56880a5fe6ea51df91b1095186"
     },
     {
       "name": "film-breakdown-distiller",
       "category": "影片拆解",
       "description": "Discover, analyze, and distill films, scenes, clips, reference videos, shot breakdowns, and film-study notes into reusable film-language mechanisms, directing rules, and AI-video prompt controls. Use for 拉片、视频拆解、参考视频复刻/裂变、原创建构、shot craft lessons, mechanism-bank updates, or translating a reference's narrative/emotional/conversion functions into a new project while replacing its protected or signature expression. Evidence boundaries are mandatory.",
-      "sha256": "a76de5f8636bfc30b15181a937e7f675e7932849f0340984d424f8b334bb8619"
+      "sha256": "64078f3df640850a4f6f0679f34a4d67034467976708cd7dbf1715110f2ac366"
     },
     {
       "name": "high-tension-shot-design",
       "category": "张力镜头",
       "description": "Add strong visual tension to AI image and video prompts through cinematic shot size, camera angle, composition, storyboard beats, camera movement, speed sensation, editing rhythm, lens/framing choices, motion effects, and prompt-ready shot language. Use when the user asks for 张力, 压迫感, 高级镜头, 分镜, 景别, 构图, 运镜, 镜头感, 速度感, 节奏, 剪辑节奏, 电影感, 动态镜头, 生图参考, 视频参考, shot design, shot size, camera movement, storyboard, cinematic tension, anime impact, action rhythm, or wants a still/video prompt made more powerful, dramatic, fast, oppressive, epic, lonely, unstable, or memorable.",
-      "sha256": "62c44dc722f3c284b7831a0780b6eb6d3f76627db9545ba32c02716b61d9eb1a"
+      "sha256": "fa431bd50515c395229095b86be88be889fd94cd1ab30e74b1cf17778473996c"
     },
     {
       "name": "invariant-exploration-director",
       "category": "探索/不变性",
       "description": "当项目既要角色、品牌或叙事事实稳定，又要保留 AI 惊喜时调用；按风险把变量分成不变量、条件变量与探索变量，并设置人类批准门。它只分配变量控制权，不执行批量候选评分、不做跨镜头成片审计，也不承担物理标定。",
-      "sha256": "c26119204e6f842442df103f43ddb551699f5d7d648fe736dc496daa7fdac8ef"
+      "sha256": "aae0a533ab554adf2cb0f57b4b71b4960122d10e8ba1987d9f15ac6535ba9ff6"
     },
     {
       "name": "jimeng-sd2-prompting",
       "category": "即梦提示词",
       "description": "Create, rewrite, diagnose, and structure prompts for Jimeng/Dreamina 即梦 SD2, Seedance 2.0, and related AI video workflows with temporal hinge words like 刚刚/正在/即将 for natural emotion/behavior progression and mandatory aesthetic, material/light, and render-engine realism layers. Proactively use when the user mentions 即梦, SD2, Seedance, Dreamina, 剪映AI视频, 图生视频, 文生视频, 视频生成, 首帧, 尾帧, 多帧, 参考图, 参考视频, 音频参考, 全能参考, 素材清单, 还缺什么图, 参考图规划, CAD参考图, 色块站位图, layout/blocking reference, 运镜, 分镜, 镜头语言, 时间词, 情绪推进, 一镜到底, 角色一致性, 风格化, 审美, 渲染, AO, PBR, 游戏渲染, 口播, 广告片, 短剧, AI视频提示词, prompt优化, or asks to make a visual idea more cinematic, aesthetically stronger, controllable, stable, commercial, position-stable, material-realistic, or suitable for video generation.",
-      "sha256": "29c600510ea3bf897237b652f37e1b8cbc247342907cec2bc665840a570c0227"
+      "sha256": "1862cb0586aad5b868d6310094ab254df8958fbef8d8603c13b45e8396432f4d"
     },
     {
       "name": "kinetic-action-visual-master",
       "category": "动态视觉",
       "description": "Establish a reusable whole-film visual master for high-energy AI action videos by combining cinematic realism, stylized animation dynamics, special multi-shot storyboard expression, large shot-scale and angle variation, action-camera coupling, causal cuts and transitions, and physics-preserving exaggeration. Use for 高速战斗, 高能动作视觉母版, 特殊分镜表现手法, 多分镜, 多景别, 多特殊角度, 人物动作与镜头配合, 激烈运镜, 动作转场, 非常规构图, POV动作, giant combat, mecha action, weapon showcases, chases, vehicle action, or when a prompt needs an authoritative opening style block before detailed choreography and shots.",
-      "sha256": "85b8092de92942104bf1f7e923f0369451e8e5dd8336873b9d15935e92f15f68"
+      "sha256": "3f8ca4e07291bf88bd831988e9be8a2a65c6677c579f20551338ca7d483a99cb"
     },
     {
       "name": "master-shot-camera-planning",
       "category": "运镜规划",
       "description": "Build or repair a scene's camera plan by selecting indispensable 主镜/key images first, then reverse-deriving blocking, relationship axes, camera zones, shot size, view height, attention path, depth, motion direction, and connector shots. Use when a script or storyboard feels like average coverage, lacks a memorable master image, starts from a strong imagined frame but has no coherent camera geography, or the user asks 主镜、从画面推机位、机位怎么反推、正反打/多人轴线怎么布、景别和视高怎么定. This Skill owns master-shot-led camera blueprinting, not macro structure, shot-level information delta, the complete storyboard table, cinematography polish, or final AI-video prompt packaging.",
-      "sha256": "0bf53fc772ebb25fd1ed7c8269a209718e259b046366b9ea2ed99d925b50c071"
+      "sha256": "91f2cbbc36aa5699f5974687edd774c17cd36c90aba43b2547beb6fdc8ead5df"
     },
     {
       "name": "mechanical-transformation-design",
       "category": "机械变形",
       "description": "Design believable mechanical and biomechanical transformation, mecha transformation storyboards, vehicle-to-robot restructuring, deployment, armor assembly, surface replacement, folding, telescoping, locking, and weapon morphs with a visible transformation frontier, mechanism or material source, mass migration, center-of-mass change, regripping, support, inertia, settling, and new handling behavior. Proactively use for mechanical transformation, biomechanical armor, progressive material replacement, transforming weapons, deployable armor, mecha combat, TF-style transformation, folding bows, hinges, rails, linkages, cables, latches, locks, or when a transformation feels like a flash-cut skin swap, magical growth, or unchanged weight.",
-      "sha256": "ff1dbab876e6864e41715c2415b3fed5ea37329787b7fd1f4cd7afe63820a70b"
+      "sha256": "0956c24a7e4b6fd45c27590ee2fc1d106dc638b608e4398771ae364996f46dee"
     },
     {
       "name": "minimum-visual-bible",
       "category": "视觉圣经",
       "description": "用户准备批量生成、多镜头或多人协作，需要把已确定的创作方向落实为最小视觉契约时调用；输出按风险裁剪的视觉字段、批准锚点、资产规则、技术规格与变更机制。它不决定创作北极星，不展开时间轴色彩脚本，也不负责成片后的跨镜头故障审计。",
-      "sha256": "181f71b00899ca067217ff90c41675b50ce5da3cf5deaaf4df136cff608efab5"
+      "sha256": "42a8e94444191ba9936d9d28894f80beb960ac6264aa80d58d7007bcd13a7803"
     },
     {
       "name": "mokeaigc-v9",
       "category": "世界观开发",
       "description": "电影感世界观视觉开发工具。把一句灵感、氛围、文化、地点、类型、名字或参考图扩展成一个可信且可持续生成的想象世界，并通过 6/9 张具有不同叙事功能、但共享连续性锚点的电影静帧揭示居民、动物、建筑、地景、日常、迁徙、声音文化、权力压力和私密肖像。用于世界观构建、参考图世界延展、视觉开发板、九张同属一部未拍电影的连贯静帧。不要用于单张普通提示词、同一场景九种机位、角色设定表、剧本分镜或视频运动提示词。",
-      "sha256": "6026dae3b316209a75fc9ab9db467f29c04f67688b8d14a0fbf0c927b0eea177"
+      "sha256": "f289d6f59b11f03faa492abd4d0ddb97815ad3a3235998d74ae353320022522f"
     },
     {
       "name": "production-design-worldbuilding",
       "category": "美术/世界观",
       "description": "Create coherent production design and worldbuilding for AI images/videos: visual world rules, art direction, locations, architecture, props, costume logic, vehicle/weapon design language, color ownership, material systems, environmental storytelling, culture/technology rules, and visual bible handoff. Use when the user asks for 世界观, 美术设定, 场景设定, 视觉系统, 美术风格, 生产设计, 道具设计, 城市设计, 场景统一, 颜色体系, 反差背景, production design, art direction, world bible, environment design, concept art bible, or complains that a scene feels random, pasted together, inconsistent, generic, or not like a real world.",
-      "sha256": "a64c768b45ff33c1cb314c3c18501ff0b90e46bc8174100715d1aafd374f82b5"
+      "sha256": "ec2a21c45a89f11e93c862c3d890061e5a31bfadc6693d27a7fe4a99a34ece10"
     },
     {
       "name": "professional-storyboard-director",
       "category": "分镜",
       "description": "Mandatory storyboard owner for substantial film/video tasks and requests requiring 分镜, 镜头表/shot list, storyboard, 15S beat, 动作分镜, 打戏分镜, 武打分镜, 短剧/漫剧分镜, 千川/广告分镜, 悬疑分镜, 角色PV分镜, storyboard-to-Seedance prompt conversion, or AI-video-ready shot plans. Create professional storyboards, shot lists, animatic beat maps, script-to-AI-video storyboards, Seedance-ready prompt splits, product/ad shot plans, suspense camera-lighting boards, and beat/shot plans that support cinematic logic, audiovisual continuity, and AI generation packaging. Use when the user says 分镜, 剧本转分镜, 15S beat分镜, 镜头表, 动作分镜, 打戏分镜, 武打分镜, 情绪分镜, 短剧分镜, 漫剧分镜, 高张力分镜, 悬疑分镜, 千川分镜, 广告分镜, Seedance分镜转提示词, 角色PV分镜, AI视频分镜, or when film-skill-orchestrator loads the mandatory film stack for substantial film/video/prompt work.",
-      "sha256": "781edf80d0cf5ae47d147e063b1a9ef4dd9dbd4b4896cf8b98fe633ce72d5e93"
+      "sha256": "46bf225b729a288a860ae31dd61437c44c34bbae28ad1dbceb91a13a8f03e492"
     },
     {
       "name": "reference-hunting-board",
       "category": "参考搜集",
       "description": "Build reference-search boards for AI video/image creation. Proactively use when the user needs visual references, motion references, film/frame references, martial arts examples, weapon-use examples, moodboards, search keywords, reference directions, source-hunting plans, or says they lack examples to look at. Trigger on 参考, 找参考, 参考板, moodboard, 灵感板, 搜图, 搜视频, 镜头参考, 动作参考, 武器参考, 电影参考, 广告参考, 摄影参考, 美术参考, 分析参考图, 提炼参考, reference hunting, visual research.",
-      "sha256": "6a5058f698a608b10b78280612eca84ef226129a9a37c9f5e5f973aa003eb75e"
+      "sha256": "6f640938267dcd66682709022847dfc214b337c1cd061cb13a1e684c35bcc955"
     },
     {
       "name": "screenwriting-story-craft",
       "category": "编剧",
       "description": "Write and refine local or atomic screenplay units: loglines, short-film and AI-video micro-stories, beat sheets, individual scenes, action lines, dialogue, subtext, conflict, stakes, reversals, endings, and temporal hinges such as 刚刚/正在/即将. Use for 一句话故事、短片、小故事、单场戏、分场、对白、潜台词、人物动机、局部改稿、scene purpose, or when an approved project design needs concrete scene writing. For a full screenplay project, full-series spine, multi-episode outline, novel-to-drama adaptation, macro reversal plan, or time/POV continuity system, use develop-screenplay-project first. For diagnosis-only roundtables use script-doctor-roundtable; for retention and hook/payoff timing use video-structure-design.",
-      "sha256": "be724c382465d2207dcc0f8d69aec8fa1ebfc4ed9f43265402748fa395af334e"
+      "sha256": "0c7ab56686784e297fb890c277546886c85bc39b4698503d576d9261d4670bd5"
     },
     {
       "name": "seedance-20",
       "category": "视频生成(Seedance)",
       "description": "This skill should be used when creating, improving, or troubleshooting Seedance 2.0 video on any surface - Dreamina, Jimeng, CapCut, Doubao, Volcengine/Ark, BytePlus, Runway's Seedance route, fal, or third-party provider/router surfaces such as EvoLink, OpenRouter, Kie.ai, PiAPI, LaoZhang, Runware, ModelsLab, AI/ML API, MuAPI, SeeGen, and Segmind - including text/image/video/reference-to-video prompts, first/last frame, dialogue, lip-sync and audio, IP-safe rewrites, API, pricing and model-ID questions, and zh/ja/ko/es/ru prompt work. Not for non-Seedance models (Sora, Veo, Kling, Runway's own Gen models) or image-only prompting.",
-      "sha256": "1e6aa97664a81df0617737595cb2821cb64d2279ba6783a63acebee78b232908"
+      "sha256": "ce2d0ab6d7ea00703525d241056460f78c13afdfd2db13b3e06e6737a56ea976"
     },
     {
       "name": "seedance-fight-director",
       "category": "打斗导演",
       "description": "为 Seedance 2.0/Higgsfield 生成、诊断、迭代高强度打斗、动作、武术、剑斗、追逐、超能力战斗、动漫战斗和动作分镜视频提示词。融合动作编舞、动作物理、A/B/C/D 起始态与终止态锚点、HEAVY/RUSH/CHASE 打点节奏、镜头总控集中风格与特殊节拍局部运镜、Liu 本地 `{{Image 1}}` / `{{Video 1}}` 参考格式、失败复盘和 Git/版本迭代方法。触发于打斗、格斗、动作戏、武打、动作分解、起始态、终止态、打点、运镜、连招、动作基底、打击感、Seedance fight、Higgsfield fight、anime fight、choreography、camera、prompt iteration。",
-      "sha256": "f52aa4936de051ba991034f2a24475edf66a731b9a8522f10dbfc539b9fc06c5"
+      "sha256": "0e851fa76fb53d5d897d2f1098c80e8b5ccf72dea6bca701be734d3d062a073e"
     },
     {
       "name": "shot-information-progression",
       "category": "镜头信息推进",
       "description": "Design and audit shot-to-shot information progression before camera, lighting, style, and effects polish. Use when a storyboard, AI-video prompt, short film, ad, or generated sequence looks cinematic but says little; has 没信息点, 主体不突出, 氛围大于叙事, 镜头重复, 同一情绪反复推近/换景别, 不知道下一个镜头拍什么, 运镜没有理由, 工具很多却拼成缝合怪, or needs to explain why each shot exists and what new knowledge, emotion, question, proof, or consequence it hands to the next. Separate visible behavior from implied emotional purpose, require an information delta for every cut, and build the narrative skeleton that hands off to storyboard and audiovisual-language Skills. Do not use as the owner for complete storyboard drawing, camera/axis design, lighting, performance direction, or macro video structure.",
-      "sha256": "daf73004d04c45f8e7beb20e692663d1e7a80c230502a09dee72a9bc41d7c071"
+      "sha256": "9f4ccbf3e8269f6c897bc777f097c53a9c345af8f275415c5284a5b131e3054b"
     },
     {
       "name": "vfx-effect-construction-engine",
       "category": "特效构建",
       "description": "Construct and audit generative VFX systems from an effect intent or reference by choosing a dominant family, a visible source, material/shape, motion path, spatial depth, contact or operation, receiver/environment response, peak, decay, and endpoint. Use for 特效、VFX、粒子、能量、法阵、阴阳术、修仙、魔法、爆炸、冲击波、空间裂缝、武器轨迹、拖影、变身特效、环境破坏、光效，或特效廉价、乱飘、无起点终点、遮挡动作、与场景脱节的诊断与重写。This is the effect-construction and vocabulary specialist; cinematic-vfx-director remains the general VFX owner, action skills own body/contact, and seedance-vfx owns final Seedance compression.",
-      "sha256": "1981aa82814a02b566643bf896f06ad73af08c0ed6420b5dc565cc5bd4ae6c96"
+      "sha256": "b038dbbd6d1ec11452ba15fd92d1a5f3d8feb948f8f0636f2edacca0586e788d"
     },
     {
       "name": "video-structure-design",
       "category": "视频结构",
       "description": "Design the macro structure of videos before scripting or shot design: hook, first frame, retention curve, beat order, information release, escalation, turning point, payoff, loop, CTA, duration maps, temporal hinges using 刚刚/正在/即将, social short-form structures, ads, trailers, teasers, music videos, character reels, product videos, AI video sequences, and series structures. Use when the user asks for 视频结构, 片子结构, 短视频结构, 开头怎么抓人, 留存, 节奏结构, 段落结构, 起承转合, 时间词, 情绪推进, 预告片结构, 广告片结构, MV结构, 角色出场结构, 15秒视频, 30秒视频, 60秒视频, viral structure, retention structure, hook payoff, or says a video feels flat, scattered, repetitive, too slow, too empty, or only has shots but no structure.",
-      "sha256": "fd840b2ac053fbc4cf51030c8e62980e5818f1a179254e7c510f07d79379e4dc"
+      "sha256": "50b64ae4d25acb468b0d016c89034d856d45d33ae2f6ebc3baa85d2a8153d5ec"
     },
     {
       "name": "visual-calibration-loop",
       "category": "视觉校准",
       "description": "已有剧本、镜头表或品牌内容序列，需要把视觉规则映射为情绪曲线、色彩脚本、获批关键帧与漂移复位规则时调用。它专门治理视觉随时间的推进，不替代全项目 Visual Bible、实体资产台账或成片后的综合一致性审计。",
-      "sha256": "5d640cf96b4ff91e840272540d83328010ae423f3c29e71f058c1704a2593dfa"
+      "sha256": "494c62731ccec0af93ab6b3ba04d71c9d0685b159bbaed453b5764b00cb41802"
     },
     {
       "name": "visual-reference-vocabulary",
       "category": "视觉参考词汇",
       "description": "Proactively discover, suggest, preserve, and minimally clarify high-density visual reference anchors for AI image/video prompting, including directors, films, studios, cinematographers, photographers, animators, composition, camera, lighting, and editing terms. Use when the user knows only part of the relevant visual vocabulary or wants better camera movement, tension, anime impact, cinematic feeling, commercial polish, or visual name anchors. Trigger on 运镜, 构图, 镜头感, 张力, 压迫感, 史诗感, 高级感, 电影感, 动画感, 视觉参考词, 导演镜头, 摄影术语, Spielberg shot, Kubrick, Hitchcock, Obari pose, 大张正己, 大张一刀.",
-      "sha256": "5d52dbf23e953cb2ba9b183ecf68598cdefebaad9b559219312795d6839316cb"
+      "sha256": "bc358c834fa3961a8d6e33acd8f7502ea245885fdf214e03ce4c7045ad34e3bd"
     },
     {
       "name": "visual-style-aesthetic-direction",
       "category": "视觉风格",
       "description": "Direct universal advanced visual style and aesthetic systems for AI image/video/design prompts across photography, cinema, illustration, animation, 3D, graphic design, product, fashion, architecture, UI, and experimental media. Use when the user asks for 风格化, 审美, 画风, 美术风格, 高级感, 视觉风格, 风格参考, 审美例子, 通用审美, style bible, art direction, aesthetic direction, non-generic looks, premium stylization, or complains that a result is cheap, cartoonish, generic, aesthetically weak, inconsistent, or not高级.",
-      "sha256": "b323502e2172676c63eee02da5a547d1df72f2c6fddd831e96aec3a8d4070349"
+      "sha256": "ab264851bf5c9523d71c02621f77b590baedbf8e6a139ac8417d03ee5bc1706e"
     },
     {
       "name": "world-visual-development-director",
       "category": "世界观开发",
       "description": "Fused world-first image-development director for IM2/GPT Image 2, Midjourney, concept art, cinematic world boards, large environments, recurring locations, creature habitats, and culture-rich scene design. Use when Liu asks to build or visualize a world, 世界观图/世界板/场景图/大场景/环境设定/怪物生态/文化沉淀/空间透视/可信空间/氛围感/高审美/诗性巨构, wants a reference image expanded into a coherent world, or needs atmosphere-first composition, research, MOKE-style multi-still exploration, production design, geometry/optics/material-science spatial evidence, clean rendering, and downstream asset/video handoff to work as one system rather than pasted skill blocks.",
-      "sha256": "f93d9a7ea757d5f8991615adacfc56f140dc5e8bf6029a8a67b35a92eed493d7"
+      "sha256": "5b272beafcb3cf9e8bc568ae029972ab6fe2dcb7346e1eaa861eb4bda86832b8"
     },
     {
       "name": "minimax-h3-prompting",
       "category": "视频生成(H3)",
       "description": "Guide a vague idea into a generation-ready MiniMax H3 / Hailuo H3 prompt, or diagnose an inspected H3 output. Use for T2VA, I2VA, FL2VA, L2VA, or Ref2VA; text/title motion, packaging, transitions, product films, UI prototypes, character/game showcases, MV/trailer/opening packages, stylized VFX, and multimodal reference planning. Own H3 task fit, guided intake, official mode routing and serialization, reference roles, density budgeting, prompt compression, and H3-specific review targets. Route exact UI logic, engineering structure, dense combat, and unsupported claims to the correct asset or specialist boundary. Keep H3 behavior separate from Jimeng SD2 and Seedance.",
-      "sha256": "cf5f3db1bec365b261597b3e263ae089057afd2c352fe3d92e3c298055243535"
+      "sha256": "9456392285883ce285c55649a82322b9608e50b9d4c2e5d8bec61dcef0bd9f49"
     },
     {
       "name": "global-skill-evolution",
       "category": "技能自进化",
       "description": "Govern and continuously improve a Codex skill stack through evidence-driven discovery, root-cause diagnosis, Nuwa-style synthesis, Darwin-style evaluation, reversible ratcheting, capsule promotion, structural audits, and recurring automation. Use when optimizing or refactoring skills, auditing the global skill architecture, deciding whether a lesson belongs in a skill/capsule/global policy, diagnosing trigger or routing drift, validating whether a skill change should be kept or reverted, or setting up a controlled periodic skill-evolution workflow.",
-      "sha256": "4169543e0ba7828ef33a3927486358623fa1853d5d3cde26a9c46502cf1dc69e"
+      "sha256": "5844cecbb3768b101ee12cf73840f34709950c791710f96e990d0e97b4a7ed63"
     },
     {
       "name": "score-and-mix-picture",
       "category": "配乐混音",
       "description": "Analyze a finished or locked picture edit, derive timecoded music and sound-effect spotting, write production-ready AI music generation prompts, select licensed local SFX, then edit returned/generated music and effects to picture and deliver aligned stems plus a dialogue-safe full mix. Use when the user provides a film, short video, trailer, ad, MV, animation, AI video, rough cut, or final cut and asks for 配乐建议, BGM方向, 音乐生成提示词, 音效设计, 常用音效, 转场音效, 卡点, 对画剪音乐, 自动压对白, 混音, 完整音轨, or a finished WAV synchronized to the video.",
-      "sha256": "3bcd542d81adcb362ca239207c63787458da7d3e47ae6d5e4e90356b361e8652"
+      "sha256": "70cc69c6d5296cbf2a059e4d1b5341410a3266e966b5e058bc79ba16eb6f82dc"
     },
     {
       "name": "performance-scene-director",
       "category": "情绪表演导演",
-      "description": "统一设计影视情绪表演场景，包括怒戏、哭戏、哀戏、喜戏、乐戏，以及混合情绪表演。用于 AI 视频/图像提示词、Seedance/即梦/Pika/Runway 情绪片段、表演微动作、情绪递进、镜头、灯光、声音、节奏、参考图角色表演迁移和五类情绪导演 skill 的共享底座。",
-      "sha256": "f83159b39db50d4ac142311cdca0f7415a5638a7bf59558b2e596517599e3ac7"
+      "description": "设计怒、哭、哀、喜、乐及混合情绪的表演。用于静帧表情与身体证据、视频情绪递进、镜头、灯光、声音、节奏及参考角色的表演迁移。",
+      "sha256": "ae7570641c89ddaac0c5901e6723981be24bd00a37fd0708cab7a20182a386c7"
     },
     {
       "name": "im2-clean-image",
       "category": "生图(i2i 提质)",
       "description": "Default material, clean-rendering, and negative-prompt hygiene layer for IM2 / GPT Image 2 / gpt-image-2 / image_gen image generation and editing. Use for IM2 image output, redraws, clean image, artifact cleanup, negative prompt, avoid list, material quality, texture, lighting, or surface realism; also for Chinese requests meaning shengtu/chutu/bu-zang/qu-zang/fan-zang-tu/fumian-ci/fuxiang-ci/caizhi/guangying. Prevents noise, ghost texture, latent artifacts, repeated micro-patterns, watermark-like marks, muddy dark backgrounds, dirty bokeh, flat fake materials, plastic gloss, pasted textures, bad negative-prompt contamination, and high-frequency grime. Applies a material-light stack, controlled-detail workflow, and targeted avoids while preserving subject and style.",
-      "sha256": "ec0cc3216c311ef813573ac6efc5ef31fd7bea543178ba052bd4680758f6d87b"
+      "sha256": "9cfd3e980ee73069515f380cbcbb06e7fa6c62c40252e15faef61348ea3cd593"
     },
     {
       "name": "prompt-contamination-guard",
       "category": "提示词防污染",
       "description": "Audit and clean model-facing image/video generation prompts for context residue, negative or corrective association leakage, default-template carryover, loaded labels, internal workflow language, conflicting anchors, and positive semantic over-weighting across sections. Use before delivering a generation-ready prompt; when a clean-slate prompt unexpectedly inherits old characters, props, scenes, colors, camera grammar, effects, or failure modes; when one effect becomes persistent or oversized; when prompt sections paraphrase the same mechanism; or when a rewrite keeps describing what should not appear. Preserve every unique current control while removing accidental semantic weight.",
-      "sha256": "729d2b6cc0959162d14410aa134f0037e9260da84a40ffe5af187206d201241b"
+      "sha256": "2583ac548cdc90d3a8bb983809526718b963d6ddff3d457acaa3e64b6ff9d614"
     },
     {
       "name": "longform-skill-distiller",
       "category": "知识蒸馏",
       "description": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills, then integrate the retained methods into the live skill ecosystem with explicit ownership, handoffs, overlap control, and cross-skill routing tests. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video into skills\" — i.e. wants long-form frameworks, principles, and methodologies extracted into atomic, reusable agent skills rather than a simple summary or author role-play.",
-      "sha256": "62e5f00c752608073ea48acb21ca70cbbb5377e5160fbfb05cf16f70e3e1a705"
+      "sha256": "6fe7df0e2add88e22657b443334675d057641da484ec3024f5096e54fdfa6375"
     }
-  ]
+  ],
+  "hashFormat": "sha256-sorted-posix-files-lf-v1"
 }

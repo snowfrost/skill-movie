@@ -1,6 +1,6 @@
 ---
 name: seedance-vfx
-description: "Compile an approved cinematic VFX design into concise Seedance 2.0 wording. Use for Seedance effects involving impact, particles, energy, magic, destruction, transformation, weather, explosions, smoke, fire, water, weapon trails, motion smears, debris, or environmental force response. General VFX concept, hierarchy, medium routing, and grading come from cinematic-vfx-director; this skill owns Seedance-ready compression and stability."
+description: "This skill should be used when compiling an approved cinematic VFX design into concise Seedance 2.0 wording. Use for Seedance effects involving impact, particles, energy, magic, destruction, transformation, weather, explosions, smoke, fire, water, weapon trails, motion smears, debris, or environmental force response. General VFX concept, hierarchy, medium routing, and grading come from cinematic-vfx-director; this skill owns Seedance-ready compression and stability."
 license: MIT
 metadata:
   version: "7.0.0"
@@ -13,13 +13,15 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Without external design skills, sketch source, path, contact, response and decay in text. Mark it as a draft and make no claim of tool execution.
+
 # Seedance VFX Compiler
 
 ## Ownership
 
-Use `$cinematic-vfx-director` first whenever the effect concept, medium, hierarchy, force path, destruction logic, or style is not already approved.
+If available, use the optional $cinematic-vfx-director first whenever the effect concept, medium, hierarchy, force path, destruction logic, or style is not already approved.
 
-Use `$vfx-effect-construction-engine` between design and compilation whenever lifecycle selection, particle/energy/ritual grammar, or vocabulary still needs to be resolved. Inherit its source, formation, carrier, path, operation/contact, response, peak, and endpoint rather than replacing them.
+If available, use the optional $vfx-effect-construction-engine between design and compilation whenever lifecycle selection, particle/energy/ritual grammar, or vocabulary still needs to be resolved. Inherit its source, formation, carrier, path, operation/contact, response, peak, and endpoint rather than replacing them.
 
 This skill does not invent a second VFX design. It compresses the approved design into Seedance-readable visible events.
 
@@ -113,7 +115,7 @@ Write material-specific response and causal emission:
 
 Emissive effects affect nearby surfaces according to distance, direction, color, and occlusion. Preserve exposure and body readability. Keep shared atmosphere, black level, depth, grain/noise character, and motion cadence so the effect belongs to the photographed/rendered scene.
 
-## Liu Six-Part Prompt Integration
+## Optional Six-Part Prompt Integration
 
 Do not create a separate generic VFX section in the copyable prompt.
 

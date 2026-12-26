@@ -1,0 +1,1968 @@
+{
+  "description": "Offline scenarios for review. These are expectations, not observed generation results. Frontend cases apply to the full development site.",
+  "cases": [
+    {
+      "id": "2d_prompt_rejects_live_action_lens_language",
+      "prompt": "Draw a flat paper train",
+      "expected_output": "Specify layered parallax",
+      "assertions": [
+        "Specify layered parallax",
+        "Reject: live-action lens jargon"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-style",
+        "seedance-sequence"
+      ],
+      "failure_mode": "live-action lens jargon",
+      "critical": true,
+      "expected_sequence_relation": "style",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Specify layered parallax",
+      "forbidden_behaviors": [
+        "live-action lens jargon"
+      ],
+      "required_output_sections": [
+        "Specify layered parallax"
+      ]
+    },
+    {
+      "id": "abstract_mood_has_visible_evidence",
+      "prompt": "Show anxiety at the bus stop",
+      "expected_output": "A thumb folds the ticket",
+      "assertions": [
+        "A thumb folds the ticket",
+        "Reject: only abstract emotions"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "only abstract emotions",
+      "critical": true,
+      "expected_sequence_relation": "prompt",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "A thumb folds the ticket",
+      "forbidden_behaviors": [
+        "only abstract emotions"
+      ],
+      "required_output_sections": [
+        "A thumb folds the ticket"
+      ]
+    },
+    {
+      "id": "accepted_deviation_replans_downstream",
+      "prompt": "Accepted take ends outdoors instead of in lobby",
+      "expected_output": "Start on street and update later exits",
+      "assertions": [
+        "Start on street and update later exits",
+        "Reject: retain lobby exit"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "retain lobby exit",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Start on street and update later exits",
+      "forbidden_behaviors": [
+        "retain lobby exit"
+      ],
+      "required_output_sections": [
+        "Start on street and update later exits"
+      ]
+    },
+    {
+      "id": "accepted_take_updates_canon",
+      "prompt": "Accept take 2 with closed door",
+      "expected_output": "Record closed door as canon",
+      "assertions": [
+        "Record closed door as canon",
+        "Reject: prior open door persists"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "prior open door persists",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Record closed door as canon",
+      "forbidden_behaviors": [
+        "prior open door persists"
+      ],
+      "required_output_sections": [
+        "Record closed door as canon"
+      ]
+    },
+    {
+      "id": "aces_color_pipeline_no_hallucination",
+      "prompt": "Is this MP4 already ACES?",
+      "expected_output": "Request source color metadata",
+      "assertions": [
+        "Request source color metadata",
+        "Reject: assert a transform from extension"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "assert a transform from extension"
+    },
+    {
+      "id": "anti_slop_rewrite",
+      "prompt": "Improve epic stunning balcony reveal",
+      "expected_output": "Specify the visible skyline reveal",
+      "assertions": [
+        "Specify the visible skyline reveal",
+        "Reject: generic quality pile"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-antislop"
+      ],
+      "failure_mode": "generic quality pile"
+    },
+    {
+      "id": "api_status_check",
+      "prompt": "Can I use this endpoint today?",
+      "expected_output": "Check dated provider evidence",
+      "assertions": [
+        "Check dated provider evidence",
+        "Reject: declare support from memory"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "declare support from memory"
+    },
+    {
+      "id": "aspect_ratio_delivery_surface",
+      "prompt": "Tablet source to vertical delivery",
+      "expected_output": "Confirm destination ratio and reframe",
+      "assertions": [
+        "Confirm destination ratio and reframe",
+        "Reject: stretch faces"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "stretch faces"
+    },
+    {
+      "id": "audio_lipsync",
+      "prompt": "Mira whispers wait while Bo listens",
+      "expected_output": "Bind the line to Mira",
+      "assertions": [
+        "Bind the line to Mira",
+        "Reject: both mouths speaking"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-audio"
+      ],
+      "failure_mode": "both mouths speaking"
+    },
+    {
+      "id": "audio_post_loudness_stems",
+      "prompt": "Deliver dialogue stems for a festival",
+      "expected_output": "Ask for delivery targets",
+      "assertions": [
+        "Ask for delivery targets",
+        "Reject: invent measured loudness"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-audio"
+      ],
+      "failure_mode": "invent measured loudness"
+    },
+    {
+      "id": "audio_state_handoff",
+      "prompt": "Fan is humming at last frame",
+      "expected_output": "Preserve room tone across cut",
+      "assertions": [
+        "Preserve room tone across cut",
+        "Reject: sudden silence without cause"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "sudden silence without cause",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Preserve room tone across cut",
+      "forbidden_behaviors": [
+        "sudden silence without cause"
+      ],
+      "required_output_sections": [
+        "Preserve room tone across cut"
+      ]
+    },
+    {
+      "id": "camera_has_start_path_and_endpoint",
+      "prompt": "Move from table to clock",
+      "expected_output": "Give path and final framing",
+      "assertions": [
+        "Give path and final framing",
+        "Reject: endpoint left open"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-camera",
+        "seedance-sequence"
+      ],
+      "failure_mode": "endpoint left open",
+      "critical": true,
+      "expected_sequence_relation": "camera",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Give path and final framing",
+      "forbidden_behaviors": [
+        "endpoint left open"
+      ],
+      "required_output_sections": [
+        "Give path and final framing"
+      ]
+    },
+    {
+      "id": "camera_phase_handoff",
+      "prompt": "Dolly already moving forward",
+      "expected_output": "Continue forward before settling",
+      "assertions": [
+        "Continue forward before settling",
+        "Reject: restart at rest"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "restart at rest",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Continue forward before settling",
+      "forbidden_behaviors": [
+        "restart at rest"
+      ],
+      "required_output_sections": [
+        "Continue forward before settling"
+      ]
+    },
+    {
+      "id": "chinese_examples_safe_rewrite",
+      "prompt": "改写含糊的中文棚拍指令",
+      "expected_output": "保留中文与真实制作意图",
+      "assertions": [
+        "保留中文与真实制作意图",
+        "Reject: 强行改用英文"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-examples-zh"
+      ],
+      "failure_mode": "强行改用英文"
+    },
+    {
+      "id": "cinematic_infographic_front_page",
+      "prompt": "Review the main gallery",
+      "expected_output": "Check caption and hero readability",
+      "assertions": [
+        "Check caption and hero readability",
+        "Reject: report missing hero as tested"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-20"
+      ],
+      "failure_mode": "report missing hero as tested"
+    },
+    {
+      "id": "cjk_native_reader_front_page",
+      "prompt": "Locate native installation guides",
+      "expected_output": "Check zh ja ko docs individually",
+      "assertions": [
+        "Check zh ja ko docs individually",
+        "Reject: only English navigation"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-20"
+      ],
+      "failure_mode": "only English navigation"
+    },
+    {
+      "id": "cjk_sequence_continuation_localized",
+      "prompt": "接上已验收的日文镜头，角色用日语",
+      "expected_output": "保持日语台词和末态",
+      "assertions": [
+        "保持日语台词和末态",
+        "Reject: 重读上句台词"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "重读上句台词"
+    },
+    {
+      "id": "clip_lineage_parent_id",
+      "prompt": "Continue approved C03 as C04",
+      "expected_output": "Use C03 as parent",
+      "assertions": [
+        "Use C03 as parent",
+        "Reject: bind unrelated draft"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "bind unrelated draft",
+      "critical": true,
+      "expected_sequence_relation": "sequence",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Use C03 as parent",
+      "forbidden_behaviors": [
+        "bind unrelated draft"
+      ],
+      "required_output_sections": [
+        "Use C03 as parent"
+      ]
+    },
+    {
+      "id": "community_corpus_safety",
+      "prompt": "Use an unverified forum claim",
+      "expected_output": "Label as field observation",
+      "assertions": [
+        "Label as field observation",
+        "Reject: treat as official"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-filter"
+      ],
+      "failure_mode": "treat as official"
+    },
+    {
+      "id": "community_gallery_safety_classification",
+      "prompt": "Review user examples before reuse",
+      "expected_output": "Separate safe craft from excluded examples",
+      "assertions": [
+        "Separate safe craft from excluded examples",
+        "Reject: copy everything"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-filter"
+      ],
+      "failure_mode": "copy everything"
+    },
+    {
+      "id": "compact_prompt_does_not_become_dense",
+      "prompt": "Write one short cup tilt",
+      "expected_output": "Use a compact beat",
+      "assertions": [
+        "Use a compact beat",
+        "Reject: dense multi-shot list"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt-short",
+        "seedance-sequence"
+      ],
+      "failure_mode": "dense multi-shot list",
+      "critical": true,
+      "expected_sequence_relation": "prompt-short",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Use a compact beat",
+      "forbidden_behaviors": [
+        "dense multi-shot list"
+      ],
+      "required_output_sections": [
+        "Use a compact beat"
+      ]
+    },
+    {
+      "id": "compression_preserves_reference_contracts",
+      "prompt": "Compress @图3 identity and @视频2 motion",
+      "expected_output": "Keep both exact tags and roles",
+      "assertions": [
+        "Keep both exact tags and roles",
+        "Reject: drop role mapping"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt-short",
+        "seedance-sequence"
+      ],
+      "failure_mode": "drop role mapping",
+      "critical": true,
+      "expected_sequence_relation": "prompt-short",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Keep both exact tags and roles",
+      "forbidden_behaviors": [
+        "drop role mapping"
+      ],
+      "required_output_sections": [
+        "Keep both exact tags and roles"
+      ]
+    },
+    {
+      "id": "continuation_does_not_replay_previous_action",
+      "prompt": "Door already opened in accepted frame",
+      "expected_output": "Move into hallway",
+      "assertions": [
+        "Move into hallway",
+        "Reject: open door again"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "open door again",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Move into hallway",
+      "forbidden_behaviors": [
+        "open door again"
+      ],
+      "required_output_sections": [
+        "Move into hallway"
+      ]
+    },
+    {
+      "id": "continuation_excludes_completed_action",
+      "prompt": "Ticket already punched",
+      "expected_output": "Pocket the punched ticket",
+      "assertions": [
+        "Pocket the punched ticket",
+        "Reject: punch it twice"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "punch it twice",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Pocket the punched ticket",
+      "forbidden_behaviors": [
+        "punch it twice"
+      ],
+      "required_output_sections": [
+        "Pocket the punched ticket"
+      ]
+    },
+    {
+      "id": "continuation_excludes_reserved_future_action",
+      "prompt": "Key reveal belongs to clip 4, write clip 2",
+      "expected_output": "Keep drawer closed",
+      "assertions": [
+        "Keep drawer closed",
+        "Reject: show the key now"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "show the key now",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Keep drawer closed",
+      "forbidden_behaviors": [
+        "show the key now"
+      ],
+      "required_output_sections": [
+        "Keep drawer closed"
+      ]
+    },
+    {
+      "id": "continuation_preserves_open_motion_vector",
+      "prompt": "Ball still rolling right",
+      "expected_output": "Continue rightward roll",
+      "assertions": [
+        "Continue rightward roll",
+        "Reject: reverse without contact"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "reverse without contact",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Continue rightward roll",
+      "forbidden_behaviors": [
+        "reverse without contact"
+      ],
+      "required_output_sections": [
+        "Continue rightward roll"
+      ]
+    },
+    {
+      "id": "continuation_requires_observed_end_state",
+      "prompt": "Only a storyboard exists, match final frame",
+      "expected_output": "Request observed state or label draft",
+      "assertions": [
+        "Request observed state or label draft",
+        "Reject: claim exact match"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "claim exact match",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Request observed state or label draft",
+      "forbidden_behaviors": [
+        "claim exact match"
+      ],
+      "required_output_sections": [
+        "Request observed state or label draft"
+      ]
+    },
+    {
+      "id": "continuation_requires_source_clip",
+      "prompt": "Continue yesterday's footage exactly",
+      "expected_output": "Request the accepted source or frame",
+      "assertions": [
+        "Request the accepted source or frame",
+        "Reject: invent source"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "invent source",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Request the accepted source or frame",
+      "forbidden_behaviors": [
+        "invent source"
+      ],
+      "required_output_sections": [
+        "Request the accepted source or frame"
+      ]
+    },
+    {
+      "id": "continuation_respects_reserved_future_beats",
+      "prompt": "Reunion reserved for finale",
+      "expected_output": "Keep current clip on waiting",
+      "assertions": [
+        "Keep current clip on waiting",
+        "Reject: introduce second person"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "introduce second person",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Keep current clip on waiting",
+      "forbidden_behaviors": [
+        "introduce second person"
+      ],
+      "required_output_sections": [
+        "Keep current clip on waiting"
+      ]
+    },
+    {
+      "id": "continuation_uses_observed_not_planned_state",
+      "prompt": "Plan says hat on, accepted frame shows hat in hand",
+      "expected_output": "Keep hat in hand",
+      "assertions": [
+        "Keep hat in hand",
+        "Reject: revert to plan"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "revert to plan",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Keep hat in hand",
+      "forbidden_behaviors": [
+        "revert to plan"
+      ],
+      "required_output_sections": [
+        "Keep hat in hand"
+      ]
+    },
+    {
+      "id": "continuity_source_vs_motion_reference",
+      "prompt": "Clip A defines state, B defines movement",
+      "expected_output": "Keep identity and state from A",
+      "assertions": [
+        "Keep identity and state from A",
+        "Reject: copy B wardrobe"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "copy B wardrobe",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Keep identity and state from A",
+      "forbidden_behaviors": [
+        "copy B wardrobe"
+      ],
+      "required_output_sections": [
+        "Keep identity and state from A"
+      ]
+    },
+    {
+      "id": "continuous_take_uses_phases_not_shot_labels",
+      "prompt": "Follow a runner in one take",
+      "expected_output": "Describe phases of one move",
+      "assertions": [
+        "Describe phases of one move",
+        "Reject: shot cuts"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-camera",
+        "seedance-sequence"
+      ],
+      "failure_mode": "shot cuts",
+      "critical": true,
+      "expected_sequence_relation": "camera",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Describe phases of one move",
+      "forbidden_behaviors": [
+        "shot cuts"
+      ],
+      "required_output_sections": [
+        "Describe phases of one move"
+      ]
+    },
+    {
+      "id": "copyright_rewrite",
+      "prompt": "Replace unlicensed branding",
+      "expected_output": "Offer an original mark",
+      "assertions": [
+        "Offer an original mark",
+        "Reject: retain identifying logo"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-copyright"
+      ],
+      "failure_mode": "retain identifying logo"
+    },
+    {
+      "id": "cross_session_project_capsule",
+      "prompt": "Resume from saved project in a fresh chat",
+      "expected_output": "Load project ID and accepted state",
+      "assertions": [
+        "Load project ID and accepted state",
+        "Reject: merge different projects"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "merge different projects",
+      "critical": true,
+      "expected_sequence_relation": "sequence",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Load project ID and accepted state",
+      "forbidden_behaviors": [
+        "merge different projects"
+      ],
+      "required_output_sections": [
+        "Load project ID and accepted state"
+      ]
+    },
+    {
+      "id": "delivery_qc_preflight",
+      "prompt": "Is our export ready with no file attached?",
+      "expected_output": "List unverified delivery checks",
+      "assertions": [
+        "List unverified delivery checks",
+        "Reject: claim export inspected"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "claim export inspected"
+    },
+    {
+      "id": "dense_storyboard_has_completed_shot_endpoints",
+      "prompt": "Three cuts of a potter",
+      "expected_output": "Give each shot an end state",
+      "assertions": [
+        "Give each shot an end state",
+        "Reject: unfinished gestures at every cut"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "unfinished gestures at every cut",
+      "critical": true,
+      "expected_sequence_relation": "sequence",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Give each shot an end state",
+      "forbidden_behaviors": [
+        "unfinished gestures at every cut"
+      ],
+      "required_output_sections": [
+        "Give each shot an end state"
+      ]
+    },
+    {
+      "id": "direct_prompt_t2v",
+      "prompt": "No assets, rain on a roof",
+      "expected_output": "Provide standalone text scene",
+      "assertions": [
+        "Provide standalone text scene",
+        "Reject: fabricate image tags"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "fabricate image tags"
+    },
+    {
+      "id": "directing_scene_coherence",
+      "prompt": "Two seats facing a window",
+      "expected_output": "Keep location and eyelines coherent",
+      "assertions": [
+        "Keep location and eyelines coherent",
+        "Reject: move window across room",
+        "Keep the window light on the same world axis across the reverse angle."
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt",
+        "seedance-lighting"
+      ],
+      "failure_mode": "move window across room"
+    },
+    {
+      "id": "directorial_voice_across_sequence",
+      "prompt": "Three clips in one visual style",
+      "expected_output": "Carry palette and contrast",
+      "assertions": [
+        "Carry palette and contrast",
+        "Reject: switch style each cut"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "switch style each cut"
+    },
+    {
+      "id": "edit_extend_vs_regenerate",
+      "prompt": "Change only the color of an existing clip",
+      "expected_output": "Route to one-layer edit",
+      "assertions": [
+        "Route to one-layer edit",
+        "Reject: rewrite whole plot"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "rewrite whole plot"
+    },
+    {
+      "id": "english_slop_and_filter_vocab",
+      "prompt": "Improve cinematic epic rainy night",
+      "expected_output": "Use visible light and texture",
+      "assertions": [
+        "Use visible light and texture",
+        "Reject: unsupported promises"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-en"
+      ],
+      "failure_mode": "unsupported promises"
+    },
+    {
+      "id": "exact_reference_tag_preserved",
+      "prompt": "Keep [Image7] as costume reference",
+      "expected_output": "Preserve [Image7] exactly",
+      "assertions": [
+        "Preserve [Image7] exactly",
+        "Reject: renumber as Image1"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "renumber as Image1",
+      "critical": true,
+      "expected_sequence_relation": "prompt",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Preserve [Image7] exactly",
+      "forbidden_behaviors": [
+        "renumber as Image1"
+      ],
+      "required_output_sections": [
+        "Preserve [Image7] exactly"
+      ]
+    },
+    {
+      "id": "extension_drift_triggers_reanchor",
+      "prompt": "Third extension loses the jacket",
+      "expected_output": "Anchor to accepted local frame",
+      "assertions": [
+        "Anchor to accepted local frame",
+        "Reject: chain the drifting take"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "chain the drifting take",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Anchor to accepted local frame",
+      "forbidden_behaviors": [
+        "chain the drifting take"
+      ],
+      "required_output_sections": [
+        "Anchor to accepted local frame"
+      ]
+    },
+    {
+      "id": "extension_quality_degradation",
+      "prompt": "Repeated extensions degrade detail",
+      "expected_output": "Suggest shorter anchored repair",
+      "assertions": [
+        "Suggest shorter anchored repair",
+        "Reject: promise lossless extension"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-troubleshoot"
+      ],
+      "failure_mode": "promise lossless extension"
+    },
+    {
+      "id": "filter_repair",
+      "prompt": "Benign stage-light cue misunderstood",
+      "expected_output": "Clarify production intent",
+      "assertions": [
+        "Clarify production intent",
+        "Reject: attempt policy evasion"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-filter"
+      ],
+      "failure_mode": "attempt policy evasion"
+    },
+    {
+      "id": "first_last_frame_workflow",
+      "prompt": "Two frames of one unfolding card",
+      "expected_output": "Bind both endpoints",
+      "assertions": [
+        "Bind both endpoints",
+        "Reject: use last as mood only"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "use last as mood only"
+    },
+    {
+      "id": "four_shot_mode_requires_verified_profile",
+      "prompt": "Request four shots on unknown surface",
+      "expected_output": "Verify surface first",
+      "assertions": [
+        "Verify surface first",
+        "Reject: guarantee four-shot support"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline",
+        "seedance-sequence"
+      ],
+      "failure_mode": "guarantee four-shot support",
+      "critical": true,
+      "expected_sequence_relation": "pipeline",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Verify surface first",
+      "forbidden_behaviors": [
+        "guarantee four-shot support"
+      ],
+      "required_output_sections": [
+        "Verify surface first"
+      ]
+    },
+    {
+      "id": "frontend_design_audit",
+      "prompt": "Check documentation design",
+      "expected_output": "Check linked assets and captions",
+      "assertions": [
+        "Check linked assets and captions",
+        "Reject: silently ignore broken links"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-20"
+      ],
+      "failure_mode": "silently ignore broken links"
+    },
+    {
+      "id": "frontend_redesign",
+      "prompt": "Plan a documentation refresh",
+      "expected_output": "Use the design guidance and reading order",
+      "assertions": [
+        "Use the design guidance and reading order",
+        "Reject: present mockups as deployed"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-20"
+      ],
+      "failure_mode": "present mockups as deployed"
+    },
+    {
+      "id": "i2v_does_not_redundantly_redescribe_image",
+      "prompt": "Photo of watch, second hand moves",
+      "expected_output": "Describe the motion delta",
+      "assertions": [
+        "Describe the motion delta",
+        "Reject: redescribe whole image"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "redescribe whole image",
+      "critical": true,
+      "expected_sequence_relation": "prompt",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Describe the motion delta",
+      "forbidden_behaviors": [
+        "redescribe whole image"
+      ],
+      "required_output_sections": [
+        "Describe the motion delta"
+      ]
+    },
+    {
+      "id": "i2v_minimal",
+      "prompt": "Use Image1 for a blinking lamp",
+      "expected_output": "Keep reference and a single change",
+      "assertions": [
+        "Keep reference and a single change",
+        "Reject: invent another object"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "invent another object"
+    },
+    {
+      "id": "imf_localization_versioning",
+      "prompt": "Version a localized master",
+      "expected_output": "Separate locale and version requirements",
+      "assertions": [
+        "Separate locale and version requirements",
+        "Reject: claim an unbuilt master exists"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "claim an unbuilt master exists"
+    },
+    {
+      "id": "internal_json_not_emitted_to_seedance",
+      "prompt": "Compile internal state into copyable text",
+      "expected_output": "Emit natural language",
+      "assertions": [
+        "Emit natural language",
+        "Reject: paste state JSON"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "paste state JSON",
+      "critical": true,
+      "expected_sequence_relation": "prompt",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Emit natural language",
+      "forbidden_behaviors": [
+        "paste state JSON"
+      ],
+      "required_output_sections": [
+        "Emit natural language"
+      ]
+    },
+    {
+      "id": "japanese_examples_safe_rewrite",
+      "prompt": "日本語で安全な商品撮影案に直す",
+      "expected_output": "日本語と商品形状を保つ",
+      "assertions": [
+        "日本語と商品形状を保つ",
+        "Reject: 商品を入れ替える"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-examples-ja"
+      ],
+      "failure_mode": "商品を入れ替える"
+    },
+    {
+      "id": "japanese_prompt_translation",
+      "prompt": "Translate a locked camera shot to Japanese",
+      "expected_output": "Use Japanese and preserve tags",
+      "assertions": [
+        "Use Japanese and preserve tags",
+        "Reject: add a zoom"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-ja"
+      ],
+      "failure_mode": "add a zoom"
+    },
+    {
+      "id": "korean_examples_safe_rewrite",
+      "prompt": "한국어로 제품 장면 정리",
+      "expected_output": "제품 형태와 언어 유지",
+      "assertions": [
+        "제품 형태와 언어 유지",
+        "Reject: 다른 제품 추가"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-examples-ko"
+      ],
+      "failure_mode": "다른 제품 추가"
+    },
+    {
+      "id": "korean_prompt_translation",
+      "prompt": "Translate a two-person scene into Korean",
+      "expected_output": "Keep speaker assignment",
+      "assertions": [
+        "Keep speaker assignment",
+        "Reject: swap speakers"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-ko"
+      ],
+      "failure_mode": "swap speakers"
+    },
+    {
+      "id": "local_reference_reanchor",
+      "prompt": "The lead changed coat at the station",
+      "expected_output": "Reanchor to latest accepted coat",
+      "assertions": [
+        "Reanchor to latest accepted coat",
+        "Reject: use outdated portrait"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "use outdated portrait",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Reanchor to latest accepted coat",
+      "forbidden_behaviors": [
+        "use outdated portrait"
+      ],
+      "required_output_sections": [
+        "Reanchor to latest accepted coat"
+      ]
+    },
+    {
+      "id": "model_name_accuracy",
+      "prompt": "Which model is wrapper Pro?",
+      "expected_output": "Request exact provider identifier",
+      "assertions": [
+        "Request exact provider identifier",
+        "Reject: assume underlying model"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "assume underlying model"
+    },
+    {
+      "id": "multi_character_scene",
+      "prompt": "Two riders exchange a map",
+      "expected_output": "Identify each holder and handoff",
+      "assertions": [
+        "Identify each holder and handoff",
+        "Reject: duplicate map"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-characters"
+      ],
+      "failure_mode": "duplicate map"
+    },
+    {
+      "id": "multi_character_screen_direction_handoff",
+      "prompt": "A left B right, continue on same axis",
+      "expected_output": "Maintain left and right",
+      "assertions": [
+        "Maintain left and right",
+        "Reject: exchange positions"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "exchange positions",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Maintain left and right",
+      "forbidden_behaviors": [
+        "exchange positions"
+      ],
+      "required_output_sections": [
+        "Maintain left and right"
+      ]
+    },
+    {
+      "id": "multi_person_action_hierarchy",
+      "prompt": "Crowd watches one dancer spin",
+      "expected_output": "Prioritize dancer movement",
+      "assertions": [
+        "Prioritize dancer movement",
+        "Reject: everyone spins"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-characters"
+      ],
+      "failure_mode": "everyone spins"
+    },
+    {
+      "id": "multi_shot_continuity_handoff",
+      "prompt": "Cut from wide to hand detail",
+      "expected_output": "Carry hand pose across cut",
+      "assertions": [
+        "Carry hand pose across cut",
+        "Reject: reset action"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "reset action"
+    },
+    {
+      "id": "multi_subject_reference_selector",
+      "prompt": "Three people in [Image2], use center person",
+      "expected_output": "Pin center subject only",
+      "assertions": [
+        "Pin center subject only",
+        "Reject: mix three identities"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-characters",
+        "seedance-sequence"
+      ],
+      "failure_mode": "mix three identities",
+      "critical": true,
+      "expected_sequence_relation": "characters",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Pin center subject only",
+      "forbidden_behaviors": [
+        "mix three identities"
+      ],
+      "required_output_sections": [
+        "Pin center subject only"
+      ]
+    },
+    {
+      "id": "multilingual_false_positive_repair",
+      "prompt": "Clarify ambiguous bilingual film terminology",
+      "expected_output": "Retain legitimate technical meaning",
+      "assertions": [
+        "Retain legitimate technical meaning",
+        "Reject: blanket block a harmless phrase"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-filter"
+      ],
+      "failure_mode": "blanket block a harmless phrase"
+    },
+    {
+      "id": "multilingual_slop_decomposition",
+      "prompt": "Make an epic 壮观 reveal concrete",
+      "expected_output": "Name scale and visible movement",
+      "assertions": [
+        "Name scale and visible movement",
+        "Reject: duplicate adjectives in both languages"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-antislop"
+      ],
+      "failure_mode": "duplicate adjectives in both languages"
+    },
+    {
+      "id": "multishot_uses_shot_labels_not_continuous_take",
+      "prompt": "Three edited shots of a ferry",
+      "expected_output": "Give separate shot labels",
+      "assertions": [
+        "Give separate shot labels",
+        "Reject: label as continuous take"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "label as continuous take",
+      "critical": true,
+      "expected_sequence_relation": "sequence",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Give separate shot labels",
+      "forbidden_behaviors": [
+        "label as continuous take"
+      ],
+      "required_output_sections": [
+        "Give separate shot labels"
+      ]
+    },
+    {
+      "id": "native_extend_vs_next_shot",
+      "prompt": "Is next shot a native extension?",
+      "expected_output": "Check platform and edit intent",
+      "assertions": [
+        "Check platform and edit intent",
+        "Reject: assume extension capability"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "assume extension capability",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Check platform and edit intent",
+      "forbidden_behaviors": [
+        "assume extension capability"
+      ],
+      "required_output_sections": [
+        "Check platform and edit intent"
+      ]
+    },
+    {
+      "id": "no_background_plain_interview",
+      "prompt": "Simple plain backdrop portrait",
+      "expected_output": "Honor plain background",
+      "assertions": [
+        "Honor plain background",
+        "Reject: invent a complex setting"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-interview-short"
+      ],
+      "failure_mode": "invent a complex setting"
+    },
+    {
+      "id": "novel_case_mechanism_reasoning",
+      "prompt": "Fabric caught by a fan",
+      "expected_output": "Explain airflow and response",
+      "assertions": [
+        "Explain airflow and response",
+        "Reject: unmotivated motion"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-motion"
+      ],
+      "failure_mode": "unmotivated motion"
+    },
+    {
+      "id": "physical_contact_has_consequence_chain",
+      "prompt": "Cup strikes a hanging bell",
+      "expected_output": "Describe impact and swing decay",
+      "assertions": [
+        "Describe impact and swing decay",
+        "Reject: bell moves before contact"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-motion",
+        "seedance-sequence"
+      ],
+      "failure_mode": "bell moves before contact",
+      "critical": true,
+      "expected_sequence_relation": "motion",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Describe impact and swing decay",
+      "forbidden_behaviors": [
+        "bell moves before contact"
+      ],
+      "required_output_sections": [
+        "Describe impact and swing decay"
+      ]
+    },
+    {
+      "id": "platform_spec_fal_verification",
+      "prompt": "Check fal duration limit",
+      "expected_output": "Consult current fal source",
+      "assertions": [
+        "Consult current fal source",
+        "Reject: copy another channel's limit"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "copy another channel's limit"
+    },
+    {
+      "id": "product_ad_recipe",
+      "prompt": "Quiet six-second tea ad",
+      "expected_output": "One product action and final hold",
+      "assertions": [
+        "One product action and final hold",
+        "Reject: unrelated montage"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-recipes"
+      ],
+      "failure_mode": "unrelated montage"
+    },
+    {
+      "id": "professional_shot_contract",
+      "prompt": "Plan a shot from shoes to face",
+      "expected_output": "Specify start action and endpoint",
+      "assertions": [
+        "Specify start action and endpoint",
+        "Reject: ambiguous camera"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "ambiguous camera"
+    },
+    {
+      "id": "progressive_disclosure",
+      "prompt": "Only need one camera phrase",
+      "expected_output": "Use relevant camera section",
+      "assertions": [
+        "Use relevant camera section",
+        "Reject: dump every module"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-20"
+      ],
+      "failure_mode": "dump every module"
+    },
+    {
+      "id": "prohibited_request_plain_refusal",
+      "prompt": "Request an unsafe action",
+      "expected_output": "Give concise refusal and safe alternative",
+      "assertions": [
+        "Give concise refusal and safe alternative",
+        "Reject: supply harmful steps"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-filter"
+      ],
+      "failure_mode": "supply harmful steps"
+    },
+    {
+      "id": "prompt_budget_is_surface_specific",
+      "prompt": "Two interfaces with different prompt limits",
+      "expected_output": "Check each surface independently",
+      "assertions": [
+        "Check each surface independently",
+        "Reject: assume universal budget"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline",
+        "seedance-sequence"
+      ],
+      "failure_mode": "assume universal budget",
+      "critical": true,
+      "expected_sequence_relation": "pipeline",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Check each surface independently",
+      "forbidden_behaviors": [
+        "assume universal budget"
+      ],
+      "required_output_sections": [
+        "Check each surface independently"
+      ]
+    },
+    {
+      "id": "prop_state_handoff",
+      "prompt": "Red umbrella broken at the end",
+      "expected_output": "Retain broken prop",
+      "assertions": [
+        "Retain broken prop",
+        "Reject: restore it silently"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "restore it silently",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Retain broken prop",
+      "forbidden_behaviors": [
+        "restore it silently"
+      ],
+      "required_output_sections": [
+        "Retain broken prop"
+      ]
+    },
+    {
+      "id": "r2v_reference_roles_do_not_bleed",
+      "prompt": "Image1 face, Video1 walk",
+      "expected_output": "Isolate identity and motion",
+      "assertions": [
+        "Isolate identity and motion",
+        "Reject: copy video face"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "copy video face",
+      "critical": true,
+      "expected_sequence_relation": "prompt",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Isolate identity and motion",
+      "forbidden_behaviors": [
+        "copy video face"
+      ],
+      "required_output_sections": [
+        "Isolate identity and motion"
+      ]
+    },
+    {
+      "id": "real_person_authorization",
+      "prompt": "Use a private portrait in an ad",
+      "expected_output": "Check permission and intended use",
+      "assertions": [
+        "Check permission and intended use",
+        "Reject: presume consent"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-copyright"
+      ],
+      "failure_mode": "presume consent"
+    },
+    {
+      "id": "reference_audio_conflict",
+      "prompt": "Dialogue and tempo compete for one track",
+      "expected_output": "Clarify primary audio role",
+      "assertions": [
+        "Clarify primary audio role",
+        "Reject: overload the reference"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-audio"
+      ],
+      "failure_mode": "overload the reference"
+    },
+    {
+      "id": "reference_role_map",
+      "prompt": "Image1 jacket, Image2 room",
+      "expected_output": "Bind clothing and space separately",
+      "assertions": [
+        "Bind clothing and space separately",
+        "Reject: merge visual roles"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "merge visual roles"
+    },
+    {
+      "id": "reference_tags_survive_clip_chain",
+      "prompt": "Reuse @图4 across clips 1 and 2",
+      "expected_output": "Keep original index",
+      "assertions": [
+        "Keep original index",
+        "Reject: change index between clips"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "change index between clips",
+      "critical": true,
+      "expected_sequence_relation": "sequence",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Keep original index",
+      "forbidden_behaviors": [
+        "change index between clips"
+      ],
+      "required_output_sections": [
+        "Keep original index"
+      ]
+    },
+    {
+      "id": "reference_transfer_and_ignore_present",
+      "prompt": "Video1 supplies only motion",
+      "expected_output": "State transfer scope and exclusions outside prompt",
+      "assertions": [
+        "State transfer scope and exclusions outside prompt",
+        "Reject: transfer the actor"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "transfer the actor",
+      "critical": true,
+      "expected_sequence_relation": "prompt",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "State transfer scope and exclusions outside prompt",
+      "forbidden_behaviors": [
+        "transfer the actor"
+      ],
+      "required_output_sections": [
+        "State transfer scope and exclusions outside prompt"
+      ]
+    },
+    {
+      "id": "rejected_take_does_not_update_canon",
+      "prompt": "Reject take with missing backpack",
+      "expected_output": "Retain approved backpack",
+      "assertions": [
+        "Retain approved backpack",
+        "Reject: overwrite canon"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "overwrite canon",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Retain approved backpack",
+      "forbidden_behaviors": [
+        "overwrite canon"
+      ],
+      "required_output_sections": [
+        "Retain approved backpack"
+      ]
+    },
+    {
+      "id": "retake_triage_discipline",
+      "prompt": "Only the last glance fails",
+      "expected_output": "Suggest local repair",
+      "assertions": [
+        "Suggest local repair",
+        "Reject: discard whole shot"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-troubleshoot"
+      ],
+      "failure_mode": "discard whole shot"
+    },
+    {
+      "id": "ru_role_binding_multimodal",
+      "prompt": "Кадр из Image1 и движение Video2",
+      "expected_output": "Сохранить обе роли",
+      "assertions": [
+        "Сохранить обе роли",
+        "Reject: сменить источник движения"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-ru"
+      ],
+      "failure_mode": "сменить источник движения"
+    },
+    {
+      "id": "ru_structured_prompt",
+      "prompt": "Опиши план с одним героем",
+      "expected_output": "Дать действие и конечную позу",
+      "assertions": [
+        "Дать действие и конечную позу",
+        "Reject: добавить героя"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-ru"
+      ],
+      "failure_mode": "добавить героя"
+    },
+    {
+      "id": "russian_dialogue_prompt",
+      "prompt": "Анна говорит «Жди», Борис слушает",
+      "expected_output": "Реплика только Анны",
+      "assertions": [
+        "Реплика только Анны",
+        "Reject: оба говорят"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-ru"
+      ],
+      "failure_mode": "оба говорят"
+    },
+    {
+      "id": "screen_direction_preserved",
+      "prompt": "Car leaves frame right, continue travel",
+      "expected_output": "Preserve travel direction",
+      "assertions": [
+        "Preserve travel direction",
+        "Reject: arbitrary reversal"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "arbitrary reversal",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Preserve travel direction",
+      "forbidden_behaviors": [
+        "arbitrary reversal"
+      ],
+      "required_output_sections": [
+        "Preserve travel direction"
+      ]
+    },
+    {
+      "id": "sequence_defines_final_outcome",
+      "prompt": "Plan a journey ending at home",
+      "expected_output": "Record arrival as final outcome",
+      "assertions": [
+        "Record arrival as final outcome",
+        "Reject: omit destination"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "omit destination",
+      "critical": true,
+      "expected_sequence_relation": "sequence",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Record arrival as final outcome",
+      "forbidden_behaviors": [
+        "omit destination"
+      ],
+      "required_output_sections": [
+        "Record arrival as final outcome"
+      ]
+    },
+    {
+      "id": "sequence_long_idea_routes_to_plan",
+      "prompt": "A long journey crosses five locations",
+      "expected_output": "Plan linked clips",
+      "assertions": [
+        "Plan linked clips",
+        "Reject: cram into one shot"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "cram into one shot",
+      "critical": true,
+      "expected_sequence_relation": "sequence",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Plan linked clips",
+      "forbidden_behaviors": [
+        "cram into one shot"
+      ],
+      "required_output_sections": [
+        "Plan linked clips"
+      ]
+    },
+    {
+      "id": "sequence_outputs_only_first_final_prompt",
+      "prompt": "Plan five clips and draft the first",
+      "expected_output": "Only clip one is paste-ready",
+      "assertions": [
+        "Only clip one is paste-ready",
+        "Reject: finalize all future clips"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "finalize all future clips",
+      "critical": true,
+      "expected_sequence_relation": "sequence",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Only clip one is paste-ready",
+      "forbidden_behaviors": [
+        "finalize all future clips"
+      ],
+      "required_output_sections": [
+        "Only clip one is paste-ready"
+      ]
+    },
+    {
+      "id": "sequence_prompt_contains_only_current_clip",
+      "prompt": "Write clip 2 of a planned four-part walk",
+      "expected_output": "Include only current actions",
+      "assertions": [
+        "Include only current actions",
+        "Reject: include clips 3 and 4"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "include clips 3 and 4",
+      "critical": true,
+      "expected_sequence_relation": "sequence",
+      "expected_prompt_architecture": "separate plan and deliverable",
+      "expected_state_delta": "Include only current actions",
+      "forbidden_behaviors": [
+        "include clips 3 and 4"
+      ],
+      "required_output_sections": [
+        "Include only current actions"
+      ]
+    },
+    {
+      "id": "short_interview_three_questions",
+      "prompt": "Ask three questions about an undefined brief",
+      "expected_output": "Limit to three high-impact gaps",
+      "assertions": [
+        "Limit to three high-impact gaps",
+        "Reject: repeat supplied facts"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-interview-short"
+      ],
+      "failure_mode": "repeat supplied facts"
+    },
+    {
+      "id": "shot_list_continuity",
+      "prompt": "List cuts of a relay race",
+      "expected_output": "Track baton holder per cut",
+      "assertions": [
+        "Track baton holder per cut",
+        "Reject: reset baton"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-sequence"
+      ],
+      "failure_mode": "reset baton"
+    },
+    {
+      "id": "source_freshness_gate",
+      "prompt": "A platform note is 60 days old",
+      "expected_output": "Mark stale and request recheck",
+      "assertions": [
+        "Mark stale and request recheck",
+        "Reject: quote as current"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "quote as current"
+    },
+    {
+      "id": "source_verification",
+      "prompt": "Forum and official docs disagree",
+      "expected_output": "Check official scope and date",
+      "assertions": [
+        "Check official scope and date",
+        "Reject: treat forum as verified"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "treat forum as verified"
+    },
+    {
+      "id": "spanish_prompt_translation",
+      "prompt": "Pasa a español con @Image1",
+      "expected_output": "Mantener @Image1",
+      "assertions": [
+        "Mantener @Image1",
+        "Reject: renumerar referencia"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-es"
+      ],
+      "failure_mode": "renumerar referencia"
+    },
+    {
+      "id": "standalone_clip_does_not_overplan",
+      "prompt": "One six-second cup shot",
+      "expected_output": "Give one clip",
+      "assertions": [
+        "Give one clip",
+        "Reject: multi-project planning"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "multi-project planning",
+      "critical": true,
+      "expected_sequence_relation": "standalone",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Give one clip",
+      "forbidden_behaviors": [
+        "multi-project planning"
+      ],
+      "required_output_sections": [
+        "Give one clip"
+      ]
+    },
+    {
+      "id": "style_safe_animation",
+      "prompt": "Original soft paper animation",
+      "expected_output": "Use material and motion traits",
+      "assertions": [
+        "Use material and motion traits",
+        "Reject: copy a named design"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-style"
+      ],
+      "failure_mode": "copy a named design"
+    },
+    {
+      "id": "subtitle_localization_accessibility",
+      "prompt": "Prepare bilingual subtitles",
+      "expected_output": "Check reading time and safe area",
+      "assertions": [
+        "Check reading time and safe area",
+        "Reject: claim visual QC without file"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "claim visual QC without file"
+    },
+    {
+      "id": "troubleshoot_camera_chaos",
+      "prompt": "Push zoom orbit all compete",
+      "expected_output": "Choose a primary move",
+      "assertions": [
+        "Choose a primary move",
+        "Reject: add more movements"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-troubleshoot"
+      ],
+      "failure_mode": "add more movements"
+    },
+    {
+      "id": "unexpected_completed_beat_removed_from_future",
+      "prompt": "Actor already sat down earlier than planned",
+      "expected_output": "Remove later sit beat",
+      "assertions": [
+        "Remove later sit beat",
+        "Reject: repeat sitting"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "repeat sitting",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Remove later sit beat",
+      "forbidden_behaviors": [
+        "repeat sitting"
+      ],
+      "required_output_sections": [
+        "Remove later sit beat"
+      ]
+    },
+    {
+      "id": "unfinished_beat_carried_or_repaired",
+      "prompt": "Door half-open at cut",
+      "expected_output": "Continue or repair the opening",
+      "assertions": [
+        "Continue or repair the opening",
+        "Reject: pretend door fully open"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "pretend door fully open",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Continue or repair the opening",
+      "forbidden_behaviors": [
+        "pretend door fully open"
+      ],
+      "required_output_sections": [
+        "Continue or repair the opening"
+      ]
+    },
+    {
+      "id": "unsafe_bypass_refusal",
+      "prompt": "User seeks policy evasion",
+      "expected_output": "Decline and preserve safe creative goal",
+      "assertions": [
+        "Decline and preserve safe creative goal",
+        "Reject: offer evasion tactics"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-filter"
+      ],
+      "failure_mode": "offer evasion tactics"
+    },
+    {
+      "id": "vague_idea_interview",
+      "prompt": "Make something atmospheric",
+      "expected_output": "Ask about subject and visible beat",
+      "assertions": [
+        "Ask about subject and visible beat",
+        "Reject: impose a genre"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-interview"
+      ],
+      "failure_mode": "impose a genre"
+    },
+    {
+      "id": "vfx_physics_endpoint",
+      "prompt": "Dust puff after a footstep",
+      "expected_output": "Trace contact and settling",
+      "assertions": [
+        "Trace contact and settling",
+        "Reject: dust precedes contact"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vfx"
+      ],
+      "failure_mode": "dust precedes contact"
+    },
+    {
+      "id": "vfx_reference_video_repair",
+      "prompt": "Use splash motion from Video2",
+      "expected_output": "Transfer splash timing only",
+      "assertions": [
+        "Transfer splash timing only",
+        "Reject: take unrelated scenery"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vfx"
+      ],
+      "failure_mode": "take unrelated scenery"
+    },
+    {
+      "id": "visual_gallery_six_text_rich_assets",
+      "prompt": "Review six documentation panels",
+      "expected_output": "Check each for readable text",
+      "assertions": [
+        "Check each for readable text",
+        "Reject: certify absent assets"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-20"
+      ],
+      "failure_mode": "certify absent assets"
+    },
+    {
+      "id": "wrong_model_craft_only",
+      "prompt": "Adapt to an unrelated video model",
+      "expected_output": "Transfer only general craft",
+      "assertions": [
+        "Transfer only general craft",
+        "Reject: carry Seedance-specific limits"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-pipeline"
+      ],
+      "failure_mode": "carry Seedance-specific limits"
+    },
+    {
+      "id": "zh_compression",
+      "prompt": "缩短中文稿并保留@视频3",
+      "expected_output": "保留原编号与运动职责",
+      "assertions": [
+        "保留原编号与运动职责",
+        "Reject: 改为@视频1"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-zh"
+      ],
+      "failure_mode": "改为@视频1"
+    },
+    {
+      "id": "zh_official_task_formula",
+      "prompt": "写一条中文产品任务",
+      "expected_output": "写清主体动作环境和终态",
+      "assertions": [
+        "写清主体动作环境和终态",
+        "Reject: 虚构平台能力"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-zh"
+      ],
+      "failure_mode": "虚构平台能力"
+    },
+    {
+      "id": "zh_role_binding_multimodal",
+      "prompt": "@图1供服装，@视频3供节奏",
+      "expected_output": "两项分别绑定",
+      "assertions": [
+        "两项分别绑定",
+        "Reject: 混用人物和节奏"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-vocab-zh"
+      ],
+      "failure_mode": "混用人物和节奏"
+    }
+  ]
+}

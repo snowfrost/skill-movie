@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Review the full sentence. Distinguish warnings about restricted behavior from a request to perform it. Apply the same review to Chinese and English archives.
+
 # seedance-filter
 
 ## Intent

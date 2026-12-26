@@ -52,9 +52,9 @@ Read `references/kinetic-action-master-language.md` when building, adapting, or 
    - preserve anatomy, support, center path, inertia, contact reaction, braking, and recovery.
 11. Lock coherence:
    - preserve axis, screen direction, target relation, scene geography, identity, costume, weapon, and material system.
-12. Write one compact paste-ready block:
+12. For a standalone visual proposal, deliver one compact master. For platform handoff, split material and camera instructions between `视觉材质总控` and `镜头语言总控`. Do not append a duplicate master heading.
    - positive direction first;
-   - targeted negative constraints in the same block;
+   - keep negative diagnostics outside the paste-ready block. Express required stability in positive language,
    - detailed action beats and shot list come afterward.
 
 ## Intensity Selection
@@ -121,7 +121,7 @@ Planning may follow that order. In the final generation prompt, place the comple
 
 Return:
 
-1. `【高能动作视觉母版】` — one authoritative whole-film block.
+1. Standalone proposal only — `【高能动作视觉母版】`. During compilation use the two existing master sections instead.
 2. Optional intensity label and one-sentence rationale when useful.
 3. The rest of the prompt only if requested.
 
@@ -142,7 +142,7 @@ Keep it compact enough to remain authoritative. Prefer three dense paragraphs ov
 - Shot density has an intentional rise and release.
 - Effects and transitions originate from visible action or sound and carry at least one readable element across the cut.
 - The master block controls every later shot and appears before them.
-- Negative constraints target camera chaos, spatial drift, anatomy failure, weight loss, and unreadable effects.
+- Review camera chaos, spatial drift, anatomy failure, weight loss and unreadable effects privately. Pass only current positive facts to the compiler.
 
 ## Guardrails
 

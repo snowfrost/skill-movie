@@ -74,10 +74,11 @@ B 的作用是**防止乱调用**。没有 B 的 skill,会在不该用的时候�
 name: <skill-slug>                    # kebab-case, 唯一
 description: |                        # A2 的浓缩版, ≤300 字
   <何时用 + 何时不用 + 关键 trigger>
-source_book: 《穷查理宝典》 查理·芒格
-source_chapter: 第三讲
-tags: [decision, mental-model, cognitive-bias]
-related_skills: []                    # 阶段 3 填充
+metadata:
+  source_book: 《穷查理宝典》 查理·芒格
+  source_chapter: 第三讲
+  tags: [decision, mental-model, cognitive-bias]
+  related_skills: []                    # 阶段 3 填充
 ---
 ```
 

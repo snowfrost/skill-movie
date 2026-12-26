@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Before and after check. “Stunning [Image1] potter” becomes “[Image1] potter turns a wet clay bowl under the left window.” Compare identity, clay, light direction and the exact tag with the input.
+
 # seedance-antislop
 
 Remove filler that hides missing visual decisions. A strong Seedance prompt uses observable nouns, verbs, camera moves, light sources, sound cues, and constraints. A weak prompt asks for excellence without saying what excellence looks or sounds like.

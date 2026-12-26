@@ -1,6 +1,6 @@
 ---
 name: performance-scene-director
-description: 统一设计影视情绪表演场景，包括怒戏、哭戏、哀戏、喜戏、乐戏，以及混合情绪表演。用于 AI 视频/图像提示词、Seedance/即梦/Pika/Runway 情绪片段、表演微动作、情绪递进、镜头、灯光、声音、节奏、参考图角色表演迁移和五类情绪导演 skill 的共享底座。
+description: 设计怒、哭、哀、喜、乐及混合情绪的表演。用于静帧表情与身体证据、视频情绪递进、镜头、灯光、声音、节奏及参考角色的表演迁移。
 ---
 
 # Performance Scene Director
@@ -29,15 +29,15 @@ description: 统一设计影视情绪表演场景，包括怒戏、哭戏、哀�
 
 ## 输出流程
 
-一次完整使用必须产出：
+先按媒介分流。单张静帧只写决定性表情、身体证据、视线构图与光线，跳过时间线、五段递进和声音。视频从下列项目中选择适用部分。
 
 1. **情绪判断**：主情绪、子类型、强度上限、是否需要哭/笑/吼/沉默。
 2. **时间铰链**：刚刚发生、正在发生、即将发生。
-3. **表演弧线**：5 层递进或节奏变化，避免一开始就满格。
+3. **表演弧线** 按时长选择少量必要变化，长段可用五层递进。
 4. **微动作**：眼神、呼吸、下颌、手、肩、步伐、停顿、触物、回避视线。
 5. **镜头策略**：镜头距离跟随情绪浓度；特写只给决定性微动作。
 6. **光色声音**：光线、色温、环境声、音乐/静默、呼吸/衣物/物件声音。
-7. **可复制提示词**：包含主体、事件、时间线、风格、环境和负向约束。
+7. **可复制提示词** 由目标编译器处理引用和正向稳定约束，负面诊断留在自检。即梦 SD2 交给 `$jimeng-sd2-prompting`。
 8. **下一轮观察点**：如果生成后失败，下一版优先看什么。
 
 ## 表演强度规则
@@ -101,7 +101,7 @@ Camera begins in a still medium close-up, holding enough space for the actor to 
 - 只提取表演机制：眼神、呼吸、停顿、身体方向、镜头距离、光色。
 - 不默认复制演员身份、IP、场景或台词。
 
-使用 `@material[...]` 时写清：
+在内部标清参考素材的角色，由目标平台编译器生成最终标签。
 
 ```text
 @material[character_ref] locks identity and outfit.
@@ -130,7 +130,7 @@ Camera begins in a still medium close-up, holding enough space for the actor to 
 - Sound:
 
 完整可复制提示词：
-"[主体] 刚刚经历 [事件]，正在 [可见动作]，即将 [情绪后果]。表演不是直接展示情绪，而是通过 [微动作] 暴露情绪。Camera ... Lighting ... Sound ... End on ... Negative: no exaggerated acting, no generic crying/laughing/rage pose, no identity drift, no melodramatic overacting."
+“[主体] 刚经历 [事件]，下颌收紧，目光落向桌面，缓慢吐气后恢复平稳。镜头缓慢靠近，侧光稳定，衣料摩擦声与呼吸同步，面部特征保持一致。”
 
 下一轮观察：
 - 看眼神/呼吸是否成立
@@ -148,4 +148,4 @@ no melodramatic overacting, no instant full-intensity emotion, no forced crying,
 
 ## 与五个旧情绪 skill 的关系
 
-`anger-scene-director`、`crying-scene-director`、`sorrow-scene-director`、`joy-scene-director`、`delight-scene-director` 是轻量触发入口。它们保留各自情绪词和专属画像，但创作流程以本 skill 为共享底座。
+旧版可能另有五种情绪入口，本包直接从主情绪与表演强度进入，无需其他情绪插件。

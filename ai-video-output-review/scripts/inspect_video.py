@@ -15,19 +15,18 @@ from pathlib import Path
 def load_dependencies():
     try:
         import cv2
-        import imageio_ffmpeg
         import numpy as np
         from PIL import Image, ImageDraw, ImageFont
     except ImportError as exc:
         raise SystemExit(
             "Missing video-review dependencies. Run this script with the bundled Codex "
-            "Python runtime or an environment containing opencv-python, numpy, Pillow, "
-            f"and imageio-ffmpeg. Original error: {exc}"
+            "Python runtime or an environment containing opencv-python, numpy, and Pillow. "
+            f"Original error: {exc}"
         )
-    return cv2, imageio_ffmpeg, np, Image, ImageDraw, ImageFont
+    return cv2, np, Image, ImageDraw, ImageFont
 
 
-cv2, imageio_ffmpeg, np, Image, ImageDraw, ImageFont = load_dependencies()
+cv2, np, Image, ImageDraw, ImageFont = load_dependencies()
 
 
 def find_program(name: str) -> str | None:
@@ -53,7 +52,11 @@ def find_program(name: str) -> str | None:
         return str(max(candidates, key=lambda path: path.stat().st_mtime))
 
     if name == "ffmpeg":
-        return imageio_ffmpeg.get_ffmpeg_exe()
+        try:
+            import imageio_ffmpeg
+            return imageio_ffmpeg.get_ffmpeg_exe()
+        except (ImportError, RuntimeError):
+            return None
     return None
 
 
@@ -79,6 +82,65 @@ def timestamp(seconds: float) -> str:
     minutes = int(seconds // 60)
     remainder = seconds - minutes * 60
     return f"{minutes:02d}:{remainder:05.2f}"
+
+
+def scene_timecode(seconds: float) -> str:
+    """Preserve hour and millisecond precision used by PySceneDetect."""
+    hours, rem = divmod(round(max(0.0, seconds) * 1000), 3600000)
+    minutes, rem = divmod(rem, 60000)
+    whole, ms = divmod(rem, 1000)
+    return f"{hours:02d}:{minutes:02d}:{whole:02d}.{ms:03d}"
+
+
+def frame_timeline(video_path: Path, ffprobe: str | None) -> list[float]:
+    """Display-order timestamps relative to the first frame, with an exclusive end."""
+    if not ffprobe:
+        return []
+    data = run_json([
+        ffprobe, "-v", "error", "-select_streams", "v:0", "-show_entries",
+        "frame=best_effort_timestamp_time,duration_time,pkt_duration_time:stream=duration",
+        "-of", "json", str(video_path),
+    ])
+    if not data or not data.get("frames"):
+        return []
+    frames = data["frames"]
+    try:
+        pts = [float(f["best_effort_timestamp_time"]) for f in frames]
+        if not all(math.isfinite(t) for t in pts) or any(a > b for a, b in zip(pts, pts[1:])):
+            return []
+        seconds = [t - pts[0] for t in pts]
+        last = frames[-1]
+        tail = float(last.get("duration_time") or last.get("pkt_duration_time") or 0)
+        if tail <= 0:
+            duration = (data.get("streams") or [{}])[0].get("duration", 0)
+            tail = float(duration) - seconds[-1] if duration != "N/A" else 0
+        if not math.isfinite(tail) or tail <= 0:
+            tail = seconds[-1] - seconds[-2] if len(seconds) > 1 else 0
+        return seconds + [seconds[-1] + tail]
+    except (KeyError, ValueError, TypeError):
+        return []
+
+
+def frame_time(index: int, timeline: list[float], fps: float) -> float:
+    if timeline:
+        return timeline[min(index, len(timeline) - 1)]
+    return index / fps if fps > 0 else 0.0
+
+
+def read_indices(cap, indices):
+    # Seeking by average frame rate can return the wrong image in VFR files.
+    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+    next_index = 0
+    for index in indices:
+        while next_index < index:
+            if not cap.grab():
+                raise RuntimeError(f"Could not advance to frame {index}")
+            next_index += 1
+        ok, frame = cap.read()
+        if not ok:
+            raise RuntimeError(f"Could not decode frame {index}")
+        next_index += 1
+        yield index, frame
 
 
 def stream_metadata(video_path: Path) -> dict:
@@ -180,7 +242,7 @@ def stream_metadata(video_path: Path) -> dict:
     }
 
 
-def professional_scene_detection(video_path: Path) -> dict:
+def professional_scene_detection(video_path: Path, timeline: list[float]) -> dict:
     try:
         from scenedetect import AdaptiveDetector, detect
     except ImportError:
@@ -205,8 +267,8 @@ def professional_scene_detection(video_path: Path) -> dict:
     for index, (start, end) in enumerate(scenes, start=1):
         start_frame = start.frame_num
         end_frame = max(start_frame, end.frame_num - 1)
-        start_seconds = start.seconds
-        end_seconds = end.seconds
+        start_seconds = frame_time(start_frame, timeline, 0) if timeline else start.seconds
+        end_seconds = frame_time(end_frame + 1, timeline, 0) if timeline else end.seconds
         result.append(
             {
                 "scene": index,
@@ -214,8 +276,8 @@ def professional_scene_detection(video_path: Path) -> dict:
                 "end_frame": end_frame,
                 "start_seconds": round(start_seconds, 3),
                 "end_seconds": round(end_seconds, 3),
-                "start_timecode": start.get_timecode(),
-                "end_timecode": end.get_timecode(),
+                "start_timecode": scene_timecode(start_seconds),
+                "end_timecode": scene_timecode(end_seconds),
                 "duration_seconds": round(end_seconds - start_seconds, 3),
             }
         )
@@ -335,7 +397,7 @@ def frame_metrics(frame_bgr, previous_gray=None) -> tuple[dict, object]:
     }, gray
 
 
-def scan_transitions(cap, fps: float, frame_count: int) -> tuple[list[dict], dict]:
+def scan_transitions(cap, fps: float, frame_count: int, timeline: list[float]) -> tuple[list[dict], dict]:
     step = max(1, int(round(fps / 4))) if fps > 0 else max(1, frame_count // 200)
     previous_gray = None
     previous_hist = None
@@ -343,13 +405,8 @@ def scan_transitions(cap, fps: float, frame_count: int) -> tuple[list[dict], dic
     motion_values = []
     brightness_values = []
 
-    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
-    index = 0
-    while index < frame_count:
-        cap.set(cv2.CAP_PROP_POS_FRAMES, index)
-        ok, frame = cap.read()
-        if not ok:
-            break
+    for index, frame in read_indices(cap, range(0, frame_count, step)):
+        seconds = frame_time(index, timeline, fps)
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         gray_small = cv2.resize(gray, (160, 90), interpolation=cv2.INTER_AREA)
         hist = cv2.calcHist([gray_small], [0], None, [32], [0, 256])
@@ -367,8 +424,8 @@ def scan_transitions(cap, fps: float, frame_count: int) -> tuple[list[dict], dic
             candidates.append(
                 {
                     "frame_index": index,
-                    "time_seconds": round(index / fps, 3) if fps > 0 else None,
-                    "timecode": timestamp(index / fps) if fps > 0 else None,
+                    "time_seconds": round(seconds, 3),
+                    "timecode": timestamp(seconds),
                     "transition_score": round(score, 4),
                     "histogram_distance": round(hist_distance, 4),
                     "frame_difference": round(motion, 2),
@@ -376,7 +433,6 @@ def scan_transitions(cap, fps: float, frame_count: int) -> tuple[list[dict], dic
             )
         previous_gray = gray_small
         previous_hist = hist
-        index += step
 
     candidates.sort(key=lambda item: item["transition_score"], reverse=True)
     selected = []
@@ -421,19 +477,20 @@ def extract_frames(
     fps: float,
     frames_dir: Path,
     prefix: str,
+    timeline: list[float],
 ) -> list[dict]:
     items = []
     previous_gray = None
-    for order, frame_index in enumerate(indices):
-        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
-        ok, frame = cap.read()
-        if not ok:
-            continue
-        time_seconds = frame_index / fps if fps > 0 else 0.0
+    for order, (frame_index, frame) in enumerate(read_indices(cap, sorted(set(indices)))):
+        time_seconds = frame_time(frame_index, timeline, fps)
         metrics, previous_gray = frame_metrics(frame, previous_gray)
         filename = f"{prefix}_{order:02d}_{time_seconds:07.2f}s.jpg"
         frame_path = frames_dir / filename
-        cv2.imwrite(str(frame_path), frame, [int(cv2.IMWRITE_JPEG_QUALITY), 94])
+        ok, jpeg = cv2.imencode(".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), 94])
+        if not ok or not jpeg.size or frame_path.write_bytes(jpeg.tobytes()) != jpeg.nbytes:
+            raise OSError(f"Failed to save JPEG: {frame_path}")
+        with Image.open(frame_path) as saved:
+            saved.verify()
         items.append(
             {
                 "frame_index": frame_index,
@@ -579,7 +636,7 @@ def main() -> None:
         description="Create timestamped review evidence for an AI-generated video."
     )
     parser.add_argument("video", help="Input video path")
-    parser.add_argument("--output", help="Output directory")
+    parser.add_argument("--output", "--out-dir", help="Output directory")
     parser.add_argument("--samples", type=int, default=12, help="Uniform sample count")
     args = parser.parse_args()
 
@@ -602,11 +659,16 @@ def main() -> None:
     frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
-    duration = frame_count / fps if fps > 0 else 0.0
     streams = stream_metadata(video_path)
-    scenes = professional_scene_detection(video_path)
+    timeline = frame_timeline(video_path, streams.get("ffprobe_executable"))
+    if timeline:
+        frame_count = len(timeline) - 1
+    if frame_count <= 0:
+        raise SystemExit("No video frames found. Check the input and install ffprobe.")
+    duration = frame_time(frame_count, timeline, fps)
+    scenes = professional_scene_detection(video_path, timeline)
     signal_analysis = ffmpeg_signal_analysis(video_path, streams.get("has_audio", False))
-    transitions, scan = scan_transitions(cap, fps, frame_count)
+    transitions, scan = scan_transitions(cap, fps, frame_count, timeline)
 
     sample_items = extract_frames(
         cap,
@@ -614,12 +676,13 @@ def main() -> None:
         fps,
         frames_dir,
         "uniform",
+        timeline,
     )
     scene_indices = [
         int(round((scene["start_frame"] + scene["end_frame"]) / 2))
         for scene in scenes.get("scenes", [])
     ]
-    scene_items = extract_frames(cap, scene_indices, fps, frames_dir, "scene")
+    scene_items = extract_frames(cap, scene_indices, fps, frames_dir, "scene", timeline)
     cap.release()
 
     metadata = {
@@ -628,6 +691,7 @@ def main() -> None:
         "width": width,
         "height": height,
         "fps": fps,
+        "timestamp_source": "ffprobe_pts" if timeline else "estimated_average_fps",
         "frame_count": frame_count,
         "duration_seconds": duration,
         **streams,

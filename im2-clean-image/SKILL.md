@@ -57,7 +57,7 @@ physically distinct material classes, protected highlight texture, smooth cinema
 4. Replace risky detail language. Prefer controlled detail phrases instead of stacking more detail.
 5. Add the clean rendering layer after material language.
 6. Build the avoid block with negative hygiene. Keep it short, targeted, and current-risk based.
-7. Use clean-slate regeneration for dirty outputs. If an output already has ghost texture, dark watermark feel, hidden marks, or low-contrast residue, rewrite and regenerate cleanly. Avoid repeated image-to-image cleanup unless the user explicitly asks, because iterative passes often amplify latent grime.
+7. Distinguish review from editing. For review only, describe artifact locations and stop. For an authorized local repair, isolate the defect, protect everything outside it and compare the result before another pass. Preserve face, layout and text exactly where requested. Consider full regeneration only for widespread contamination when the user permits reconstruction. If exact preservation is impossible, disclose the limit and stop before changing scope.
 
 ## Negative-Prompt Hygiene
 
@@ -86,16 +86,16 @@ Avoid: ghost texture, latent artifacts, hidden watermark-like marks, repeated mi
 
 ## Default Add-ons
 
-Full cleanup add-on:
+For approved repairs name only the affected surfaces and inherit lighting, reflectivity and focus from the source. Intentional optical or material choices override substitutions below.
 
 ```text
-clean rendering, balanced detail, realistic detail only, natural texture only, controlled material rendering, clean gradients, soft diffused lighting, controlled highlights, subtle reflections only, matte or natural surfaces, clean blurred background, minimal repetitive patterns, no watermark, no signature, no ghost texture, no latent artifacts, no repetitive micro-pattern noise, no hidden marks, no low-contrast residual textures
+preserve the approved image outside the selected area, retain deliberate texture, lettering and edges, remove the identified ghost residue within the selection
 ```
 
 Short cleanup add-on for tight prompts:
 
 ```text
-clean rendering, balanced detail, realistic detail only, natural texture only, controlled highlights, clean blurred background, minimal repetitive patterns, no watermark, no ghost texture, no latent artifacts, no low-contrast residual textures
+preserve the source outside the repair area, remove only the marked artifact
 ```
 
 ## Risky Phrase Replacements
@@ -111,7 +111,7 @@ Use these substitutions before adding more prompt length:
 | `highly textured rendering` | `controlled material rendering` |
 | `wet glossy` | `subtle reflections with strict wet/dry boundaries` |
 | `glossy reflective` | `controlled highlights and roughness-correct reflections` |
-| `cinematic bokeh background` | `clean blurred background` |
+| unspecified background blur | preserve the requested focus planes |
 | `dark atmospheric background` | `smooth dark tones with low texture background` |
 | `beautiful lighting` | `motivated key light, controlled bounce, protected highlight texture` |
 | `realistic texture` | `physically distinct material response with natural texture only` |

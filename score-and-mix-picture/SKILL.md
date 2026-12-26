@@ -122,7 +122,7 @@ If a timeline editor is active, reproduce the same edit map with editable clips/
 ## Phase 5 — Verify Before Delivery
 
 1. Confirm both masters open and contain audio.
-2. Confirm duration differs from picture by no more than 20 ms.
+2. Confirm each output is within 20 ms of the first real video stream, excluding cover art. The timeline starts at its first frame. Verify the stream span against packet timestamps when available. Check measured loudness separately for the music stem and final mix, including music-only renders. SFX searches with no matches return an empty array in JSON or plan-snippet mode.
 3. Check the opening, every cue/SFX boundary, every major hit point, dialogue-dense passages, and the ending.
 4. Check for clicks, clipped words, pumpy ducking, phase problems, abrupt tails, unintended silence, and loudness jumps.
 5. Compare `music-edit.wav`, optional `sfx-edit.wav`, and `full-mix.wav`; dialogue and important source effects must remain intelligible.

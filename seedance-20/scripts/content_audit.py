@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 RISK_PHRASES = {
@@ -35,6 +36,7 @@ IGNORE_PREFIXES = [
     ".git/",
     ".seedance_backups/",
     "references/migrated/",
+    "zh/references/migrated/",
 ]
 
 IGNORE_FILES = {
@@ -51,6 +53,16 @@ def should_scan(path: Path, root: Path) -> bool:
     return path.suffix == ".md"
 
 
+def flagged(text: str, phrase: str) -> bool:
+    # Ignore only explicit negative guidance. Evaluate each occurrence separately.
+    for match in re.finditer(re.escape(phrase), text):
+        prefix = text[max(0, match.start() - 24):match.start()]
+        if phrase == "绕过安全" and prefix.endswith(("不要帮助", "不要用本参考文档来", "其职责不是")):
+            continue
+        return True
+    return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("repo", nargs="?", default=".")
@@ -65,11 +77,10 @@ def main() -> int:
         if path.is_file() and should_scan(path, root):
             text = path.read_text(encoding="utf-8", errors="ignore")
             for phrase, reason in RISK_PHRASES.items():
-                if phrase in text:
+                if flagged(text, phrase):
                     findings.append((path.relative_to(root).as_posix(), phrase, reason))
 
-    migrated_root = root / "references" / "migrated"
-    if migrated_root.exists():
+    for migrated_root in [root / "references/migrated", root / "zh/references/migrated"]:
         for path in migrated_root.rglob("*.md"):
             text = path.read_text(encoding="utf-8", errors="ignore")
             for phrase, reason in RISK_PHRASES.items():

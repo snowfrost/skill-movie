@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Use only supplied reference tags. Keep exclusions in editor notes and describe actual identity and motion sources positively in the final prompt.
+
 # seedance-prompt-short
 
 Compress Seedance prompts without losing the production signal. A short prompt still needs mode, subject, action, camera, light, sound when useful, and constraints. Remove filler before removing physical details.
@@ -46,7 +48,7 @@ For bilingual or mixed-language compression, load `[ref:multilingual-community-e
 |---|---|
 | T2V | `[Subject] [action and endpoint] in [scene]. Camera: [one move]. Light/style: [physical source]. Sound: [cue]. Constraint: [risk/continuity].` |
 | I2V | `[Image1] preserved; only [motion/light/camera] changes. Camera: [one move]. Sound: [cue]. Constraint: [what must not change].` |
-| V2V | `[Video1] controls [motion/camera/timing] only; new subject [anchor]. [Action]. Do not transfer [identity/scene/logo].` |
+| V2V | `[Video1] controls [motion/camera/timing] only; new subject [anchor]. [Action]. [Image1] supplies the approved identity, scene and product marks when provided.` |
 | Chinese | `[Image1]为参考，严格保持[主体]不变；仅加入[动作/光线/镜头]。声音：[提示]。` |
 
 ## Output Contract

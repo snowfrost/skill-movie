@@ -32,7 +32,7 @@ Use only the layers the task needs:
 6. `$mechanical-transformation-design`: source, deployment, lock, mass migration, regrip, and new handling when a form changes.
 7. `$ai-material-realism`: material, lighting, optics, motion blur, contact shadow, and render credibility.
 8. `$cinematic-music-sound-design`: chapter contrast, mechanical cues, impacts, silence, and final decay.
-9. `$jimeng-sd2-prompting`: final Seedance / 即梦 packaging and reference roles.
+9. Follow the compiler chosen for the target interface. Use `$jimeng-sd2-prompting` for 即梦 SD2.
 
 Read `references/pure-action-showcase-grammar.md` for detailed structures, shot ladders, effect-transition logic, failure diagnosis, and prompt controls.
 
@@ -195,11 +195,11 @@ Effects and transition causality:
 Sound:
 Paste-ready prompt:
   [positive instructions]
-  [negative constraints appended inside the same block]
+  [positive visible stability constraints, e.g. 护甲沿既有铰链展开并锁止]
 Preflight:
 ```
 
-Keep negative constraints in the same paste-ready prompt block so the user can copy once.
+Keep failure diagnostics outside the copyable block. For a direct request and a director handoff alike, let the target compiler serialize positive controls once, then run `$ai-video-prompt-preflight`.
 
 ## Quality Gate
 

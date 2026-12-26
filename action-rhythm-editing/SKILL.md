@@ -42,6 +42,7 @@ For 10-60 second pure weapon, armor-function, transformation, movement-system, o
 6. For multi-participant action, reserve time for the receiver. The attacker cannot consume the whole beat.
 7. Assign one camera responsibility per beat and selective sound/music hit points. When the active generation surface accepts reference audio and text timing remains soft, hand the approved macro beat map to `$seedance-audio`; it owns encoding those beats into a sparse audio control track and testing the audio-to-picture mapping. This Skill still owns physical timing and does not manufacture platform audio behavior.
 8. Output segment timing according to confidence:
+   - For a locked 15-second, 20 fps catch, test frames [0,120), [120,200), [200,300). Impact is frame 120. Keep all 300 frames, one catch and a continuous braking phase. Recalculate boundaries if the frame rate changes.
    - high: exact macro ranges with flexible internal cuts;
    - medium: approximate ranges/proportions;
    - low: causal order only.

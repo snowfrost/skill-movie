@@ -58,7 +58,7 @@ Failed application:
 Counterexample:
 
 - reduce evidence confidence and stability;
-- demote `active -> validated` or `validated -> provisional`;
+- move active or validated capsules to provisional until a new successful context is recorded and the evidence gate passes again,
 - record the exact condition that breaks the rule.
 
 Staleness:

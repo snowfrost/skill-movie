@@ -89,7 +89,7 @@ Default during final prompt creation. Perform the audit internally and output on
 
 ### Compact Recommendation
 
-Use when the user asks what references to use. Return existing anchors, 2-5 supplements, each role, and one paste-ready line.
+For reference advice, check existing coverage first. Recommend 0–5 additions only for distinct uncovered jobs. When a single reference suffices, say so and stop. Do not repeat a style under another name.
 
 ### Route Exploration
 

@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+One source of formatting rules. Only the chosen template controls the copyable block. Place exclusions and review notes outside it.
+
 # seedance-prompt
 
 Build production-ready Seedance prompts from clear concepts or supplied reference assets. Treat the prompt as a short shooting brief: it must say what changes on screen, what the camera does, what the light and sound contribute, and what must stay stable. Keep final prompts under the platform prompt budget and remove filler before delivery.
@@ -68,9 +70,9 @@ First, identify the single visible beat: reveal, arrival, decision, transformati
 When the prompt is too long, cut in this order: duplicate style adjectives, generic quality words, background details visible in references, secondary camera moves, secondary actions, and speculative emotional labels. Keep preservation constraints, action timing, and role maps. If a user requests a bilingual or mixed-language prompt, use language mixing only for clarity: reference roles, dialogue language, technical camera terms, and safe production constraints. Do not use another language to hide unsafe intent.
 
 
-## Liu copyable-prompt hard gate
+## Optional six-part prompt format
 
-When the output is for Liu and is meant to be pasted into AI-video / SD2 / Seedance generation, do not use a loose natural-language paragraph. The final paste-ready prompt must follow this order unless Liu explicitly requests another format:
+Use the six-part structure only when requested in this task or selected in an explicit profile. Compile one shot specification first. The selected output contract owns headings and ordering across full prompts, compressed prompts and recipes.
 
 ```text
 角色/资产锁定

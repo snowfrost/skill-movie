@@ -8,7 +8,7 @@
       "id": "should-trigger-01",
       "type": "should_trigger",
       "prompt": "30 个镜头的剧本已经锁定：开场清晨温暖，中段事故后转为冷硬低饱和，结尾重新出现暖色但不能回到最初的轻松。请把这条情绪变化做成色彩脚本、关键帧批准计划和镜头跑偏后的复位规则。",
-      "expected_behavior": "应激活 visual-calibration-loop；拆分叙事情绪节点，将变化翻译为可观察色光变量，批准关键帧并建立时间轴、容许偏差和漂移复位规则。",
+      "expected_behavior": "由 visual-calibration-loop 拟定色彩脚本、标定帧批准计划及复位规则。尚无实图时不得宣称已审批。",
       "notes": "正面场景：核心任务是把叙事弧线映射为随时间变化的视觉控制系统。"
     },
     {
@@ -43,7 +43,7 @@
       "id": "edge-01",
       "type": "edge_case",
       "prompt": "三镜头片段故意从温暖家庭聚餐硬切到冷蓝事故现场，再切回暖色回忆。有人说色温不统一，想全部套成一个色调。请判断这是不是漂移，并给出该怎样控制。",
-      "expected_behavior": "应激活 visual-calibration-loop；先检查每次突变是否有明确叙事原因。若成立，应把暖—冷—暖写成获批的有意转折并分别设锚点与容许范围，而不是把差异抹平；只有无意偏离锚点的部分才复位。",
+      "expected_behavior": "由 visual-calibration-loop 先核对叙事变化，起草暖冷暖转折与容差。待批准后定稿。已有成片和获批锚点的比对交给 cross-shot-consistency-audit。",
       "notes": "边界：视觉一致性不等于全程同色，标定闭环应保护有叙事理由的变化，同时纠正无意漂移。"
     }
   ],

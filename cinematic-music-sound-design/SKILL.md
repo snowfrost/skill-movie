@@ -37,7 +37,7 @@ Read only the useful files:
 - `references/ai-music-prompting.md`: package prompts for Suno, Udio, and similar music generators.
 - `references/source-map.md`: current source anchors and research notes.
 
-If an existing song is already the fixed final track and the user wants the complete MV picture, choreography, formations, and edits designed around it, inspect and pass duration, tempo family, section boundaries, and selective cue evidence to `$reference-track-mv-director`. Do not redesign or replace the supplied music. This Skill remains the owner of musical interpretation and sound hierarchy; the MV Skill owns the picture contract.
+For an existing final song, preserve the track. Inspect duration, sections, tempo and cue evidence. If an installed MV specialist is available it can plan picture. In this bundle hand the fixed timeline to `$video-structure-design` and then `$professional-storyboard-director` for pictures and edits. Keep all supplied transition points. For a 30-second track with changes at 6, 15 and 24 seconds, check contiguous picture ranges 0–6, 6–15, 15–24 and 24–30. Do not claim to have heard unavailable audio.
 
 ## Workflow
 

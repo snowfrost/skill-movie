@@ -64,9 +64,9 @@ Preferred tools:
 - PySceneDetect AdaptiveDetector;
 - OpenCV for frame metrics and optical analysis.
 
-The script automatically falls back to bundled FFmpeg and heuristic shot candidates when professional tools are unavailable. Do not claim a detector ran when its result says `available: false`.
+With ffprobe, timestamps use display-order PTS relative to the first video frame. If the timeline is unavailable, report timestamps as estimates (see `metadata.timestamp_source`). Confirm exact VFR edit points with ffprobe before citing them. Only report detectors that ran successfully.
 
-Use the host Python environment with the pinned packages in `scripts/requirements.txt`; `ffmpeg` and `ffprobe` must be available on PATH.
+Use the pinned packages in `scripts/requirements.txt` and put FFmpeg and ffprobe on PATH for full diagnostics. Without system FFmpeg, imageio-ffmpeg can provide FFmpeg. Missing optional tools reduce coverage.
 
 Inspect the contact sheet with the image viewer. Open individual frames around a suspected timestamp when the sheet is insufficient.
 

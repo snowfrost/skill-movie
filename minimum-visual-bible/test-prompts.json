@@ -29,14 +29,14 @@
       "id": "should-not-trigger-01",
       "type": "should_not_trigger",
       "prompt": "我们还没确定这部片是给谁看的，也不知道核心表达是否要保留作者的亲身经历。先帮我回答作品为何存在、哪些决定绝不能外包给 AI，以及候选方向应按什么证据淘汰。",
-      "expected_behavior": "不应激活 minimum-visual-bible；应激活同书兄弟 Skill creative-north-star，先冻结创作目标、主权和评价标准。",
+      "expected_behavior": "由 director-workflow-70 确认表达目标、受众、创作主权与验收依据。",
       "notes": "跨 Skill 混淆诱饵，零容错：上游创作方向未定，视觉规范不能代替北极星。"
     },
     {
       "id": "should-not-trigger-02",
       "type": "should_not_trigger",
       "prompt": "项目视觉规范、资产锚点和审批版本都已经齐了。我只想把‘高级电影感’拆成一套跨镜头复用的风格、材质、灯光和成像意图字段，再留出每个镜头的动作与构图变量。",
-      "expected_behavior": "不应激活 minimum-visual-bible；应激活同书兄弟 Skill modular-text-bible，设计稳定模块与镜头变量的文字接口。",
+      "expected_behavior": "由 visual-style-aesthetic-direction 设计文字接口与镜头变量。",
       "notes": "跨 Skill 混淆诱饵，零容错：项目级契约已存在，当前只缺模块化语言接口。"
     },
     {

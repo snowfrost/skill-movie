@@ -48,7 +48,7 @@ When applying a distilled control:
 ## Research Workflow
 
 1. Define the task lane: image, video, film, animation, 3D/CG, graphic design, fashion, product, architecture, UI, editorial, music video, game cinematic, or mixed media.
-2. Browse current and historical sources when freshness matters. Compare multiple lanes instead of copying one viral example.
+2. For a present-day trend claim, record the date checked and compare current sources across multiple lanes when browsing is allowed. Without verification, describe only historical examples and transferable mechanisms.
 3. Record sources as evidence tiers:
    - primary: creator, studio, gallery, publisher, festival, platform, official process note, direct portfolio.
    - strong secondary: reputable criticism, interview, museum/editorial feature, trade publication.

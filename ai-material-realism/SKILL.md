@@ -48,28 +48,28 @@ Use this pass whenever the user says an image feels 脏、暗水印感、脏纹�
 
 Core principle: do not fix dirty images by asking for "more detail." Preserve the user's subject and style, but constrain where detail is allowed. More usable detail means cleaner material separation, readable silhouettes, natural texture, controlled highlights, and fewer random residual marks.
 
-Default cleanup add-on for image prompts:
+For cleanup alone, preserve the approved lighting, material response and depth of field. A polished mirror retains hard side light and distinct reflections. A deep-focus architectural shot retains sharp foreground and distance. Use an artifact-specific add-on only when needed.
 
 ```text
-clean rendering, balanced detail, realistic detail only, natural texture only, controlled material rendering, clean gradients, soft diffused lighting, controlled highlights, subtle reflections only, matte or natural surfaces, clean blurred background, minimal repetitive patterns, no watermark, no signature, no ghost texture, no latent artifacts, no repetitive micro-pattern noise, no hidden marks, no low-contrast residual textures
+preserve the approved surface response, focus planes and lighting, keep deliberate texture and lettering intact, remove only unowned speckles, duplicated edges and ghost residue
 ```
 
 Use the shorter add-on when prompt length is tight:
 
 ```text
-clean rendering, balanced detail, realistic detail only, natural texture only, controlled highlights, clean blurred background, minimal repetitive patterns, no watermark, no ghost texture, no latent artifacts, no low-contrast residual textures
+preserve approved lighting, reflections, focus and texture, clean only identified artifacts
 ```
 
-Replace high-risk detail words instead of stacking them:
+Replace vague intensifiers only where they conflict with the approved brief. Skip all substitutions for intentional surface or lens behavior.
 
 - `ultra detailed` -> `balanced detail`
 - `hyper detailed` -> `selective fine detail`
 - `insanely detailed` -> `realistic detail only`
 - `micro detail everywhere` -> `realistic detail only`
-- `wet glossy` -> `subtle reflections`
-- `glossy reflective` -> `controlled highlights`
+- vague gloss -> reflection response of the specified material
+- reflective finish -> recognizable reflected shapes and highlight boundaries
 - `highly textured rendering` -> `controlled material rendering`
-- `cinematic bokeh background` -> `clean blurred background`
+- vague bokeh -> the approved depth of field
 
 Avoid unless the user explicitly needs that look: `hyper-polished`, `ultra glossy`, `wet skin`, `cinematic bokeh everywhere`, `highly textured surfaces`, `micro-detail everywhere`, `insanely detailed`.
 

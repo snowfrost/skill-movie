@@ -43,19 +43,19 @@ Load only what is needed:
 4. Distill only portable craft:
    - keep what changes viewer knowledge, emotion, rhythm, space, attention, or ethical distance;
    - discard plot summary, generic praise, vague mood labels, and one-film-only symbolism.
-5. Add or update a mechanism using the template below.
-6. If the user wants an AI-video transfer, include positive controls, negative constraints, and review checks.
+5. Propose a mechanism with the template below. Analysis alone never modifies project files or the installed library.
+6. For AI-video transfer, provide positive controls. Keep diagnostics and review checks outside a paste-ready prompt.
 
 ## Recurring Loop Rules
 
 For the user's long-running film-discovery loop:
 
-- Read the long-term `rolling-state.md` and `rollover-handoff.md` first.
+- On an authorized recurring project, initialize missing `work/rolling-state.md` and `work/rollover-handoff.md` as empty files under the project loop root. Preserve and read both on subsequent rounds. Without write scope, deliver a proposed state update only.
 - Analyze only one film or one verifiable segment per round.
 - Keep chat reports under 1000 Chinese characters.
 - Put detailed shot/timecode tables only in `work/shot-breakdowns/`.
 - If no reliable source or legal inspectable segment is available, output a clean note and do not force a breakdown.
-- Update `rolling-state.md` and then `mechanism-bank.md` when a mechanism passes the quality gate.
+- For an accepted mechanism, update the project state, mechanism bank and index together. Compare the full sets of titles before reporting success. Do not edit the installed library for project-only work.
 
 ## Entry Template
 

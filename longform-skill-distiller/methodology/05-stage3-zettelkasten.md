@@ -19,13 +19,14 @@
 
 1. 列出阶段 2 产出的所有 skill
 2. 两两扫描,识别是否存在上述三类关系
-3. 在每个 skill 的 frontmatter `related_skills` 字段填入:
+3. 在每个 skill 的 frontmatter 内填写 `metadata.related_skills`。
    ```yaml
-   related_skills:
-     - slug: multi-mental-models
-       relation: depends-on
-     - slug: forward-reasoning
-       relation: contrasts-with
+   metadata:
+     related_skills:
+       - slug: multi-mental-models
+         relation: depends-on
+       - slug: forward-reasoning
+         relation: contrasts-with
    ```
 4. 在每个 skill 的 SKILL.md 末尾追加"相关 skills"段,用自然语言说明关系
 5. **回填 A2**: 链接关系确定后,回到每个 skill 的 A2 段,把阶段 2 留下的"与相邻 skill 的区分"初稿改成定稿 (同时同步 frontmatter `description`)

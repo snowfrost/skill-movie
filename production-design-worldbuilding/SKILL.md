@@ -68,8 +68,8 @@ Read only the file needed for the task:
 
 ## Workflow
 
-1. Use `$creative-anchor-director` to supplement missing architecture, production-design, fashion, craft, cultural, or design-movement names when useful. Use `$creative-research-first` for substantive worlds, cultures, technologies, architecture, vehicles, professions, historical settings, or unfamiliar materials.
-   - Universal culture/depth rule: for every substantial original character, faction, costume, weapon, creature, vehicle, location, ritual, or worldbuilding prompt, run at least a small web research pass before final writing. This is required even when the concept already looks good, because "pretty" is not enough if the design lacks sedimentation.
+1. Confirm the evidence boundary first. For supplied-only or private projects, use permitted local materials exclusively. Label visible facts, plausible extensions and unverified ideas separately. Do not send project details outside the allowed scope.
+   - If browsing is allowed and a gap remains, use `$creative-research-first` to resolve the gap. Use `$creative-anchor-director` only when an extra reference serves a distinct job.
    - Research must extract mechanisms rather than stickers: who made it, what material/process formed it, what social/ritual/professional use it has, what body movement or ergonomics it implies, what motifs belong where, what colors/materials are meaningful, and what cliché to avoid.
    - Express the research through structure, material, silhouette, prop function, space rules, and negative constraints; do not simply paste cultural symbols onto a generic design.
 2. Define the world promise:

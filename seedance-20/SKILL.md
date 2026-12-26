@@ -6,6 +6,8 @@ metadata:
   version: "6.1.0"
 ---
 
+Runtime package. Use README.md for installed checks. The bundled source registry is historical. Confirm current surface claims independently. Prompt work defaults to text only. External execution requires explicit task scope, a confirmed project and an approved budget.
+
 # seedance-20
 
 Seedance 2.0 operating loop for agent-directed video work. Use this root skill to route, check facts, protect references, and keep prompts compact before loading specialized sub-skills.
@@ -26,7 +28,7 @@ This skill exists so that a person who arrives with a feeling leaves with a film
 4. Sequence Gate: classify the request as `standalone_clip` or `sequence_project` before the Mode Gate. Use `sequence_project` for long stories, connected clips, continuation/extend/next-part requests, dense action/dialogue scenes, campaigns, or any idea whose beats cannot clearly fit inside one verified active-surface generation. For sequence work, load `[skill:seedance-sequence]`, `[ref:sequence-project-state]`, `[ref:continuation-handoff]`, and `[ref:prompt-compiler]`; for continuation, repair-tail, or re-anchor requests, also load `[skill:seedance-continuation]`.
 5. Mode gate: choose T2V, I2V, V2V, R2V, FLF2V, edit, native extend when verified for that surface, or troubleshoot before writing prose.
 
-   Mode availability is surface-specific: edit and extend exist on Dreamina and Ark routes; fal has no dedicated extend endpoint - to continue a clip on fal, prefer reference-to-video with the previous clip as a video reference (keeps motion and audio context), and chain image-to-video from its last frame as the fallback. Provider/router surfaces can rename the same job type, hide fields, or expose only selected modes; recheck their current docs before implementation.
+   Verify edit and extension support on the requested surface. When no native extension is available, use the accepted clip for motion and state if the surface accepts video references. Otherwise ask for the accepted final frame and label the next-shot draft accordingly.
 
 6. Capability check: when planning any shot, mode, or budget, load `[ref:capability-map]` to design into model strengths and around known limits, and `[ref:allocation-model]` to decide where the prompt spends its fidelity budget before drafting.
 7. Reference map: assign every asset one primary role: identity, first frame, last frame, product, environment, motion, camera, timing, audio, or style. State what must not transfer.
@@ -38,9 +40,9 @@ This skill exists so that a person who arrives with a feeling leaves with a film
 13. Repair loop: when a take returns, triage it with `[ref:retake-protocol]` (keep / fix in post / edit / re-roll / rewrite, one variable per retake, inside an attempt budget); if it fails outright, diagnose root cause before adding adjectives via `[skill:seedance-troubleshoot]`.
 
 
-## Liu Prompt Contract Hard Gate
+## Optional six-part prompt format
 
-For Liu's copyable AI-video / SD2 / Seedance prompts, the final paste-ready block must follow this exact six-part order unless Liu explicitly requests another format:
+Only when the user selects the six-part format for copyable AI-video / SD2 / Seedance prompts, the final paste-ready block must follow this exact six-part order unless the user changes the requested format:
 
 ```text
 角色/资产锁定
@@ -53,7 +55,7 @@ For Liu's copyable AI-video / SD2 / Seedance prompts, the final paste-ready bloc
 
 Paste-ready prompt policy: the model-ready code block is positive-only. It states only what is present, visible, audible, active, and locked in the current shot. Exclusion, absence, correction, comparison to old attempts, and previous-failure wording stay outside the copyable block. If a risk must be controlled, translate it into a positive present-state lock before delivery. `正向稳定约束` is the only final control section inside the paste target, and it must be written as positive stability locks. Named-anchor gate: Name-style anchors mean director, cinematographer, photographer, production designer, animation director, manga artist, studio, film title, game title, or art/design reference names. `镜头语言总控` uses name-style anchors or bounded camera grammar for substantial camera-sensitive prompts; these anchors own composition, blocking, lens feeling, camera motion, edit rhythm, shot scale, and reveal logic. `视觉材质总控` always carries concrete material/light/color/render controls, while its name-style anchors are conditional. Use visual-material name anchors when material, light, color, render finish, production-design surface, or atmosphere is a decisive creative variable, the source lacks clear material identity, or Liu requests named aesthetic references. When the material direction is already clear, neutral, reference-driven, prompt-budget constrained, or contamination-prone, write direct visible material behavior without a visual-material name anchor. Use 2-4 compatible anchors total when anchors are useful. In the paste-ready prompt, write each used anchor as `[Name/Work/Studio]风格 + [concrete positive visible material/camera result]`; keep role-assignment wording backstage and do not use duty verbs such as `负责` inside the copyable block. Technical camera/material terms support the style-result phrase.
 
-Source-trace gate: every concrete phrase, including existing subjects, props, locations, palettes, camera routines, transitions, powers, sounds, and stability locks, must trace to Liu's current instruction, a supplied/inspected asset, the active global bible/continuity lock, or a user-approved reusable rule. If the trace fails, omit the phrase from the paste-ready prompt or move it outside as a question/assumption. Remove old-project residue before drafting; do not keep old nouns inside the paste-ready prompt as a way to suppress them.
+Source-trace gate: every concrete phrase, including existing subjects, props, locations, palettes, camera routines, transitions, powers, sounds, and stability locks, must trace to the current user instruction, a supplied/inspected asset, the active global bible/continuity lock, or a user-approved reusable rule. If the trace fails, omit the phrase from the paste-ready prompt or move it outside as a question/assumption. Remove old-project residue before drafting; do not keep old nouns inside the paste-ready prompt as a way to suppress them.
 
 ## Sequence Gate
 

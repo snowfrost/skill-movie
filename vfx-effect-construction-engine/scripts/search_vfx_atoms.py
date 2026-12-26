@@ -77,6 +77,8 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=8, help="Maximum results (default: 8)")
     parser.add_argument("--json", action="store_true", help="Emit JSON")
     args = parser.parse_args()
+    if args.limit < 1:
+        parser.error("--limit must be at least 1")
 
     bank = json.loads(BANK.read_text(encoding="utf-8"))["atoms"]
     selected = []
@@ -94,7 +96,7 @@ def main() -> int:
             selected.append((rank, atom))
 
     selected.sort(key=lambda item: (-item[0], int(item[1]["id"].rsplit("_", 1)[1])))
-    results = [atom | {"score": rank} for rank, atom in selected[: max(1, args.limit)]]
+    results = [atom | {"score": rank} for rank, atom in selected[:args.limit]]
 
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
@@ -102,7 +104,7 @@ def main() -> int:
 
     if not results:
         print("No matching VFX atoms.")
-        return 1
+        return 0
 
     print("ID\tCategory\tRole\tFamily\tChinese\tEnglish\tScore")
     for atom in results:

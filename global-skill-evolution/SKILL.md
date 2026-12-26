@@ -90,7 +90,7 @@ Read [promotion-routing.md](references/promotion-routing.md). Conversation summa
 
 ## Audit Workflow
 
-Use `scripts/skill_evolution_audit.py` for a deterministic structural and evidence pass.
+Use `scripts/skill_evolution_audit.py` for a deterministic structural and evidence pass. By default it includes nested skills and checks sibling links within SKILLS_ROOT. Use `audit --top-level` for a shallow pass. Plain audit is read-only. With authorized `--record` the state directory and schema are initialized on first use.
 
 ```powershell
 python scripts/skill_evolution_audit.py audit
@@ -140,6 +140,8 @@ Lifecycle:
 ```text
 candidate -> provisional -> validated -> active -> deprecated -> archived
 ```
+
+A counterexample demotes active or validated entries to provisional. Require a newer success with a nonempty context key and confidence of at least 0.70 before revalidation. For insufficient evidence, keep the entry provisional and capture a revised, better-supported rule separately. Activation requires a nonblank target.
 
 An explicit user-confirmed architecture policy may activate early only when it is marked as a policy decision, has clear boundaries, and has high evidence confidence. Empirical claims still require real applications.
 

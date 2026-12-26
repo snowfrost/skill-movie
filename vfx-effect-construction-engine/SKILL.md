@@ -31,6 +31,8 @@ For a standalone effect request, infer only the missing effect fields. Do not se
 - Read [medium-integration.md](references/medium-integration.md) when the target is premium CG, stylized CG/2.5D, pure 2D, or a mixed pipeline.
 - Read [vfx-atom-index.md](references/vfx-atom-index.md) only when choosing a category, role, or family filter for the term search.
 - Retrieve vocabulary with `python scripts/search_vfx_atoms.py "<query>" --limit 8`. Add `--category`, `--role`, or `--json` when needed. Do not load the full 566-entry bank unless doing library maintenance.
+
+A successful search with no hits exits 0 in either output format. JSON returns an empty list. Check its length before changing the query. Nonpositive limits are invalid.
 - Read [source-provenance.md](references/source-provenance.md) only for auditing the distillation or source boundaries.
 
 ## Core Construction Grammar

@@ -39,6 +39,7 @@ This skill provides vocabulary, not the whole directing plan. For video prompts,
    - usually 2-4 major style anchors for the whole clip;
    - movement/weapon bases are counted separately when they belong to specific performers;
    - do not add a name when the user's existing anchor already covers that function.
+   - For an approved low-angle reference with adequate pressure, add only the visible mechanism, such as a rising silhouette reducing headroom. Omit duplicate recommendations.
 5. For each selected term, give:
    - **Name**: Chinese + English if useful.
    - **Role**: the one layer it controls.

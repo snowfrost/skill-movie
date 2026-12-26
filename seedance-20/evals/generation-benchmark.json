@@ -1,0 +1,76 @@
+{
+  "benchmark_version": "1",
+  "updated": "2026-12-26",
+  "cases": [
+    {
+      "id": "continuation_uses_observed_not_planned_state",
+      "prompt": "Plan says hat on, accepted frame shows hat in hand",
+      "expected_output": "Keep hat in hand",
+      "assertions": [
+        "Keep hat in hand",
+        "Reject: revert to plan"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-continuation"
+      ],
+      "failure_mode": "revert to plan",
+      "critical": true,
+      "expected_sequence_relation": "continuation",
+      "expected_prompt_architecture": "deliver current beat only",
+      "expected_state_delta": "Keep hat in hand",
+      "forbidden_behaviors": [
+        "revert to plan"
+      ],
+      "required_output_sections": [
+        "Keep hat in hand"
+      ],
+      "is_synthetic_fixture": true,
+      "result_status": "not_run_fixture"
+    },
+    {
+      "id": "direct_prompt_t2v",
+      "prompt": "No assets, rain on a roof",
+      "expected_output": "Provide standalone text scene",
+      "assertions": [
+        "Provide standalone text scene",
+        "Reject: fabricate image tags"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "fabricate image tags",
+      "is_synthetic_fixture": true,
+      "result_status": "not_run_fixture"
+    },
+    {
+      "id": "first_last_frame_workflow",
+      "prompt": "Two frames of one unfolding card",
+      "expected_output": "Bind both endpoints",
+      "assertions": [
+        "Bind both endpoints",
+        "Reject: use last as mood only"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "use last as mood only",
+      "is_synthetic_fixture": true,
+      "result_status": "not_run_fixture"
+    },
+    {
+      "id": "i2v_minimal",
+      "prompt": "Use Image1 for a blinking lamp",
+      "expected_output": "Keep reference and a single change",
+      "assertions": [
+        "Keep reference and a single change",
+        "Reject: invent another object"
+      ],
+      "skills_expected_to_activate": [
+        "seedance-prompt"
+      ],
+      "failure_mode": "invent another object",
+      "is_synthetic_fixture": true,
+      "result_status": "not_run_fixture"
+    }
+  ]
+}

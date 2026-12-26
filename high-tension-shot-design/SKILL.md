@@ -121,7 +121,7 @@ For vehicle/action clips, do not use only side tracking. Combine scale, height, 
 
 ## Action-Led Camera Constraints
 
-- Keep camera speed slightly lower than the fastest performer or weapon.
+- During a same-direction tracking shot, slightly lagging the performer can build pressure. For a fixed camera, crossing motion or counter-tracking, judge time inside the frame, exit edge and motivated recapture point. A fixed wide shot may hold while the performer closes on the frame edge.
 - Use foreground rupture as a brief peak, not sustained screen coverage.
 - Let body level changes motivate camera height changes.
 - Use short arcs to reveal contact geometry; do not orbit merely to create motion.

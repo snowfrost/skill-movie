@@ -85,6 +85,8 @@ For any important effect, cover only the phases that are visible and useful:
 5. **Environment response** — water, dust, cloth, debris, foliage, light, shadow, nearby objects.
 6. **Dissipation / residue** — decay, cooling, settling, smoke tail, scorch, crack, drifting fragments.
 
+On the effect card mark each stage visible, sustained, off-screen or inapplicable. For a wall mark already glowing at the cut, verify light falloff, occlusion and wall texture. Keep it stable at the end. Do not invent contact or dissipation.
+
 Not every hit needs all six. Hero beats need a complete causal envelope; minor contacts should remain compressed.
 
 For supernatural effects, first lock the **system grammar**: source of power, activation protocol, governing symbols/materials, spatial behavior, cost or resistance, result, and residue. A formation, talisman, spell, sword aura, dharma image, or summoned spirit must perform a specific operation rather than merely decorate the frame.
@@ -190,15 +192,15 @@ Do not add a seventh top-level block to Liu's fixed six-part prompt structure.
 
 - Put global effect medium, color ownership, emissive behavior, material interaction, and density hierarchy inside **视觉材质总控**.
 - Put camera/effect coupling and transition grammar inside **镜头语言总控**.
-- Put source, path, collision, response, and decay inside the relevant **事件节拍**.
-- Put onset/peak/decay synchronization inside **声音**.
+- Include only applicable visible stages in **事件节拍**. Preserve a steady state if requested.
+- Add synchronization to **声音** only where the deliverable includes audio.
 - Put only positive, current-shot stability facts inside **正向稳定约束**.
 
 ## Hard Failures
 
 Rewrite before delivery when:
 
-- the effect has no source, path, contact, endpoint, or decay;
+- a visible, applicable stage lacks supporting evidence. A steady light may keep a stable endpoint. Do not require impact or decay for an uninterrupted glow,
 - particles, glow, rings, fog, trails, or shake are detached from force/state;
 - the effect hides the contact point, receiver response, or action geography;
 - every contact is graded as a hero hit;

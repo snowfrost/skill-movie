@@ -16,13 +16,13 @@ Apply the `think-one-step-further` mechanism as a lightweight check:
 
 ## Purpose
 
-This skill owns **local writing execution**: one logline, micro-story, beat chain, scene, dialogue pass, or bounded rewrite. It does not own a full film/series project architecture. For 全剧骨架、故事圣经、分集接力、小说改短剧、全剧反转、时间/知识台账 or project-wide restructuring, start with **$develop-screenplay-project** and return here with its scene handoff package.
+Decide by scope first. Handle a logline, micro-story, beat chain, scene, dialogue pass or bounded rewrite locally. For a full film or series, use a project developer only if available. Otherwise identify the tractable scene or structural outline, state what remains open and avoid claiming full development.
 
 Use this skill to make visual ideas narratively sharp before writing shots or prompts. A good AI video idea should not only look cool; it should contain a visible desire, obstacle, choice, consequence, and change.
 
 For video prompts, use `video-structure-design` first when the user needs duration, hook, retention, segment order, or platform structure. Then use this skill for character/conflict/drama, and use `cinematic-audiovisual-language` for shot grammar.
 
-When the user asks for 剧本会诊、剧本医生、多评委诊断、投资/观众/编剧多视角评估, route first to `$script-doctor-roundtable`. After the user chooses a diagnosis direction, return here for concrete rewriting.
+A single-scene 剧本会诊 uses the local scene checklist even when called 剧本医生. For a true panel review use an available roundtable if authorized. Without it, provide one clearly labeled analysis covering the requested viewpoints and disclose that no independent panel convened.
 
 ## Temporal Hinge Principle
 

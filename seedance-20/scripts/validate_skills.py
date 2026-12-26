@@ -148,7 +148,8 @@ REQUIRED_FILES = [
     "docs/README.ko.md",
 ]
 
-REQUIRED_FIELDS = ["name", "description", "license", "user-invocable", "tags", "metadata"]
+REQUIRED_FIELDS = ["name", "description", "license", "metadata"]
+DEVELOPMENT_FIELDS = ["user-invocable", "tags"]
 
 
 def split_frontmatter(text: str) -> tuple[str, str]:
@@ -201,7 +202,7 @@ def metadata_value(frontmatter: str, key: str) -> str | None:
     return None
 
 
-def validate_skill(path: Path, root: Path, errors: list[str], warnings: list[str]) -> None:
+def validate_skill(path: Path, root: Path, errors: list[str], warnings: list[str], development=False) -> None:
     rel = path.relative_to(root).as_posix()
     text = path.read_text(encoding="utf-8")
     try:
@@ -211,7 +212,11 @@ def validate_skill(path: Path, root: Path, errors: list[str], warnings: list[str
         return
 
     keys = top_keys(frontmatter)
-    for field in REQUIRED_FIELDS:
+    if not development:
+        for key in DEVELOPMENT_FIELDS:
+            if key in keys:
+                errors.append(f"{rel}: use metadata.{key} in the Codex distribution")
+    for field in REQUIRED_FIELDS + (DEVELOPMENT_FIELDS if development else []):
         if field not in keys:
             errors.append(f"{rel}: missing top-level field `{field}`")
 
@@ -226,8 +231,10 @@ def validate_skill(path: Path, root: Path, errors: list[str], warnings: list[str
         if metadata_value(frontmatter, "parent") != "seedance-20":
             errors.append(f"{rel}: missing metadata.parent: seedance-20")
 
-    if metadata_value(frontmatter, "version") != EXPECTED_VERSION:
-        errors.append(f"{rel}: metadata.version must be {EXPECTED_VERSION}")
+    # Bundled specialist modules have independently released versions.
+    expected = {"seedance-audio": "6.2.0", "seedance-vfx": "7.0.0"}.get(name, EXPECTED_VERSION)
+    if metadata_value(frontmatter, "version") != expected:
+        errors.append(f"{rel}: metadata.version must be {expected}")
 
     description = value_for(frontmatter, "description") or ""
     if not description.startswith("This skill should be used when"):
@@ -241,13 +248,17 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("repo", nargs="?", default=".")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--development", action="store_true", help="Also require upstream website, CI and authoring frontmatter")
     args = parser.parse_args()
 
     root = Path(args.repo).resolve()
     errors: list[str] = []
     warnings: list[str] = []
 
+    print("Checking", "upstream development tree" if args.development else "installed Codex package")
     for rel in REQUIRED_FILES + REQUIRED_REFERENCES:
+        if not args.development and (rel.startswith(("assets/", ".github/")) or rel == "CHANGELOG.md"):
+            continue
         if not (root / rel).exists():
             errors.append(f"missing required file: {rel}")
 
@@ -260,15 +271,18 @@ def main() -> int:
     if extra:
         warnings.append("extra skill dirs: " + ", ".join(extra))
 
-    validate_skill(root / "SKILL.md", root, errors, warnings)
+    if (root / "SKILL.md").is_file():
+        validate_skill(root / "SKILL.md", root, errors, warnings, args.development)
     for name in EXPECTED_SKILLS:
         path = root / "skills" / name / "SKILL.md"
         if path.exists():
-            validate_skill(path, root, errors, warnings)
+            validate_skill(path, root, errors, warnings, args.development)
+        else:
+            errors.append(f"missing child entry: {name}/SKILL.md")
 
 
     pycache = root / "scripts" / "__pycache__"
-    if pycache.exists():
+    if pycache.exists() and any(pycache.iterdir()):
         errors.append("scripts/__pycache__ must not be committed")
     for pyc in root.rglob("*.pyc"):
         rel = pyc.relative_to(root).as_posix()

@@ -20,13 +20,13 @@
   {
     "id": "negative-single-still",
     "prompt": "写一张雨夜武士站在巷口的电影剧照提示词。",
-    "expected_owner": "cinematic-ai-image-prompt-library",
+    "expected_owner": "world-visual-development-director",
     "checks": ["普通单帧不触发世界板"]
   },
   {
     "id": "negative-same-scene-nine",
     "prompt": "同一个武士巷口场景，给我九种不同机位和构图，人物和事件不变。",
-    "expected_owner": "cinematic-ai-image-prompt-library",
+    "expected_owner": "master-shot-camera-planning",
     "checks": ["同场景九种拍法不由世界观 Skill 接管"]
   },
   {
@@ -38,8 +38,8 @@
   {
     "id": "negative-grid-split",
     "prompt": "九宫格已经生成了，帮我确定性拆成九张单图。",
-    "expected_owner": "curate-image-grid",
-    "checks": ["拆格需要用户明确请求", "不由世界构建 Skill 重绘"]
+    "expected_owner": "director-workflow-70",
+    "checks": ["拆格需要用户明确请求", "缺工具时只交付裁切规范并标未拆图，不重绘"]
   }
 ]
 

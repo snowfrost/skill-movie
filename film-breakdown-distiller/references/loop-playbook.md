@@ -5,13 +5,14 @@ Use this for the user's recurring film discovery and scene-breakdown learning lo
 ## Long-Term State
 
 - Task root: `<project-root>/film-breakdown-loop`
-- Read before each round:
+- Before the first authorized round, create the project work folder and only missing state files. On later rounds reuse them. Analysis alone is read-only. Read before each round
   - `work/rollover-handoff.md`
   - `work/rolling-state.md`
 - Write detailed tables only under:
   - `work/shot-breakdowns/`
-- Distill mechanisms into:
+- Store an approved mechanism in the project-local pair below, compare title sets and flag any mismatch before finishing.
   - `references/mechanism-bank.md`
+  - `references/mechanism-index.md`
 
 ## Round Shape
 

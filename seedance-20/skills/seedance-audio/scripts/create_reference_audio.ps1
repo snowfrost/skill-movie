@@ -1,12 +1,25 @@
 ﻿param(
     [Parameter(Mandatory = $true)]
     [string]$PayloadFile,
+    [switch]$Execute,
+    [switch]$StartWorkbench,
     [string]$ApiUrl = "http://127.0.0.1:5177"
 )
 
 $ErrorActionPreference = "Stop"
+$resolvedPayload = (Resolve-Path -LiteralPath $PayloadFile).Path
+$payload = Get-Content -LiteralPath $resolvedPayload -Raw -Encoding utf8 | ConvertFrom-Json
+if (-not $Execute) {
+    Write-Output "Preview only. No service started or audio requested."
+    return
+}
+if ([string]::IsNullOrWhiteSpace($payload.projectId) -or $payload.projectId -in @('pending-review','confirmed-project-id')) {
+    throw "Provide a confirmed projectId"
+}
+if ($ApiUrl -notmatch '^http://(127\.0\.0\.1|localhost):[0-9]+$') {
+    throw "Only the local workbench is supported"
+}
 $install = Join-Path $env:LOCALAPPDATA "AssetBrowser"
-$configPath = Join-Path $install "asset-browser.config.json"
 $serverPath = Join-Path $install "server.js"
 
 function Test-Workbench {
@@ -19,6 +32,7 @@ function Test-Workbench {
 }
 
 if (-not (Test-Workbench)) {
+    if (-not $StartWorkbench) { throw "Workbench unavailable. No service started." }
     if (-not (Test-Path -LiteralPath $serverPath)) {
         throw "生成资产工作台未安装：$serverPath"
     }
@@ -37,22 +51,6 @@ if (-not (Test-Workbench)) {
     }
 }
 
-$resolvedPayload = (Resolve-Path -LiteralPath $PayloadFile).Path
-$payload = Get-Content -LiteralPath $resolvedPayload -Raw -Encoding utf8 | ConvertFrom-Json
-$config = Get-Content -LiteralPath $configPath -Raw -Encoding utf8 | ConvertFrom-Json
-
-if (-not $payload.projectId) {
-    $activeProfile = $config.automation.routing.profiles |
-        Where-Object { $_.id -eq $config.automation.routing.activeProfileId } |
-        Select-Object -First 1
-    if ($activeProfile) {
-        $payload | Add-Member -NotePropertyName projectId -NotePropertyValue $activeProfile.projectId -Force
-        $payload | Add-Member -NotePropertyName profileId -NotePropertyValue $activeProfile.id -Force
-    } else {
-        $payload | Add-Member -NotePropertyName projectId -NotePropertyValue "pending-review" -Force
-        $payload | Add-Member -NotePropertyName profileId -NotePropertyValue "pending-review" -Force
-    }
-}
 
 $body = $payload | ConvertTo-Json -Depth 20
 $result = Invoke-RestMethod `

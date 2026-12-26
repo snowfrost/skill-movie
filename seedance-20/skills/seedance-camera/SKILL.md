@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Locked subject and locked camera are separate choices. A tripod close-up keeps framing fixed as a drop falls. A centered subject can also stay centered during a push from medium to close. Pick one camera path.
+
 # seedance-camera
 
 Use one clear camera idea per short clip unless the user asks for a multi-shot sequence. The best camera direction has a start frame, movement, speed, subject relationship, and endpoint. Avoid stacking moves that fight each other, such as drone rise, dolly-in, handheld shake, and orbit in the same five-second shot.

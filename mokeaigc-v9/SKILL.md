@@ -25,13 +25,13 @@ description: "电影感世界观视觉开发工具。把一句灵感、氛围、
 
 不拥有：
 
-- 一张普通电影感图片：交给 `$cinematic-ai-image-prompt-library`；
-- 同一个场景/核心画面的多机位构图板：交给 `$cinematic-ai-image-prompt-library` 的 same-scene composition 分支；
+- 单张环境图交给 `$world-visual-development-director`，普通单图可交给 `$visual-style-aesthetic-direction`。
+- 同场景多机位交给 `$master-shot-camera-planning`，不自动扩成世界板。
 - 最终的世界生产设计、空间证据、介质和图像模型打包：交给 `$world-visual-development-director`；
 - 角色/生物/武器/建筑的长期身份锁定：交给 `$character-continuity-bible` 或对应设计 Skill；
 - 剧本镜头表和视频运动：交给 `$professional-storyboard-director`、`$ai-video-prompt-director` 或平台视频 Skill；
 - Midjourney、GPT Image、Nano Banana 等当前语法和参数：交给当前 platform adapter；
-- 已生成九宫格的确定性拆格：用户明确要求后交给 `$curate-image-grid`。
+- 已有格图且用户要求拆分时，先确认格数、边距、间隔、顺序和裁切尺寸。缺少已授权的裁切工具时，由 `$director-workflow-70` 返回裁切规范并标注“未拆图”。
 
 不要因为用户说“九张”就自动判定为世界观。先判断九张之间变的是**世界功能**还是**同一场景的拍法**。
 

@@ -1,16 +1,16 @@
 # Forward-Test Results
 
-Date: 2026-07-19
+Historical results from 2026-07-19. Portable expectations below were reviewed statically, without a new model run.
 
 | case | result | evidence |
 |---|---|---|
 | world seed / nine aspects | pass | Produces promise, Bible, matrix and different world functions under shared anchors. |
 | reference world extension | pass | Separates observed, implied, creative extension and unknown. |
 | planning-only subset | pass | Stops before prompt generation and does not pad the subset. |
-| single-still lure | pass | Routes to `cinematic-ai-image-prompt-library`. |
-| same-scene nine-shot lure | pass | Routes to the same-scene composition branch. |
+| single-still lure | portable | Route the environment still to `world-visual-development-director`. |
+| same-scene nine-shot lure | portable | Route to `master-shot-camera-planning`. |
 | video lure | pass | Hands only stable world laws to the video chain. |
-| grid-split lure | pass | Routes confirmed deterministic splitting to `curate-image-grid`. |
+| grid-split lure | portable | `director-workflow-70` returns a crop plan only when the adapter is absent. |
 
 The V11 method remains a multi-aspect world-discovery owner and does not absorb adjacent image, storyboard, video, platform or grid-processing tasks.
 

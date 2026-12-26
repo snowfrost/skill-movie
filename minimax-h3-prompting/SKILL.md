@@ -93,7 +93,7 @@ State what transfers and what remains free. For motion graphics, product, UI, ti
 
 A contact sheet or multi-panel atlas supplies style/layout vocabulary unless the tested route proves deterministic panel order. Decision-critical ordered cards need independent inputs/shots or post-composited copy.
 
-For a submission rejection, first check the active route's current width, height, aspect ratio, file size, format, and role limits. Pad an ultra-wide asset onto a conforming 16:9 or 1:1 canvas without changing its artwork, then retry once with the same prompt. Content isolation starts only after the input geometry conforms.
+For an input rejection, check current geometry, format and role limits. Offer a compatible padded copy as a proposal if it preserves the artwork. Do not modify assets, retry or submit on a prompt-only request. A real attempt needs explicit execution scope, an available route and an authorized budget.
 
 Directional stereo and final loudness remain review surfaces. Supply an audio owner or plan a post mix when they matter.
 
@@ -140,7 +140,7 @@ H3-specific compilation rules:
 4. Put exact short copy in quotation marks. Give position, hierarchy, full-exposure moment, and transformation only when decision-critical.
 5. Move exact copy as intact words, lines, cards, or supplied layers; use layout, tracking, scale, depth, masking, and occlusion before altering glyph topology.
 6. Translate abstract space labels into visible evidence: foreground/middle/distance, edge-crossing scale, occlusion reveals, size reduction, parallax, overlap, and converging depth lines.
-7. End in an active state: breathing, coasting, decay, orbit, settling, parallax, light response, cursor activity, or environmental continuation remains visible through the final second.
+7. Default to restrained movement through the final second when compatible. A specified freeze, static logo, end card or exact terminal frame takes priority. Reach the requested state on time and hold it for the full interval.
 
 Completion criterion: the prompt passes every acceptance check in the official protocol, contains one state chain, uses only necessary camera instructions, reaches a visible active endpoint, and imports no SD2/Seedance behavior claim.
 
@@ -213,7 +213,7 @@ Before delivery, verify:
 - exact text is short, quoted, fully exposable, and not competing with excessive subordinate copy;
 - ordered cards, custom marks, exact UI states, action, and engineering geometry have suitable asset owners;
 - structural transitions inherit a vector, shape, state, scale, or audio cue;
-- the endpoint stays physically active and material-compatible;
+- the endpoint matches the approved frame and duration, including any explicit still hold,
 - native audio, stereo direction, loudness, text exposure, material identity, editorial block count, and terminal freeze are review targets rather than assumed successes;
 - no backstage heading, route note, evidence label, citation, unresolved placeholder, or nonstandard final field remains inside the generation prompt;
 - the built-in preflight passes before a generation-ready prompt is delivered.

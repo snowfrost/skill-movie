@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+先写末帧观察记录，再决定是否沿用示例中的持物手。实拍左手就改为左手，无法确认时明确标记待核。
+
 # seedance-examples-zh
 
 Use examples as patterns, not as content to copy blindly. Chinese prompts should stay compact, concrete, and production-oriented. Keep reference tags such as `[Image1]`, `[Video1]`, and `[Audio1]` unchanged.
@@ -40,11 +42,11 @@ Some users learn by rule, but the ones who come here learn by seeing. The purpos
 
 **Safe animation:** `原创二维动画沙漠信使，夸张围巾，驾驶小型风力木车穿过浅色沙丘。手绘背景质感，圆润角色造型，柔和粉彩色调，车轮带出细小沙尘。镜头侧向稳定跟拍。`
 
-**First/last frame:** `@图1为首帧，@图2为尾帧。保持同一原创角色、服装和房间布局，角色从椅子上缓慢站起，走到窗边并停在尾帧姿势。动作连续自然，不跳切，不改变脸部、衣服或房间结构。镜头固定中景，仅轻微推镜。声音：安静室内环境声。`
+**First/last frame:** `@图1为首帧，@图2为尾帧。保持同一原创角色、服装和房间布局，角色从椅子上缓慢站起，走到窗边并停在尾帧姿势。动作连续自然，不跳切，不改变脸部、衣服或房间结构。固定中景。声音：安静室内环境声。`
 
 **Sequence Clip 01:** `原创角色A在清晨机场出口停下，手里握着一张折起的纸条。本段只建立“她在等待某人”的线索，不出现重逢或离开。镜头横向稳定跟拍到中景，A看向到达屏并停住。声音：机场环境声、远处广播、无配乐。`
 
-**Continuation:** `从上一段已接受视频的真实结尾继续：A站在到达屏前，纸条仍在右手。本段只让A打开纸条，看到名字后向画面左侧抬头，不重复走出机场的动作，不提前出现对方。镜头固定中近景，轻微推镜。`
+**Continuation:** 仅当已验收末帧确认纸条在右手时使用此例。 `从上一段已接受视频的真实结尾继续：A站在到达屏前，纸条仍在右手。本段只让A打开纸条，看到名字后向画面左侧抬头，不重复走出机场的动作，不提前出现对方。固定中近景。`
 
 **Camera-reference R2V:** `@图1锁定原创角色造型和服装，@视频1仅参考运镜节奏和侧向跟拍方式，不复制人物、场景或品牌。角色在雨夜街道从画面左侧跑入，停在路灯下回头。镜头横向稳定跟拍，最后固定中景。冷色雨光，地面反射霓虹。声音：雨声、脚步声，无配乐。`
 

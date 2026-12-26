@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+For mixed inputs list each asset, supplied source, intended use, permission scope and fallback independently. An approved backdrop gives no permission for a different portrait or soundtrack.
+
 # seedance-copyright
 
 Use this before finalizing prompts involving protected IP, named brands, public figures, private people, voices, logos, songs, studios, exact scenes, or lookalike character requests. The goal is not to dilute the idea; the goal is to preserve the creative function with original, authorized, and safer production language.

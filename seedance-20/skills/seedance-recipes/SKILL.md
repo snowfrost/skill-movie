@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+Treat each recipe as a planning skeleton. Compile the final text once through the active prompt format, preserving exact reference roles and moving exclusions to review notes.
+
 # seedance-recipes
 
 Use recipes as starting patterns, not rigid prompt templates. Pick the recipe that matches the user's outcome, then customize subject, action, camera, lighting, audio, and constraints. Recipes should preserve the one-beat discipline of a short clip.

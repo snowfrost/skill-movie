@@ -22,6 +22,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("repo", nargs="?", default=".")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--offline", action="store_true",
+                        help="Validate historical records only. Does not authorize current platform claims.")
     args = parser.parse_args()
 
     root = Path(args.repo).resolve()
@@ -38,10 +40,15 @@ def main() -> int:
             errors.append("source-registry.md missing last_verified: YYYY-MM-DD")
         else:
             verified = parse_date(match.group(1))
-            if verified:
+            if verified is None or verified > date.today():
+                errors.append("invalid or future verification date")
+            else:
                 age = (date.today() - verified).days
                 if age > 30:
-                    errors.append(f"source-registry.md last_verified is {age} days old")
+                    if args.offline and "status: historical" in text:
+                        warnings.append(f"historical-only snapshot ({age} days old), live platform claims blocked")
+                    else:
+                        errors.append(f"source-registry.md last_verified is {age} days old")
                 elif age > 14:
                     warnings.append(f"source-registry.md last_verified is {age} days old")
 
@@ -98,7 +105,10 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print("Source registry check passed.")
+    if args.offline:
+        print("Offline registry structure passed. Current claims require independent verification.")
+    else:
+        print("Source registry check passed.")
     return 0
 
 

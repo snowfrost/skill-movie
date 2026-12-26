@@ -32,6 +32,7 @@ def now_iso() -> str:
 
 
 def connect() -> sqlite3.Connection:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
@@ -97,9 +98,10 @@ def parse_frontmatter(text: str) -> dict[str, str]:
 
 
 def referenced_relative_files(text: str) -> list[str]:
-    paths = re.findall(r"\]\((references/[^)#]+|scripts/[^)#]+|assets/[^)#]+)\)", text)
-    paths += re.findall(r"`((?:references|scripts|assets)/[^`\s]+)`", text)
-    return sorted(set(paths))
+    base = r"(?:(?:\.\.?/)+|(?:references|scripts|assets|templates|methodology)/)"
+    paths = re.findall(r"\]\((" + base + r"[^)#\n]+)(?:#[^)]*)?\)", text)
+    paths += re.findall(r"\x60(" + base + r"[^\x60\s#]+)(?:#[^\x60]*)?\x60", text)
+    return sorted({p for p in paths if not re.search(r"[<>{}*]", p)})
 
 
 def source_dates(skill_dir: Path) -> list[str]:
@@ -113,30 +115,44 @@ def source_dates(skill_dir: Path) -> list[str]:
     return dates
 
 
-def audit_skills() -> tuple[list[dict], dict]:
+def audit_skills(recursive: bool = True) -> tuple[list[dict], dict]:
     findings: list[dict] = []
     skills: list[dict] = []
-    for skill_dir in sorted(
-        path for path in SKILLS_ROOT.iterdir() if path.is_dir() and path.name != SYSTEM_DIR
-    ):
+    if not SKILLS_ROOT.is_dir():
+        return [finding("structure", "high", str(SKILLS_ROOT), "Missing skills directory.",
+                        "Check SKILLS_ROOT.")], {"count": 0, "skills": []}
+    def visible(path: Path) -> bool:
+        return not any(part.startswith(".") for part in path.relative_to(SKILLS_ROOT).parts)
+
+    dirs = {path for path in SKILLS_ROOT.iterdir() if path.is_dir() and visible(path)}
+    if recursive:
+        dirs.update(p.parent for p in SKILLS_ROOT.rglob("SKILL.md") if visible(p))
+    for skill_dir in sorted(dirs):
+        subject = skill_dir.relative_to(SKILLS_ROOT).as_posix()
         skill_md = skill_dir / "SKILL.md"
         if not skill_md.exists():
+            if skill_dir.name == "tests" and any(skill_dir.glob("test_*.py")):
+                continue
+            if recursive and any(other != skill_dir and skill_dir in other.parents for other in dirs):
+                continue
             findings.append(
                 finding(
                     "structure",
                     "high",
-                    skill_dir.name,
+                    subject,
                     "Custom skill directory has no SKILL.md.",
                     "Add a valid SKILL.md or remove the incomplete directory after review.",
                 )
             )
             continue
-        text = skill_md.read_text(encoding="utf-8")
+        text = skill_md.read_text(encoding="utf-8-sig")
         meta = parse_frontmatter(text)
         headings = [line.strip() for line in text.splitlines() if line.startswith("## ")]
         duplicates = [heading for heading, count in Counter(headings).items() if count > 1]
         missing_refs = [
-            rel for rel in referenced_relative_files(text) if not (skill_dir / rel).exists()
+            rel for rel in referenced_relative_files(text)
+            if not (skill_dir / rel).resolve().is_relative_to(SKILLS_ROOT.resolve())
+            or not (skill_dir / rel).exists()
         ]
         agents = skill_dir / "agents" / "openai.yaml"
         lines = len(text.splitlines())
@@ -146,7 +162,7 @@ def audit_skills() -> tuple[list[dict], dict]:
                 finding(
                     "structure",
                     "high",
-                    skill_dir.name,
+                    subject,
                     f"Frontmatter name is {meta.get('name')!r}; directory is {skill_dir.name!r}.",
                     "Align the frontmatter name and skill directory.",
                 )
@@ -156,7 +172,7 @@ def audit_skills() -> tuple[list[dict], dict]:
                 finding(
                     "routing",
                     "high",
-                    skill_dir.name,
+                    subject,
                     "Frontmatter description is missing.",
                     "Add a trigger-rich description.",
                 )
@@ -166,7 +182,7 @@ def audit_skills() -> tuple[list[dict], dict]:
                 finding(
                     "structure",
                     "medium",
-                    skill_dir.name,
+                    subject,
                     "SKILL.md contains TODO.",
                     "Resolve the placeholder or remove it.",
                 )
@@ -176,7 +192,7 @@ def audit_skills() -> tuple[list[dict], dict]:
                 finding(
                     "duplication",
                     "medium",
-                    skill_dir.name,
+                    subject,
                     f"Duplicate headings: {duplicates}",
                     "Merge or rename duplicate sections.",
                 )
@@ -186,8 +202,8 @@ def audit_skills() -> tuple[list[dict], dict]:
                 finding(
                     "structure",
                     "high",
-                    skill_dir.name,
-                    f"Missing referenced files: {missing_refs}",
+                    subject,
+                    f"Missing or out-of-scope referenced files: {missing_refs}",
                     "Restore the referenced files or remove stale links.",
                 )
             )
@@ -196,7 +212,7 @@ def audit_skills() -> tuple[list[dict], dict]:
                 finding(
                     "structure",
                     "low",
-                    skill_dir.name,
+                    subject,
                     "agents/openai.yaml is missing.",
                     "Generate UI metadata if the skill should appear in the skill picker.",
                 )
@@ -206,7 +222,7 @@ def audit_skills() -> tuple[list[dict], dict]:
                 finding(
                     "system-bloat",
                     "medium",
-                    skill_dir.name,
+                    subject,
                     f"SKILL.md has {lines} lines.",
                     "Move detailed examples or domain variants into references.",
                 )
@@ -215,6 +231,7 @@ def audit_skills() -> tuple[list[dict], dict]:
         skills.append(
             {
                 "name": skill_dir.name,
+                "path": subject,
                 "lines": lines,
                 "modified_at": datetime.fromtimestamp(
                     skill_md.stat().st_mtime, timezone.utc
@@ -237,7 +254,8 @@ def audit_capsules() -> tuple[list[dict], dict]:
             "note": "Run capsule_engine.py init to enable capsule checks.",
         }
 
-    with connect() as con:
+    with sqlite3.connect(DB_PATH.resolve().as_uri() + "?mode=ro", uri=True) as con:
+        con.row_factory = sqlite3.Row
         table = con.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name='capsules'"
         ).fetchone()
@@ -418,10 +436,14 @@ def recurring_counts(con: sqlite3.Connection) -> dict[str, int]:
     }
 
 
-def run_audit(record: bool) -> dict:
+def run_audit(record: bool, recursive: bool = True) -> dict:
     started = now_iso()
     findings: list[dict] = []
-    skill_findings, skills = audit_skills()
+    if record:
+        with connect() as con:
+            if not con.execute("SELECT 1 FROM sqlite_master WHERE name='capsules'").fetchone():
+                con.executescript(Path(__file__).with_name("capsule_schema.sql").read_text("utf8"))
+    skill_findings, skills = audit_skills(recursive)
     capsule_findings, capsules = audit_capsules()
     state_findings, state = audit_state()
     findings.extend(skill_findings)
@@ -516,6 +538,7 @@ def main() -> None:
 
     p_audit = sub.add_parser("audit")
     p_audit.add_argument("--record", action="store_true")
+    p_audit.add_argument("--top-level", action="store_true", help="Skip nested skills")
 
     p_history = sub.add_parser("history")
     p_history.add_argument("--limit", type=int, default=8)
@@ -525,7 +548,7 @@ def main() -> None:
 
     args = parser.parse_args()
     if args.cmd == "audit":
-        output = run_audit(args.record)
+        output = run_audit(args.record, not args.top_level)
     elif args.cmd == "history":
         output = history(args.limit)
     else:

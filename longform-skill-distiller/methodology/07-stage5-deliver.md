@@ -1,10 +1,10 @@
-# 阶段 5 — 交付 (DIGEST + 安装)
+# 阶段 5 — 构建交付包
 
 ## 目标
 
 把流水线的产出真正送到两类使用者手里:
 
-1. **Agent** — skill 必须被安装到宿主环境的 skills 目录,否则永远不会被调用
+1. **Agent** — 在构建目录准备可独立验证的技能包
 2. **人类读者** — 用一篇 `DIGEST.md` 精华长文承接"不想读全书,但想看精华"的需求
 
 这两件事都不做,前面五个阶段的产出就只是一堆躺在仓库里的文件。
@@ -40,25 +40,10 @@
 - [ ] 没有出现"未通过三重验证"的内容被当作核心方法论呈现
 - [ ] 有批判/局限部分,不是全程吹捧
 - [ ] 每个方法论小节都有 skill 链接
+## 第 2 步 — 校验构建包
 
-## 第 2 步 — 安装 skill 到宿主环境
+在 `books/<slug>/<skill-slug>/` 逐项核对 SKILL.md 和测试数据。检查 YAML、JSON、占位符、相对路径、模板兼容性及来源记录。可用时运行宿主的 `quick_validate.py`。缺少工具时记录替代检查和局限。失败项回到对应阶段修改。
 
-产出目录 `books/<slug>/<skill-slug>/` 只是构建产物,宿主 (Claude Code / Cursor 等) 不会从这里加载 skill。必须安装:
+## 第 3 步 — 交给阶段 6
 
-1. **问用户装哪里** (一次性问清,不要逐个 skill 问):
-   - 用户级: `~/.claude/skills/<skill-slug>/` (所有项目可用)
-   - 项目级: `<project>/.claude/skills/<skill-slug>/` 或 `.cursor/skills/<skill-slug>/`
-   - 用户也可能只想要仓库形式 (发布到 GitHub),那就跳过安装
-2. **只安装通过阶段 4 测试的 skill** — 未通过的留在构建目录里回炉
-3. 复制 (或 symlink) 整个 skill 目录,含 `SKILL.md` 和 `test-prompts.json`
-4. 安装后抽 1–2 个 skill 用一句 should_trigger 的 prompt 验证宿主能加载并触发
-
-## 第 3 步 — 收尾汇报
-
-告诉用户:
-
-> 已完成。产出: N 个 skill (已安装到 <位置>)、INDEX.md、GLOSSARY.md、DIGEST.md (精华长文,约 X 字)。
-> 如需持续进化,可以喂给 darwin-skill: `darwin evolve books/<slug>/`
-> 它会用这里的 test-prompts.json 做 ratcheting 自动进化。
-
-完成本阶段后进入阶段 6 生态接入。只有阶段 6 完成职责查重、交接、跨生态路由测试并同步最终安装副本后，才能把 `PIPELINE_STATE.md` 标记为全部完成。
+列出通过项、失败项和目标宿主。先在构建目录完成职责查重与跨技能路由测试。本阶段不安装、不覆盖宿主文件。仅在下一阶段明确授权并完成复验后报告安装状态。

@@ -81,7 +81,7 @@ description: |
 
 - 写清本次决策单元：一个镜头、场景、角色、海报、品牌资产或 Agent 任务；列出受众、叙事/业务目的和最终批准人。
 - 对可能变化的结果评估两项：`偏离后果` 与 `返工成本`，各分低/中/高。
-- **判停条件**：若作品要表达什么尚不明确，先转到 `creative-north-star`；没有批准人时不得自动把惊喜升级为新标准。
+- **判停条件** 创作目标不明时直接确认受众、预期表达及品牌不可变事实。也可交给 `director-workflow-70` 确认。未批准的惊喜仅列为候选，不写回标准。
 - **完成标准**：形成任务卡，包含目的、范围、批准人、偏离后果和返工成本。
 
 ### 2. 穷举变量，不要只列提示词字段
@@ -189,7 +189,7 @@ description: |
 
 ## 相关 Skills
 
-- **depends-on**：`creative-north-star` — 项目级不可让渡价值决定任务级不变量。
+- 可选的 `creative-north-star` 只补充已确认的目标。缺失时采用本页的三项提问。
 - **composes-with**：`bounded-explore-select` — 变量边界约束候选发散，候选结果反向验证边界是否合理。
 - **composes-with**：`constraint-input-router` — 高风险不变量需要升级为更强的参考、layout、3D、表演或实测证据。
 - **composes-with**：`agent-harness-review-loop` — 将变量控制权落实为角色职责和人工批准门。

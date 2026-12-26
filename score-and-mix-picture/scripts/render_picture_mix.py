@@ -20,6 +20,9 @@ from typing import Any
 TOLERANCE_SECONDS = 0.020
 
 
+from media_timeline import number, picture_span
+
+
 def executable(name: str) -> str:
     path = shutil.which(name)
     if not path:
@@ -196,7 +199,8 @@ def load_and_validate(plan_path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     base = plan_path.parent
     picture = resolve_path(plan.get("picture"), base, "picture")
     picture_probe = probe(picture)
-    picture_duration = media_duration(picture_probe)
+    span = picture_span(picture_probe, picture)
+    picture_duration = span["duration"]
 
     clips = validate_clip_list(
         plan.get("music"),
@@ -220,6 +224,7 @@ def load_and_validate(plan_path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         "picture": picture,
         "picture_probe": picture_probe,
         "picture_duration": picture_duration,
+        "picture_span": span,
         "picture_has_audio": has_audio(picture_probe),
         "clips": clips,
         "sfx_clips": sfx_clips,
@@ -488,9 +493,14 @@ def render_full_mix_raw(
     ]
     mix_labels: list[str]
     if use_original:
+        audio_track = next(s for s in config["picture_probe"]["streams"] if s["codec_type"] == "audio")
+        offset = number(audio_track.get("start_time"), 0.0) - config["picture_span"]["start"]
+        align = (f"adelay={round(offset * sample_rate)}S:all=1" if offset >= 0
+                 else f"atrim=start={-offset:.9f},asetpts=PTS-STARTPTS")
         filters.insert(
             0,
             f"[0:a:0]aresample={sample_rate},aformat=sample_fmts=fltp:channel_layouts=stereo,"
+            f"asetpts=PTS-STARTPTS,{align},"
             f"volume={original_gain:.3f}dB,apad=pad_dur={duration:.6f},atrim=duration={duration:.6f}[origbase]",
         )
         if ducking["enabled"]:
@@ -646,17 +656,23 @@ def main() -> int:
                     notes.append("Picture contains no audio stream; full-mix.wav contains music plus the SFX bus.")
                 else:
                     notes.append("Original audio was disabled; full-mix.wav contains music plus the SFX bus.")
+        elif master["music_target_lufs"] != master["full_mix_target_lufs"]:
+            full_loudness = normalize_two_pass(
+                music_raw, full_output, target=master["full_mix_target_lufs"],
+                lra=master["loudness_range"], true_peak=master["true_peak_db"],
+                sample_rate=master["sample_rate"], duration=duration,
+            )
+            notes.append("Music-only mix mastered separately to the full mix target.")
         else:
             shutil.copy2(music_output, full_output)
             full_loudness = music_loudness
-            if not config["picture_has_audio"]:
-                notes.append("Picture contains no audio stream; full-mix.wav is identical to music-edit.wav.")
-            else:
-                notes.append("Original audio was disabled; full-mix.wav is identical to music-edit.wav.")
+            notes.append("Music-only mix and stem have the same target.")
 
-    music_verified = verify_duration(music_output, duration)
-    sfx_verified = verify_duration(sfx_output, duration) if config["sfx_clips"] else None
-    full_verified = verify_duration(full_output, duration)
+    verified_span = picture_span(probe(config["picture"]), config["picture"], verify=True)
+    expected = verified_span["duration"]
+    music_verified = verify_duration(music_output, expected)
+    sfx_verified = verify_duration(sfx_output, expected) if config["sfx_clips"] else None
+    full_verified = verify_duration(full_output, expected)
 
     def report_clips(clips: list[dict[str, Any]]) -> list[dict[str, Any]]:
         result = []
@@ -689,7 +705,8 @@ def main() -> int:
         "plan": str(plan_path),
         "picture": {
             "path": str(config["picture"]),
-            "duration": duration,
+            **config["picture_span"],
+            "verified_span": verified_span,
             "has_audio": config["picture_has_audio"],
         },
         "music_clips": music_clip_report,

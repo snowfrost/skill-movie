@@ -41,6 +41,7 @@ Do not use the atmosphere-first world-board ratio for a production character ref
 ## Persistent Entity Handoff
 
 Use `$entity-continuity-system` before this Skill when the project needs a durable cross-shot, cross-episode, or cross-model registry with entity IDs, state IDs, approved views, versions, source/licensing fields, and write-back rules. This Skill remains the prompt-facing compiler: select the current approved entity/state version and turn it into compact identity, costume, prop, scene, spatial, and negative locks for the present generation. Do not maintain two competing sources of truth.
+For an isolated shot, compile directly from current approved evidence. For episode 2 with watch version 2 on the right wrist, inherit that version before compiling. Audit only selected frames and never overwrite the registry with a draft.
 
 Use `$invariant-exploration-director` when the same task must deliberately separate hard continuity locks from bounded or open exploration variables. It defines variable ownership; this Skill writes the continuity-relevant hard locks.
 

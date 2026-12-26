@@ -1,10 +1,10 @@
 ---
 name: ai-video-prompt-director
-description: "Orchestrate Liu's AI video workflow, also called 导演模式, 片场模式, or SD2导演模式. A lightweight director-mode posture is globally always on through sophia-mode; use this full skill when a task needs AI-video, prompt, storyboard, image-to-video, creative direction, reference packaging, generation QA, output review, or controlled iteration. Start with phase-0 creative intent reading, then route structure, story, world/design, style, audiovisual grammar, sound, continuity, action/rhythm, cinematic VFX, material realism, positive video stability locks, Jimeng SD2/Seedance packaging, preflight QA, ledger/casebook/capsule evidence, and iteration. Use when the user says 导演模式, 我想要什么, 潜意识, 适合我的方向, 没思路, 写提示词, 下一段, AI视频, 即梦/SD2/Seedance, 分镜/运镜/动作/特效/审美/质感/验片/迭代, or asks for stronger cinematic controllable prompts."
+description: "Plan AI video creative work in 导演模式, 片场模式 or SD2导演模式 using the route selected by director-workflow-70. Coordinate evidence, scene intent and specialist handoffs for a bounded prompt, review or revision."
 ---
 # Portable Profile Note
 
-When installed from `director-workflow-portable-70`, route through `$director-workflow-70` and use only bundled skills. Missing private-memory, automation, tool-control, or archive handoffs are optional and must not block prompt work.
+In this bundle `$director-workflow-70` alone selects the route. Reuse its decisions and apply every downstream instruction only to installed, authorized capabilities. Where a private component is absent, use supplied evidence and mark the missing operation unperformed. The selected compiler and stage override every local prompt preset below.
 
 
 # AI Video Prompt Director
@@ -20,7 +20,7 @@ Apply the `think-one-step-further` mechanism as a lightweight check:
 
 ## Core Intent
 
-Use this as the top-level orchestration skill for the user's AI video work. It routes a loose idea through the right specialist skills and returns one coherent prompt package.
+Use this specialist to coordinate the approved creative plan and synthesize the requested deliverable. For direct invocation, consult the director baseline once. If unavailable, offer a limited proposal and disclose the missing coverage.
 
 Do not merge every specialist into every answer. Choose only the useful layers for the current shot.
 
@@ -41,7 +41,7 @@ Paste-ready prompt policy: the model-ready code block is positive-only. It state
 
 Source-trace gate: every concrete phrase, including existing subjects, props, locations, palettes, camera routines, transitions, powers, sounds, and stability locks, must trace to Liu's current instruction, a supplied/inspected asset, the active global bible/continuity lock, or a user-approved reusable rule. If the trace fails, omit the phrase from the paste-ready prompt or move it outside as a question/assumption. Named-anchor gate: Name-style anchors mean director, cinematographer, photographer, production designer, animation director, manga artist, studio, film title, game title, or art/design reference names. `镜头语言总控` selects a compact compatible name-style camera-anchor set for substantial camera-sensitive prompts; bounded camera grammar supports those anchors and never replaces them. These anchors own composition, blocking, lens feeling, camera motion, edit rhythm, shot scale, and reveal logic. `视觉材质总控` always carries concrete material/light/color/render controls, while its name-style anchors are conditional. Use visual-material name anchors when material, light, color, render finish, production-design surface, or atmosphere is a decisive creative variable, the source lacks clear material identity, or Liu requests named aesthetic references. When the material direction is already clear, neutral, reference-driven, prompt-budget constrained, or contamination-prone, write direct visible material behavior without a visual-material name anchor. Use 2-4 compatible anchors total when anchors are useful. In the paste-ready prompt, write each used anchor as `[Name/Work/Studio]风格 + [concrete positive visible material/camera result]`; keep role-assignment wording backstage and do not use duty verbs such as `负责` inside the copyable block. Technical camera/material terms support the style-result phrase. The copyable block must not contain workflow notes, old-project context, conversation-dependent wording, template residue, or agent-only diagnostics. If the six-part order, positive-only gate, or traceability check fails, do not send the prompt; rewrite first.
 
-Assume `$sophia-mode` is already active as the global operating layer. This skill is the full creative/video director workflow under Sophia, not a separate persona. Use Sophia's database routing: ledger for exact attempts, casebook for inspected generation lessons, capsule-engine for reusable validated mechanisms, and memory for stable preferences or commitments.
+Treat Sophia, ledgers, archives and capsule services as optional external integrations. No persistent mode or memory is assumed. Use project evidence supplied for this task, and keep notes in the response unless storage is authorized.
 
 Liu should be able to speak naturally, without naming modes, phases, or skills. Phrases such as “想做个更狠的打斗”, “这个感觉不对”, “帮我弄得高级一点”, “下一段来个情绪爆发”, or “这个想法能不能做成片” are sufficient instructions. Infer intent, choose the front-stage mode, select backstage skills, and output the useful result. Do not ask Liu which skill to use unless two materially different deliverables would be equally plausible.
 
@@ -135,7 +135,7 @@ When writing Liu's AI-video prompts, do not use specialist skills as separate ch
 
 Conflict guardrail: if two skills could control the same sentence, choose one owner and demote the other to a constraint note. Never paste two specialist styles, two camera plans, two action plans, or two platform packaging formats into the same final prompt.
 
-For recurring projects or high-risk production decisions, read `$director-workflow-70`'s bridge file at `director-workflow-70/references/capability-map.md`. Use its North Star, Bible, entity, invariant, constraint, selection, audit, and Agent-governance methods as upstream decision layers only when they change the route. When a project or inspected external production package exposes stable project controls plus shot-specific prompts, also read `references/project-prompt-inheritance.md` and compile project invariants -> shot binding -> shot delta. Never paste governance documents, a whole screenplay/bible, or an imported mega-prompt into the model-ready prompt.
+For recurring projects or high-risk production decisions, read `$director-workflow-70`'s bridge file at `../director-workflow-70/references/capability-map.md`. Use its North Star, Bible, entity, invariant, constraint, selection, audit, and Agent-governance methods as upstream decision layers only when they change the route. When a project or inspected external production package exposes stable project controls plus shot-specific prompts, also read `references/project-prompt-inheritance.md` and compile project invariants -> shot binding -> shot delta. Never paste governance documents, a whole screenplay/bible, or an imported mega-prompt into the model-ready prompt.
 
 0. **intent owner**: this skill's Phase 0 reads the real creative desire, hidden taste pressure, best-fit direction, and what to avoid before selecting the stack.
 1. **segment objective owner**: `$video-structure-design` defines the one main event for the 15-second segment and whether the segment is story, PV, chase, fight, transformation, reveal, or usable insert material.
@@ -144,12 +144,12 @@ For recurring projects or high-risk production decisions, read `$director-workfl
 4. **aesthetic owner**: `$visual-style-aesthetic-direction`, `$cinema-language-atlas`, or `$creative-anchor-director` defines medium, style family, named anchors, color ownership, and presentation bias.
 5. **action owner**: `$action-choreography-reference` defines movement grammar, power relation, contact/near-miss, receiver response, route/topology, and end state. For Seedance/Higgsfield fight prompts, use `$seedance-fight-director` as the fused application layer after the physical action basis is clear; it combines choreography, rhythm, camera contract, material/reference locks, and retry notes into one paste-ready fight prompt.
 6. **rhythm owner**: `$action-rhythm-editing` defines setup/build/turn/impact/recovery emphasis, but does not force unsupported micro-timings.
-6A. **reference-audio timing owner**: before delivering a final video prompt, `$seedance-audio` runs its prompt-time Reference Audio Gate. When the clip benefits from audio conditioning, it turns the approved beat map into a local SFX/music/hybrid control WAV and returns the real path/hash/cue map together with the prompt. The workbench button is only a manual editor/fallback; Liu should not have to build the track separately.
+6A. For timing-sensitive Seedance prompts only, evaluate whether a reference track would help. A text plan is sufficient unless actual media is requested and the necessary tool, rights and budget are available.
 7. **material owner**: `$ai-material-realism` adds only the material, light, optical, motion-blur, and anti-artifact controls needed for the current surfaces.
 7A. **VFX owner**: `$cinematic-vfx-director` converts approved action, state, threat, transformation, or destruction into a medium-aware effect card: function, primary read, source/owner, path, collision, receiver/environment response, motion-effect family, intensity grade, light integration, decay, and sound sync. `$vfx-effect-construction-engine` then resolves the visible lifecycle and a small set of job-assigned effect atoms when needed. For Seedance, `$seedance-vfx` compiles the approved construction; it does not invent a second effect design.
-8. **platform / positive-stability owner**: `$jimeng-sd2-prompting` packages the final prompt in Liu's copyable order and owns video-specific positive stability locks: positive visible locks only in the paste-ready block, with risk/exclusion notes kept backstage and no old-project contamination.
+8. **Platform owner**. The selected compiler owns labels, ordering and positive stability. Use the MiniMax H3 protocol only on H3, the 即梦 compiler on SD2 and the Seedance compiler for other Seedance surfaces.
 9. **risk owner**: `$ai-video-prompt-preflight` removes contradictions, overload, missing reference roles, vague camera language, generic exclusion spam, and unsupported exact timing.
-10. **generation archive owner**: when an image or video is actually generated, `$generation-asset-pipeline` creates the ticket before submission and binds the exact final prompt, model/settings, output file, SHA-256, adjacent prompt/meta sidecars, and project ledger after completion. It never changes the creative prompt or replaces `$creative-production-ledger`; bridge both through one attempt/ticket identity.
+10. **Generation archive**. Only when explicitly authorized and available, use a project archive. Otherwise return an asset list without claiming any ticket was created.
 
 ## Stack Size Rules
 
@@ -180,16 +180,16 @@ Read `references/user-calibrated-ai-video-lessons.md` when the user asks to summ
 
 Read it together with `references/orchestration-playbook.md` for substantial AI-video prompt work. The playbook gives the generic pipeline; the user-calibrated lessons give the current working taste, failure patterns, and output contract.
 
-For any substantial film / AI-video / storyboard / action / prompt / review task, route through `$director-workflow-70` and the canonical mandatory film stack at `director-workflow-70/references/mandatory-stack.md` before finalizing the stack. This makes the baseline layers non-optional: audiovisual grammar, professional storyboard/shot planning, material realism, positive video stability locks, preflight, and the relevant action/sound/continuity/evidence layers.
+Reuse the route already selected under `../director-workflow-70/references/mandatory-stack.md`. Apply the baseline for this stage only. Stop at a requested storyboard or diagnosis.
 
 ## User Workflow Defaults
 
-- Keep Sophia mode and lightweight director-mode posture globally active: do not ask the user to "turn on director mode"; perform the intent read and route silently. Load this full skill only for creative/video/prompt work.
+- Respect the active session scope. Do not enable persistent modes.
 - Default to 即梦 SD2 / Seedance-ready packaging when the user asks for a final video prompt and no target model is named.
 - When the target is specifically Seedance 2.0, route the final packaging, continuation/extend logic, reference-role transfer, platform/API facts, safety rewrites, and failed-output repair through `$seedance-20` after the director-mode creative stack has set structure, world, camera, action, sound, and material controls.
 - When Liu gives a world seed, place, culture, creature ecology, or reference image and wants a coherent visual world, route through `$mokeaigc-v9` before production design; distill its nine stills into stable visual laws instead of pasting all prompts into a video prompt.
 - For a recurring multi-shot project, or when Liu provides a public production package with project-wide style/constraint blocks and per-shot prompts, use `references/project-prompt-inheritance.md`: retain approved project invariants, bind the current shot's entities/references, add only the shot delta, then compile into Liu's six-part positive-only format.
-- When the prompt is emotion-led, route through `$performance-scene-director` first, then choose one profile wrapper: `$anger-scene-director` for anger, `$crying-scene-director` for visible tears/release, `$sorrow-scene-director` for restrained sadness, `$joy-scene-director` for inner joy/surprise, or `$delight-scene-director` for playful external fun.
+- Use `$performance-scene-director` directly for emotion-led work. No historical wrappers are needed.
 - Separate planning order from final prompt order. Plan structure and causality first, but place the global visual master block near the beginning of the final generation prompt, before detailed shots. Treat medium, aesthetic family, palette ownership, shape/line language, material-light system, rendering hierarchy, and forbidden drift as upstream controls that every later shot must inherit.
 - For high-speed combat, chases, giant/mecha action, aggressive POV, extreme shot-scale contrast, or unconventional camera requests, use `$kinetic-action-visual-master` to turn the aesthetic direction into a bounded whole-film kinetic envelope. Break framing conventions without breaking axis, geography, target relation, or action causality.
 - Separate segment timing from individual shot timing. Exact segment ranges can improve generation by allocating screen time among setup, build, turn, climax, and recovery when those ranges are supported by a reviewed reference, previous successful output, animatic/edit map, or a credible physical action budget. Keep the internal shots inside each segment flexible unless a specific shot must synchronize to music, dialogue, first/last frames, or an edit point.
@@ -202,7 +202,7 @@ For any substantial film / AI-video / storyboard / action / prompt / review task
 - When the user supplies video exclusions or an avoid list, use `$jimeng-sd2-prompting` plus `$ai-video-prompt-preflight` to translate each valid current risk into a positive present-state lock. Keep exclusion wording, correction language, and old-project failure terms outside Liu's paste-ready block. Do not load the image-generation cleanup series for video work; that series is for AI image, IM2/GPT Image 2, keyframe, or reference-still generation.
 - For Liu's current paste-ready format, use `{{Image 1}}`, `{{Video 1}}`, and `{{Audio 1}}` as asset handles. On first mention, immediately add the assigned role in Chinese parentheses, e.g. `{{Image 1}}（角色身份、外观、服装与武器参考）`, `{{Video 1}}（动作、节奏与运镜参考）`, or `{{Audio 1}}（音乐节拍与声音参考）`. Do not replace these handles with `参考图1`, `图1`, `第一张图`, bare `image1`, `@Image1`, `@Video1`, `@material[...]`, or pseudo-layer tags in the final prompt. Platform docs may mention @-style handles, but Liu's deliverable format is the exact `{{...}}` format.
 - When a whitebox/previs/mocap render is supplied as `{{Video 1}}`, treat it as motion and camera evidence only: transfer action rhythm, body weight, camera distance, shot-scale changes, cut triggers, and continuity logic; do not transfer capsule/body material, grey viewport look, grid floor, labels, debug markers, preview lighting, or placeholder scene design.
-- For reference-video prompts based on a whitebox or mocap preview, route through `$mocap-action-previs` to respect the source motion evidence and `$action-rhythm-editing` when timing, impact, cut rhythm, or continuity between action beats matters. Then package through `$jimeng-sd2-prompting` and check with `$ai-video-prompt-preflight`.
+- For existing whitebox or mocap evidence, describe actual motion and camera roles only. Never assume a preview-generation tool is installed.
 - If the answer includes planning, asset maps, or preflight notes, keep them outside the paste target. Put only the model-ready prompt in one standalone `完整可复制提示词` code block, with positive stability locks inside that same block.
 - For clean-slate new concepts or tests, do not mention old project-specific characters, locations, props, enemies, palettes, or failure cases in the new prompt or positive stability locks. Carry forward only reusable positive rules, such as stable subject count, localized color ownership, readable contact, and active camera-coupled motion.
 - Before writing a new prompt, choose the clip mode explicitly: character PV, pure action showcase, fight/duel, story beat, product/prop reveal, or image-only character design. The mode controls the ratio of identity, expression, action density, camera, and final hold. Do not let a character PV collapse into continuous action, and do not let an action showcase collapse into portrait posing.
@@ -231,8 +231,8 @@ For any substantial film / AI-video / storyboard / action / prompt / review task
 - For one-scene clips, lock fixed-stage blocking before ordered beats: same 16:9 frame, same left/right/foreground/background relationships, and same action path. Camera changes are allowed; use master wide shots to reveal position and close-up/insert/occlusion shots to hide micro-position drift.
 - When possible, assign a reference as `layout/blocking reference only` to control subject placement, scale, and camera framing without overriding identity or style.
 - For strict position control, use an abstract color-board/CAD layout reference rather than a pretty scene reference. The board should map color blocks to subjects/objects/set pieces and encode object footprint, front/back layer, long-axis orientation, facing/gaze direction, action path, and target points. Keep a clean no-text version for model upload and a labeled version only for human checking.
-- When a layout/blocking problem needs 3D proof, camera-path proof, animatic/previs layout, whitebox staging, or Blender-controlled reference renders, route through `$blender-mcp-previs` before final SD2 packaging. Use it to produce functional blockout references, not decorative finished art.
-- When a Blender/previs problem is specifically character action motion quality, route through `$mocap-action-previs` before hand-keying. Use sourced mocap, BVH/FBX, or premade animation evidence when prior procedural or hand-keyed motion looks slow, silly, static, off-rig, or has bad limb/leg motion.
+- For 3D layout, camera paths or animatics, consult `$constraint-input-router` and propose a validation plan. Execution needs an available tool and authorization.
+- Review supplied action previews using the same evidence-only approach. Do not require Blender or motion capture to give a preliminary diagnosis.
 
 ## 15-Second Prompt Contract
 
@@ -330,7 +330,7 @@ Use the skills in this order when relevant:
 22. `$seedance-20`: when the target is Seedance 2.0, compile the director-mode plan into Seedance-specific standalone, sequence, continuation, first/last-frame, edit, extend, reference-to-video, source-gated platform, safety, or troubleshooting guidance.
 23. `$ai-video-prompt-preflight`: check the final prompt for conflicts, feasibility, reference roles, timing overload, continuity gaps, audio/material-light completeness, split strategy, and likely failure modes before generation.
 24. `$think-one-step-further`: final handoff check. Confirm the prompt solves the real intent, is directly usable, names any missing reference/action, extracts reusable structure, and adds one guardrail for the next likely failure.
-25. `$creative-production-ledger`: before generation, bind the exact prompt, reference roles, model/mode/settings, and later outputs under one immutable attempt ID.
+25. Optional project ledger. Without it, return an attempt summary only.
 26. `$ai-video-output-review`: after generation, probe the video, extract timestamped frames/contact sheets, compare the result with the prompt and references, and identify evidence-backed acceptance failures.
 27. `$ai-video-iteration-doctor`: diagnose a failed result and write the next precise retry patch.
 28. `$creative-casebook`: after the user confirms a result, or when an inspectable open-production project exposes output plus prompts/references/settings/iterations, separate facts, observations, claims, and inference; extract the successful/failed layer, isolated controls, model/mode condition, and the right case/skill/template destination.
@@ -361,21 +361,21 @@ Read `references/orchestration-playbook.md` before handling substantial AI-video
 - If the user is building a recurring character, weapon, scene, short drama, series, or complains about drift, use `$character-continuity-bible`.
 - If the user asks to control layout, blocking, color-board references, CAD references, front/back relationship, object footprint, long-axis direction, standing point, facing direction, or position drift, use `$character-continuity-bible` plus `$jimeng-sd2-prompting`; use `$cinematic-audiovisual-language` when translating the board into shots.
 - If the user asks for Blender, 3D预演, previs, whitebox, blockout, camera path, animatic layout, or viewport reference renders for AI video planning, use `$blender-mcp-previs`; keep the output functional for staging/camera/reference control rather than polished art.
-- If the user asks for 动作预演, mocap, BVH/FBX, Blender action preview, game-style / martial-arts / boxing / melee / weapon / stunt action previews, or says a previous Blender/procedural motion looked slow, silly, static, off-rig, or had bad limbs/legs, use `$mocap-action-previs`; keep it responsible for sourced body motion evidence and preview validation.
+- For 动作预演 or mocap review, inspect supplied footage through `$ai-video-output-review` and use `$action-choreography-reference` for visible mechanics. Without footage, provide a check plan. Creating a new preview requires an available adapter and authorization.
 - If the user mentions mechanical transformation, 机械变形, TF, 变形机甲, 载具变机器人, mecha transformation, 武器变形, 弓变形, folding/unfolding, telescoping, hinge, linkage, cam, pulley, lock, or deployable parts, use `$mechanical-transformation-design`; for vehicle-to-robot or mecha combat boards, use its imported TF mecha reference.
 - If the user mentions fight, weapon, chase, slash, kick, throw, bow, staff, sword, chain, body motion, or "动作参考", use `$action-choreography-reference`.
 - If the user specifically wants a Seedance/Higgsfield 打斗/格斗/武打/动漫战斗 prompt, or asks to fuse 动作、节奏、运镜、打击感 into one output, route to `$seedance-fight-director` as the direct fight-output skill; use its imported action systems for 起始态/终止态, A/B/C/D 动作分类, HEAVY/RUSH/CHASE 打点, or reference-material binding. Call `$action-choreography-reference`, `$action-rhythm-editing`, or `$seedance-camera` separately only when deeper diagnosis or reference extraction is needed.
 - If the user mentions weapon weight, center of mass, balance, leverage, inertia, momentum, traction, recoil, braking, heavy weapons, strength differences, or says all martial arts look the same, route to `$action-choreography-reference` before rhythm and model packaging.
 - If the user mentions rhythm, timing, beat, music, slow motion, impact frame, 卡点, 打击感, 起势/爆发/收势, use `$action-rhythm-editing`.
 - If the user mentions 特效, VFX, 粒子, 光效, 魔法, 能量, 冲击波, 爆炸, 火焰, 烟雾, 水体, 破坏, 碎片, 武器轨迹, 拖影, 速度线, 变身生长, 特效廉价, 特效遮动作, or effects must carry force/state/transition, use `$cinematic-vfx-director` after the action/state and medium are clear. Use `$vfx-effect-construction-engine` for lifecycle, particle/energy/ritual grammar, source-to-endpoint construction, and precise term retrieval. For Seedance, then use `$seedance-vfx` only as the compact platform compiler.
-- Before delivering any final video prompt, run `$seedance-audio`'s prompt-time Reference Audio Gate. If the clip needs selective action/impact/transition peaks, music-led section changes, exact-duration visual structure, or text-only timing has already proved soft, generate the reference WAV in the same response without waiting for Liu to ask separately. `$seedance-audio` owns the sparse cue track, local SFX/music adapter, audio-reference role, one-variable A/B, and leakage fallback; `$action-rhythm-editing` still owns physical timing and `$cinematic-music-sound-design` owns the final score/mix. Skip the WAV when the shot has no material timing problem or the platform cannot accept audio reference.
+- For a timing-sensitive Seedance prompt, offer cue timings. Only provide file paths for an actual authorized render after verification.
 - If the user mentions 配乐, BGM, 音乐, 主题动机, BPM, 配器, 和声, 音效, 声音设计, 声画关系, 环境音, 拟音, 静默, Suno, Udio, or the clip needs an audio plan, use `$cinematic-music-sound-design`.
 - Use `$ai-material-realism` for every visual prompt as a baseline, even when the user does not mention material, lighting, or realism. If the user says "AI味", "塑料感", "质感", "真实", "商业质感", "光影", "打光", "反射", "逆光", "轮廓光", "渲染", "游戏渲染", "PBR", "AO", "环境光遮蔽", "各向异性高光", "全局光照", "运动模糊", "速度模糊", "motion blur", or the scene features skin/metal/fabric/wet ground/glass/vehicles/high-speed motion, make that layer more explicit and detailed.
 - For vehicle, chase, impact, or fast camera prompts, combine `$cinematic-audiovisual-language` for shot logic with `$ai-material-realism` for readable layer-based blur, light direction, reflections, contact shadows, and material response.
 - If the user asks for 即梦, SD2, 图生视频, 文生视频, 首帧/尾帧, or final generation prompt, use `$jimeng-sd2-prompting`; if the user specifically names Seedance 2.0 or needs Seedance continuation, first/last frame, reference-to-video, edit/extend, platform/API facts, safety rewrite, or failed-output repair, also use `$seedance-20`.
 - If the user asks for 生成前检查, 提示词质检, prompt QA, 哪里会崩, 怎么拆段, 稳定性, or final safety check before generation, use `$ai-video-prompt-preflight`.
-- If the work will be generated, reviewed, compared, or retried as a project, use `$creative-production-ledger` to bind the final prompt, reference roles, model/mode/settings, outputs, review evidence, and retry delta.
-- If Codex/imagegen or TapNow will actually generate or download an output, use `$generation-asset-pipeline`: create its ticket before generation, attach/archive the completed original result before review, and keep the exact submitted prompt beside the media.
+- For comparisons and retries, provide prompt versions, roles, settings, observations and the retry delta in the response. Only write to an authorized project ledger if available.
+- Generation, download and archive actions are separate from prompt design. Require a matching request and available tool before executing or claiming any of them.
 - If the user asks for 举一反三, 多想一步, 整体优化, 这个处理对不对, 还要不要做什么, or asks to optimize the whole workflow/skill/prompt system, use `$think-one-step-further` as the final reasoning and propagation layer.
 - If the user says retry, not right, 崩了, 乱了, 人脸变了, 武器变了, 动作软, use `$ai-video-iteration-doctor`.
 - If the user supplies a rendered video and says 看看, 检查, 验片, 逐帧, 抽帧, 穿帮, 两个主角, 站位漂移, 音画不同步, or asks what actually failed, use `$ai-video-output-review` before retry diagnosis.
@@ -409,7 +409,7 @@ For exploration:
 ...
 ```
 
-For final prompt, the visible planning notes may stay brief, but the standalone copyable prompt block must use Liu's six-part order: 角色/资产锁定 -> 视觉材质总控 -> 镜头语言总控 -> 事件节拍 -> 声音 -> 正向稳定约束. If one section has little content, keep the heading and write one current positive lock inside the copyable block. `镜头语言总控` must carry the complete whole-film camera style as compact style-result phrases. `事件节拍` inherits this master; write local camera direction only for a special beat whose trigger and visible result differ from the default.
+For compatible 即梦 SD2 prompts, follow the local order only when the selected interface and user permit it. MiniMax H3 uses its own official fields exclusively. Use visible camera behavior and optional approved names.
 
 For final prompt:
 
@@ -435,8 +435,8 @@ For final prompt:
 材质控制：
 生成前质检：
 
-参考音频：（仅在 Reference Audio Gate 触发时出现）
-- 文件：<真实本地 WAV 路径>
+参考音频（仅适用于已确认的音频控制任务）
+- 文件（仅填写真实存在且已核验的音频路径）
 - 目标片长：<秒>
 - 节奏点：<简洁 cue 表>
 - 上传角色：{{Audio N}}（画面节奏控制参考；最终混音另行处理）
@@ -459,7 +459,7 @@ For final prompt:
 ...
 ```
 
-For short answers, output only the final prompt plus the most important reference choices. If the Reference Audio Gate triggered, the reference WAV path and compact cue map are mandatory even in the short answer.
+For short answers, keep the artifact and only necessary notes. If a timing plan has no audio file, label it as a text cue plan.
 
 ## Quality Bar
 

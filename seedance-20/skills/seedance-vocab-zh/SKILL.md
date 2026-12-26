@@ -13,6 +13,8 @@ metadata:
     homepage: "https://github.com/Emily2040/seedance-2.0"
 ---
 
+逐字保留用户的素材标签。切换平台时先列出旧标签、新标签和用途的一一对应表，再核对总数、角色与引用顺序。
+
 # seedance-vocab-zh
 
 Use Chinese vocabulary when the user asks for Chinese prompts, Mandarin cinematic wording, role binding, first/last-frame workflow, or maximum compactness. Chinese prompt wording is often efficient, but it must still preserve mode, reference tags, action, camera, lighting, audio, and constraints.
